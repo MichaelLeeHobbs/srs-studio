@@ -5,6 +5,7 @@ import { z } from 'zod';
 
 import { idPatternOf } from '../config/schema.js';
 import { assertMarkdownDir, DEFAULT_MARKDOWN_DIR } from '../export/out-dir.js';
+import { assertMarkdownDirIgnored } from '../export/out-dir.node.js';
 import { exportMarkdown } from '../export/markdown.js';
 import { checkProject } from '../flows/check.node.js';
 import { createDelegation, revokeDelegation } from '../flows/delegation.node.js';
@@ -137,9 +138,9 @@ export const agentWriteOps = {
   edit: writeOp('write', {
     name: 'edit',
     summary:
-      'Write a new version of an item (full content). basis: the version you edited from. A new source or suggest alone on the same content also makes a version; suggest null takes the hint away.',
+      'Write a new version of an item (full content). basis: the vid you read and edited from; refused as stale-basis once the item has a newer version. A new source or suggest alone on the same content also makes a version; suggest null takes the hint away.',
     args: ['id'],
-    input: z.strictObject({ kind: requirementKind, id, content, basis: vidSchema.optional(), source: partialSource, suggest: suggestSchema.nullable().optional() }),
+    input: z.strictObject({ kind: requirementKind, id, content, basis: vidSchema, source: partialSource, suggest: suggestSchema.nullable().optional() }),
     run: async (ctx, input) => edit(await ctx.project(), await actorFor(ctx), input),
   }),
   move: writeOp('write', {
@@ -151,9 +152,9 @@ export const agentWriteOps = {
   }),
   revert: writeOp('write', {
     name: 'revert',
-    summary: 'Write a new version that copies an older one; nothing is deleted.',
+    summary: 'Write a new version that copies an older one; nothing is deleted. basis: the latest vid you read; refused as stale-basis once the item has a newer version.',
     args: ['id', 'to'],
-    input: z.strictObject({ kind: requirementKind, id, to: vidSchema }),
+    input: z.strictObject({ kind: requirementKind, id, to: vidSchema, basis: vidSchema }),
     run: async (ctx, input) => revert(await ctx.project(), await actorFor(ctx), input),
   }),
   withdraw: writeOp('write', {
@@ -247,12 +248,21 @@ export const agentWriteOps = {
   }),
   renumber: writeOp('write', {
     name: 'renumber',
-    summary: 'Give a requirement a new ID after two branches took the same one; citations inside srs/ follow.',
+    summary: 'Give a requirement a new ID after two branches took the same one; each citing item whose latest version is unruled gets a new version naming the new ID.',
     args: ['id', 'to'],
     input: z.strictObject({ id, to: id.optional() }),
     run: async (ctx, input) => {
       const project = await ctx.project();
-      return renumber({ root: ctx.root, config: project.config, id: input.id, ...(input.to === undefined ? {} : { to: input.to }), allocator: await project.allocator() });
+      return renumber({
+        root: ctx.root,
+        config: project.config,
+        id: input.id,
+        ...(input.to === undefined ? {} : { to: input.to }),
+        allocator: await project.allocator(),
+        by: await actorFor(ctx),
+        at: project.env.now().toISOString(),
+        random: project.env.random,
+      });
     },
   }),
   merge_items: writeOp('write', {
@@ -267,7 +277,7 @@ export const agentWriteOps = {
   }),
   export: writeOp('write', {
     name: 'export',
-    summary: 'Generate markdown from the items (never committed).',
+    summary: 'Generate markdown from the items (never committed): refused inside the repository unless git ignores the folder.',
     args: ['format'],
     input: z.strictObject({ format: z.literal('md').default('md'), dir: z.string().min(1).default(DEFAULT_MARKDOWN_DIR) }),
     run: async (ctx, input) => {
@@ -276,6 +286,7 @@ export const agentWriteOps = {
       const out = resolve(ctx.root, input.dir);
       const tree = await project.loadTree();
       const files = exportMarkdown({ config: project.config, items: tree.items.map((loaded) => loaded.item) });
+      await assertMarkdownDirIgnored(project.git, input.dir, out, files.map((file) => file.path));
       for (const file of files) {
         const target = resolve(out, file.path);
         await mkdir(dirname(target), { recursive: true });

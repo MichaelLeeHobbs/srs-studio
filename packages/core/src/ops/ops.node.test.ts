@@ -105,15 +105,31 @@ describe('propose, edit and move', () => {
     await rejects(project.agent().call('edit', { id, basis: first, content: requirementContent('The site shall do three things.') }), 'stale-basis');
   });
 
+  it('refuses an edit or revert that does not name its basis, so nobody overwrites wording they never read', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be read first.');
+    const first = (await requirement(id)).versions[0]?.vid ?? '';
+    const agent = project.agent();
+    await rejects(agent.callByName('edit', { id, content: requirementContent('The site shall be guessed at.') }), 'input-invalid');
+    const second = await agent.call('edit', { id, basis: first, content: requirementContent('The site shall be read twice.') });
+    await rejects(agent.callByName('revert', { id, to: first }), 'input-invalid');
+    await rejects(agent.call('revert', { id, to: first, basis: first }), 'stale-basis');
+    expect((await agent.call('revert', { id, to: first, basis: second.vid })).n).toBe(3);
+    await rejects(project.owner().callByName('save', { id, content: requirementContent('The site shall be worded by the owner.') }), 'input-invalid');
+    await rejects(project.owner().call('revert', { id, to: second.vid, basis: second.vid }), 'stale-basis');
+    expect((await requirement(id)).versions).toHaveLength(3);
+  });
+
   it('writes a source-only change as a new version, and refuses an edit that changes neither content nor source', async () => {
     project = await testProject();
     const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall keep one source.');
     const content = requirementContent('The site shall keep one source.');
-    const relinked = await project.agent().call('edit', { id, content, source: { decision: '2026-11-01-member-settings' } });
+    const basis = (await requirement(id)).versions[0]?.vid ?? '';
+    const relinked = await project.agent().call('edit', { id, basis, content, source: { decision: '2026-11-01-member-settings' } });
     expect(relinked.n).toBe(2);
     expect((await requirement(id)).versions[1]?.source.decision).toBe('2026-11-01-member-settings');
-    await rejects(project.agent().call('edit', { id, content, source: { decision: '2026-11-01-member-settings' } }), 'no-change');
-    await rejects(project.agent().call('edit', { id, content }), 'no-change');
+    await rejects(project.agent().call('edit', { id, basis: relinked.vid, content, source: { decision: '2026-11-01-member-settings' } }), 'no-change');
+    await rejects(project.agent().call('edit', { id, basis: relinked.vid, content }), 'no-change');
   });
 
   it("withdraws a version only for the session that wrote it and only before anyone ruled, and the check accepts it", async () => {
@@ -224,8 +240,8 @@ describe('policy', () => {
     project = await testProject();
     const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall start here.');
     const first = (await requirement(id)).versions[0]?.vid ?? '';
-    await project.agent().call('edit', { id, basis: first, content: requirementContent('The site shall drift away.') });
-    const reverted = await project.owner().call('revert', { id, to: first, acceptWords: 'back to the first wording' });
+    const drifted = await project.agent().call('edit', { id, basis: first, content: requirementContent('The site shall drift away.') });
+    const reverted = await project.owner().call('revert', { id, to: first, basis: drifted.vid, acceptWords: 'back to the first wording' });
     const item = await requirement(id);
     const latest = item.versions.at(-1);
     expect(latest?.content).toEqual(item.versions[0]?.content);
@@ -233,7 +249,7 @@ describe('policy', () => {
     expect(latest?.by).toMatchObject({ role: 'human', channel: 'client' });
     expect(reverted.ruled).toMatchObject({ n: 3, status: 'Accepted' });
     expect(item.rulings.at(-1)?.words).toBe('back to the first wording');
-    await rejects(project.owner().call('revert', { id, to: first }), 'no-change');
+    await rejects(project.owner().call('revert', { id, to: first, basis: reverted.vid }), 'no-change');
   });
 
   it("refuses the owner's save when a newer version landed after the one the owner edited", async () => {

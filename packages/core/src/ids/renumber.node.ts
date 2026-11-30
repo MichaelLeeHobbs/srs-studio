@@ -7,7 +7,10 @@ import { assertRef } from '../git/refs.js';
 import type { GitReader } from '../git/reader.node.js';
 import { SRS_DIR, pathFor } from '../kinds/paths.js';
 import type { AnyItem } from '../kinds/registry.js';
-import type { Version } from '../model/schema.js';
+import { withVersion } from '../flows/items.node.js';
+import type { RandomSource } from '../model/identifiers.js';
+import type { Actor } from '../model/schema.js';
+import { latestVersion } from '../model/status.js';
 import { SrsError } from '../shared/errors.js';
 import { isNotFound } from '../shared/fs-errors.js';
 import { LOCAL_STATE_DIR } from '../store/runtime-paths.node.js';
@@ -25,6 +28,10 @@ export interface RenumberInput {
   // A chosen new ID, checked like migration mode; otherwise the next free ID with the same prefix.
   readonly to?: string;
   readonly allocator?: IdAllocator;
+  // Who the citation-fixing versions are by, and when.
+  readonly by: Actor;
+  readonly at: string;
+  readonly random: RandomSource;
 }
 
 export interface KeptCitation {
@@ -36,9 +43,9 @@ export interface RenumberResult {
   readonly from: string;
   readonly to: string;
   readonly path: string;
-  // Files under srs/ whose citations now name the new ID.
+  // Files under srs/ that gained a version naming the new ID.
   readonly rewritten: readonly string[];
-  // Versions that cite the old ID but carry a ruling: their wording is what was ruled on, so it stays.
+  // Latest versions that cite the old ID but carry a ruling: their wording is what was ruled on, so it stays.
   readonly kept: readonly KeptCitation[];
   // Mentions outside srs/, as "file:line", for the caller to fix by hand.
   readonly outside: readonly string[];
@@ -90,28 +97,43 @@ function mapStrings(value: unknown, fn: (text: string) => string): unknown {
   return value;
 }
 
-async function rewriteCitations(root: string, from: string, to: string): Promise<{ rewritten: string[]; kept: KeptCitation[] }> {
+function citesIn(content: unknown, id: string): boolean {
+  let cites = false;
+  mapStrings(content, (text) => {
+    cites ||= citesId(text, id);
+    return text;
+  });
+  return cites;
+}
+
+// Versions are immutable: a citing item whose latest version is unruled gets a new version naming the new
+// ID; older versions keep the old one, which still resolves through `formerly`.
+async function rewriteCitations(input: RenumberInput, from: string, to: string): Promise<{ rewritten: string[]; kept: KeptCitation[] }> {
   const rewritten: string[] = [];
   const kept: KeptCitation[] = [];
-  const tree = await loadTree(root);
+  const tree = await loadTree(input.root);
   for (const loaded of tree.items) {
-    const ruled = new Set(loaded.item.rulings.map((ruling) => ruling.vid));
-    const original = loaded.item.versions as Version[];
-    const versions = original.map((version) => {
-      const texts: string[] = [];
-      mapStrings(version.content, (text) => {
-        texts.push(text);
-        return text;
-      });
-      if (!texts.some((text) => citesId(text, from))) return version;
-      if (ruled.has(version.vid)) {
-        kept.push({ path: loaded.path, vid: version.vid });
-        return version;
-      }
-      return { ...version, content: mapStrings(version.content, (text) => replaceCitations(text, from, to)) };
-    });
-    if (versions.every((version, index) => version === original[index])) continue;
-    await writeItem(root, { ...loaded.item, versions } as AnyItem, { expectedHead: loaded.head });
+    // A delegation binds by uid, its words are the owner's as typed, and any new version of it reads as a
+    // changed grant (grantChanged); a request is the agent's own record of what it asked.
+    if (loaded.item.kind === 'delegation' || loaded.item.kind === 'request') continue;
+    const latest = latestVersion<unknown>(loaded.item);
+    if (!citesIn(latest.content, from)) continue;
+    if (loaded.item.rulings.some((ruling) => ruling.vid === latest.vid)) {
+      kept.push({ path: loaded.path, vid: latest.vid });
+      continue;
+    }
+    const next = withVersion(
+      loaded.item,
+      {
+        content: mapStrings(latest.content, (text) => replaceCitations(text, from, to)),
+        by: input.by,
+        at: input.at,
+        source: { ...latest.source, note: `renumber: ${from} is now ${to}` },
+        suggest: latest.suggest,
+      },
+      input.random,
+    );
+    await writeItem(input.root, next, { expectedHead: loaded.head });
     rewritten.push(loaded.path);
   }
   return { rewritten, kept };
@@ -206,7 +228,7 @@ export async function renumber(input: RenumberInput): Promise<RenumberResult> {
       await retireItemFile(root, 'verdict', id, verdict.head);
     }
 
-    const { rewritten, kept } = await rewriteCitations(root, id, to);
+    const { rewritten, kept } = await rewriteCitations(input, id, to);
     const outside = git.available
       ? await outsideHitsWithGit(git, allocator.treePath(SRS_DIR), id)
       : await outsideHitsOnDisk(root, id);

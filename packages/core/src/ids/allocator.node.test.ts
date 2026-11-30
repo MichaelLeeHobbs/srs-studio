@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { createItem } from '../store/items.node.js';
-import { config, git, requirement, tempDir } from '../store/test-support.node.js';
+import { PROCESS_SUITE_TIMEOUT_MS, config, git, requirement, tempDir } from '../store/test-support.node.js';
 import { IdAllocator } from './allocator.node.js';
 
 const MSET = { area: 'ACCT', sub: 'MSET' } as const;
@@ -98,4 +98,4 @@ describe('ID allocation across git refs and worktrees', () => {
       await allocator.close();
     }
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);

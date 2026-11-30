@@ -116,7 +116,10 @@ describe('authority checks', () => {
 
   it('delegation-unjournaled: flags exactly the delegations it is given, on the delegation itself', () => {
     const standing = delegation(['A0000001'], { standing: true });
-    expect(codes([base, standing], [delegationUnjournaledCheck(new Map([['d-AAAAAAAA', 'not in the journal']]))])).toEqual(['error delegation-unjournaled']);
+    expect(codes([base, standing], [delegationUnjournaledCheck(new Map([['d-AAAAAAAA', { severity: 'error', reason: 'not in the journal' }]]))])).toEqual(['error delegation-unjournaled']);
+    expect(codes([base, standing], [delegationUnjournaledCheck(new Map([['d-AAAAAAAA', { severity: 'warning', reason: 'made on another machine' }]]))])).toEqual([
+      'warning delegation-unjournaled',
+    ]);
     expect(codes([base, standing], [delegationUnjournaledCheck(new Map())])).toEqual([]);
   });
 });

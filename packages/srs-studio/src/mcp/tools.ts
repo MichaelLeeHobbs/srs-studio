@@ -15,6 +15,7 @@ export const MCP_TOOLS = [
   'check',
   'describe',
   'delegate',
+  'revoke_delegation',
   'accept_under_delegation',
   'reject_under_delegation',
   'defer_under_delegation',

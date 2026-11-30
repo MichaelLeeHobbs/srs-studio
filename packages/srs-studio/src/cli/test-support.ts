@@ -10,6 +10,10 @@ import { runCli } from './main.js';
 
 export const fixtures = fileURLToPath(new URL('../../../core/test/fixtures/', import.meta.url));
 
+// For suites that spawn git or node: a cold process on a busy CI runner (macOS and Windows above all)
+// takes seconds, past vitest's 5 s default.
+export const PROCESS_SUITE_TIMEOUT_MS = 60_000;
+
 export interface Ran {
   readonly code: number;
   readonly stdout: string;

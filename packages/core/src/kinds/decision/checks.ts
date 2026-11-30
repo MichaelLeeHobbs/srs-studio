@@ -8,11 +8,17 @@ const OPT_OUT = /^\s*SRS:\s*none\b/im;
 
 const citations = new WeakMap<CheckProject, { readonly sources: ReadonlySet<string>; readonly text: string }>();
 
-// Every requirement version counts, as every row of every SRS file did in the markdown lint.
+// Only Proposed (work in flight) and Accepted requirements count, every version of those: a Rejected,
+// Withdrawn, Deferred or Superseded one carries nothing into the SRS being built now (CHK-TEXT-08).
+const CITING_STATUSES: ReadonlySet<string> = new Set(['Proposed', 'Accepted']);
+
 function citationsOf(project: CheckProject) {
   let found = citations.get(project);
   if (found === undefined) {
-    const versions = project.itemsOf('requirement').flatMap((entry) => entry.item.versions);
+    const versions = project
+      .itemsOf('requirement')
+      .filter((entry) => CITING_STATUSES.has(project.statusOf(entry.item).status))
+      .flatMap((entry) => entry.item.versions);
     found = {
       sources: new Set(versions.flatMap((version) => (version.source.decision === null ? [] : [version.source.decision]))),
       text: versions.map((version) => version.content.text).join('\n'),

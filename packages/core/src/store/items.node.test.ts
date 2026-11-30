@@ -10,7 +10,7 @@ import { parseConfig } from '../config/schema.js';
 import { serializeItem } from '../kinds/registry.js';
 import { headOf, withFileLock } from './fs.node.js';
 import { StaleWriteError, createItem, fmt, itemFile, loadTree, readItem, writeItem } from './items.node.js';
-import { config, requirement, tempDir } from './test-support.node.js';
+import { PROCESS_SUITE_TIMEOUT_MS, config, requirement, tempDir } from './test-support.node.js';
 
 const run = promisify(execFile);
 
@@ -224,5 +224,5 @@ describe('two processes writing one worktree', () => {
     const tree = await loadTree(root);
     expect(tree.items).toHaveLength(16);
     for (const entry of created) expect(tree.get('requirement', entry.id)?.item.uid).toBe(entry.uid);
-  }, 60_000);
-});
+  });
+}, PROCESS_SUITE_TIMEOUT_MS);

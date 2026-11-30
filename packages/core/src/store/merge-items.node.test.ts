@@ -10,7 +10,7 @@ import { createItem, readItem } from './items.node.js';
 import { mergeItems } from './merge-items.node.js';
 import { repair } from './repair.node.js';
 import { runtimePaths } from './runtime-paths.node.js';
-import { agent, git, requirement, ruling, tempDir } from './test-support.node.js';
+import { PROCESS_SUITE_TIMEOUT_MS, agent, git, requirement, ruling, tempDir } from './test-support.node.js';
 
 function permission(key: string, description: string): ItemOf<'permission'> {
   return {
@@ -135,7 +135,7 @@ describe('merge-items', () => {
     }
     expect((await readItem(project, 'permission', 'comment.pin'))?.item.formerly).toEqual([theirs.uid]);
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);
 
 describe('repair on disk', () => {
   let root: string;
@@ -217,4 +217,4 @@ describe('runtime paths', () => {
     const noGit: GitUnavailable = { available: false, reason: 'not-a-repository', message: 'no' };
     expect(() => runtimePaths('root', '../../etc', noGit)).toThrow(/16 Crockford/);
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);

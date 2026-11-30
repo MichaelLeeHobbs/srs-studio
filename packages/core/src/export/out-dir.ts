@@ -39,11 +39,14 @@ export function markdownDirProblem(projectRoot: string, dir: string): string | n
   return null;
 }
 
-export function assertMarkdownDir(projectRoot: string, dir: string): void {
-  const problem = markdownDirProblem(projectRoot, dir);
-  if (problem === null) return;
-  throw new SrsError('export-dir-refused', `Markdown export will not write to "${dir}": ${problem}.`, {
+export function markdownDirRefused(dir: string, problem: string): SrsError {
+  return new SrsError('export-dir-refused', `Markdown export will not write to "${dir}": ${problem}.`, {
     verb: 'export',
     args: ['md'],
   });
+}
+
+export function assertMarkdownDir(projectRoot: string, dir: string): void {
+  const problem = markdownDirProblem(projectRoot, dir);
+  if (problem !== null) throw markdownDirRefused(dir, problem);
 }

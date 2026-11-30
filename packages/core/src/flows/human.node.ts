@@ -15,7 +15,7 @@ import { loadTree } from '../store/items.node.js';
 import { answerSchema, type AnswerItem } from './answer.js';
 import { ACTION_STATUS, ANY_SESSION } from './delegation.js';
 import { revokeDelegationItem, writeDelegation, type ResolvedDelegation } from './delegation.node.js';
-import { lastRid, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type RulingDraft } from './items.node.js';
+import { assertBasis, lastRid, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type RulingDraft } from './items.node.js';
 import { appendJournal, delegationEntry, journalKey, readJournal, type JournalEntry, type JournalRulingEntry } from './journal.node.js';
 import type { ProjectContext } from './project.node.js';
 import { answerHash, assertRequestWorktree, readAnswers, readRequest, shownHash, verifiedAnswer } from './requests.node.js';
@@ -107,7 +107,7 @@ export async function ruleAsOwner(ctx: ProjectContext, caller: HumanCaller, deci
 export interface OwnerSave {
   readonly id: string;
   readonly content: unknown;
-  readonly basis?: string | undefined;
+  readonly basis: string;
   // Save and accept: the owner's words for accepting the version this save writes.
   readonly acceptWords?: string | undefined;
 }
@@ -129,9 +129,7 @@ async function acceptSaved(ctx: ProjectContext, caller: HumanCaller, id: string,
 export async function saveAsOwner(ctx: ProjectContext, caller: HumanCaller, input: OwnerSave): Promise<OwnerSaved> {
   const by = humanActor(caller);
   const written = await updateItem(ctx, 'requirement', input.id, (item) => {
-    if (input.basis !== undefined && input.basis !== latestVersion(item).vid) {
-      throw new SrsError('stale-basis', `${item.id} has a newer version than the one you edited; read it again and redo the edit.`, { verb: 'get', args: [item.id] });
-    }
+    assertBasis(item, input.basis);
     return withVersion(item, { content: input.content, by, at: ctx.env.now().toISOString(), basis: input.basis, source: OWNER_SOURCE }, ctx.env.random);
   });
   return acceptSaved(ctx, caller, input.id, latestVersion(written.item), input.acceptWords);
@@ -140,6 +138,7 @@ export async function saveAsOwner(ctx: ProjectContext, caller: HumanCaller, inpu
 export interface OwnerRevert {
   readonly id: string;
   readonly to: string;
+  readonly basis: string;
   readonly acceptWords?: string | undefined;
 }
 
@@ -148,6 +147,7 @@ export interface OwnerRevert {
 export async function revertAsOwner(ctx: ProjectContext, caller: HumanCaller, input: OwnerRevert): Promise<OwnerSaved> {
   const by = humanActor(caller);
   const written = await updateItem(ctx, 'requirement', input.id, (item) => {
+    assertBasis(item, input.basis);
     const target = revertTarget(item, input.to);
     return withVersion(item, { content: target.content, by, at: ctx.env.now().toISOString(), source: { ...OWNER_SOURCE, note: revertNote(target) } }, ctx.env.random);
   });

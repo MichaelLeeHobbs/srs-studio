@@ -21,6 +21,13 @@ import {
 import { MAX_DECISION_ITEMS } from './constants.js';
 
 const id = z.string().min(1);
+
+export const BASIS_REQUIRED = 'basis is required when saving over an existing item: give the vid you read and edited from';
+
+// A save naming an existing item must name the version it was edited from (IDS-WRITE-01).
+export function basisGivenForUpdate(input: { readonly id?: string | undefined; readonly basis?: string | undefined }): boolean {
+  return input.id === undefined || input.basis !== undefined;
+}
 const itemStatusSchema = z.enum(ITEM_STATUSES);
 const versionSchema = versionSchemaFor(z.unknown());
 const fixSchema = z.strictObject({ verb: z.string(), args: z.array(z.string()) });
@@ -202,9 +209,9 @@ export const saveRequestSchema = z.strictObject({
   content: z.record(z.string(), z.unknown()),
   // Save and accept: the owner's words for accepting the version this save writes.
   acceptWords: z.string().optional(),
-});
+}).refine(basisGivenForUpdate, { error: BASIS_REQUIRED, path: ['basis'] });
 
-export const revertRequestSchema = z.strictObject({ id, to: vidSchema, acceptWords: z.string().optional() });
+export const revertRequestSchema = z.strictObject({ id, to: vidSchema, basis: vidSchema, acceptWords: z.string().optional() });
 
 export const saveResponseSchema = z.strictObject({ id, vid: vidSchema, n: z.int().min(1), ruled: humanRuledSchema.nullable() });
 

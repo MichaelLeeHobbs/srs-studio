@@ -11,6 +11,10 @@ import type { Actor, Ruling } from '../model/schema.js';
 
 const run = promisify(execFile);
 
+// For suites that spawn git or node: a cold process on a busy CI runner (macOS and Windows above all)
+// takes seconds, past vitest's 5 s default.
+export const PROCESS_SUITE_TIMEOUT_MS = 60_000;
+
 export const agent: Actor = { role: 'agent', session: 's-test' };
 export const owner: Actor = { role: 'human', name: 'owner', channel: 'client', run: 'srv-1' };
 export const config: SrsConfig = defaultConfig('0123456789ABCDEF');

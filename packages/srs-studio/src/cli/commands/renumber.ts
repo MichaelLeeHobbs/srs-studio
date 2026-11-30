@@ -5,7 +5,7 @@ import { printJson, printLines } from '../output.js';
 
 export const command: CliCommand = {
   name: 'renumber',
-  summary: 'Give a requirement a new ID after two branches took the same one; citations inside srs/ follow.',
+  summary: 'Give a requirement a new ID after two branches took the same one; each citing item whose latest version is unruled gets a new version naming the new ID.',
   usage: `srs-studio renumber <id> [<new-id>] [--json]
 
 Without <new-id> the next free ID in the same area and sub-area is allocated. Refused once the
@@ -20,8 +20,8 @@ requirement has a human ruling or an accepted ruling on the default branch.`,
     }
     printLines(io, [
       `${result.from} is now ${result.to}  ${result.path}`,
-      ...result.rewritten.map((path) => `  citation updated: ${path}`),
-      ...(result.kept.length === 0 ? [] : [`  ${String(result.kept.length)} ruled-on version(s) still cite ${result.from}; their wording stays as ruled.`]),
+      ...result.rewritten.map((path) => `  new version citing ${result.to}: ${path}`),
+      ...(result.kept.length === 0 ? [] : [`  ${String(result.kept.length)} item(s) whose latest version is ruled on still cite ${result.from}; their wording stays as ruled.`]),
       ...result.outside.map((place) => `  mentioned outside srs/ (fix by hand): ${place}`),
     ]);
     return EXIT_OK;
