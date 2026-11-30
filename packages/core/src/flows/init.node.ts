@@ -10,7 +10,8 @@ import { LOCAL_STATE_DIR } from '../store/runtime-paths.node.js';
 import { createFile, readText, replaceFile } from '../store/fs.node.js';
 
 const GITATTRIBUTES_LINE = `${SRS_DIR}/** text eol=lf`;
-const GITIGNORE_LINE = `${LOCAL_STATE_DIR}/`;
+// The store's per-file lock and temp files (store/fs.node.ts) sit beside item files while a write runs.
+const GITIGNORE_LINES = [`${LOCAL_STATE_DIR}/`, `${SRS_DIR}/**/*.lock`, `${SRS_DIR}/**/*.tmp`];
 
 export interface InitResult {
   readonly root: string;
@@ -41,14 +42,16 @@ export async function initProject(root: string, env: Pick<OpEnv, 'random'>): Pro
   await mkdir(join(root, SRS_DIR), { recursive: true });
   const written = [CONFIG_FILE, `${SRS_DIR}/`];
   if (await ensureLine(join(root, '.gitattributes'), GITATTRIBUTES_LINE)) written.push('.gitattributes');
-  if (await ensureLine(join(root, '.gitignore'), GITIGNORE_LINE)) written.push('.gitignore');
+  let ignoreChanged = false;
+  for (const line of GITIGNORE_LINES) ignoreChanged = (await ensureLine(join(root, '.gitignore'), line)) || ignoreChanged;
+  if (ignoreChanged) written.push('.gitignore');
   return {
     root,
     projectUid: config.project.uid,
     written,
     next: {
       serve: 'npx srs-studio serve',
-      propose: `npx srs-studio propose --area ${config.defaultArea} --text "The system shall ..."`,
+      propose: `npx srs-studio propose --area ${config.defaultArea} --priority ${config.priorities[1] ?? config.priorities[0] ?? 'P2'} --verify ${config.verify[0] ?? 'Test'} --text "The system shall ..."`,
     },
   };
 }
