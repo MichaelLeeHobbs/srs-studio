@@ -1,0 +1,39 @@
+// The local server's wire contract: shared by `srs-studio serve` and the client, so neither spells these twice.
+
+// Every request but the bootstrap page carries the run's token in this header (lower case, as Node reads it).
+export const TOKEN_HEADER = 'x-srs-token';
+
+// The URL fragment the server prints is `#token=<token>`; the bootstrap page moves it here and clears it.
+export const TOKEN_FRAGMENT_KEY = 'token';
+export const TOKEN_STORAGE_KEY = 'srs-studio.token';
+
+// The element the bootstrap page renders for the client to mount into.
+export const CLIENT_ROOT_ID = 'root';
+
+// Request bodies above this are refused before parsing (a bulk decision on a few thousand items fits).
+export const MAX_BODY_BYTES = 4 * 1024 * 1024;
+
+// The most items one decisions submit or bulk job may name.
+export const MAX_DECISION_ITEMS = 10_000;
+
+export const API = {
+  snapshot: '/api/snapshot',
+  events: '/api/events',
+  item: (kind: string, id: string) => `/api/items/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`,
+  diff: (kind: string, id: string, from: string, to: string) =>
+    `/api/items/${encodeURIComponent(kind)}/${encodeURIComponent(id)}/diff?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+  save: '/api/items/save',
+  revert: '/api/items/revert',
+  decisions: '/api/decisions',
+  bulkJob: '/api/jobs/decisions',
+  job: (job: string) => `/api/jobs/${encodeURIComponent(job)}`,
+  requests: '/api/requests',
+  answer: (request: string) => `/api/requests/${encodeURIComponent(request)}/answer`,
+  orphans: '/api/orphans',
+  applyOrphan: '/api/orphans/apply',
+  delegations: '/api/delegations',
+  revokeDelegation: (id: string) => `/api/delegations/${encodeURIComponent(id)}/revoke`,
+  replay: '/api/replay',
+  findings: '/api/findings',
+  boot: '/app/boot.json',
+} as const;

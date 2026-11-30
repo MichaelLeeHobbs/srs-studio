@@ -73,10 +73,13 @@ async function writeRulings(
   return ruled;
 }
 
-export async function ruleAsOwner(ctx: ProjectContext, caller: HumanCaller, decisions: readonly HumanDecision[], options: { readonly bulk?: boolean } = {}): Promise<HumanRuled[]> {
+export const BULK_ID_PATTERN = /^b-[A-Za-z0-9]{8}$/;
+
+// bulk: true mints a bulk id for this call; a bulk id string continues one bulk decision across calls.
+export async function ruleAsOwner(ctx: ProjectContext, caller: HumanCaller, decisions: readonly HumanDecision[], options: { readonly bulk?: boolean | string } = {}): Promise<HumanRuled[]> {
   const by = humanActor(caller);
   const at = ctx.env.now().toISOString();
-  const bulk = options.bulk === true ? `b-${ctx.env.random(8, ALPHANUMERIC)}` : undefined;
+  const bulk = options.bulk === true ? `b-${ctx.env.random(8, ALPHANUMERIC)}` : options.bulk === false ? undefined : options.bulk;
   return writeRulings(
     ctx,
     decisions.map((decision) => ({

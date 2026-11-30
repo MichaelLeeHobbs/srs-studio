@@ -5,6 +5,7 @@ import { z } from 'zod';
 
 import { answerItemSchema } from '../flows/answer.js';
 import {
+  BULK_ID_PATTERN,
   answerRequest,
   applyAnswerAsOwner,
   createAsOwner,
@@ -29,14 +30,15 @@ const content = z.record(z.string(), z.unknown());
 export const humanOps = {
   rule: humanOp({
     name: 'rule',
-    summary: "Accept, reject or defer exact versions with the owner's words, stored as typed. bulk marks one bulk decision.",
+    summary:
+      "Accept, reject or defer exact versions with the owner's words, stored as typed. bulk marks one bulk decision; a bulk id (b-xxxxxxxx) lets one decision span several calls.",
     args: [],
     input: z.strictObject({
       items: z
         .array(z.strictObject({ kind: kindSchema.default('requirement'), id, vid: vidSchema, status: rulingStatusSchema, seen: ridSchema.nullable().optional() }))
         .min(1),
       words: z.string(),
-      bulk: z.boolean().default(false),
+      bulk: z.union([z.boolean(), z.string().regex(BULK_ID_PATTERN)]).default(false),
     }),
     run: async (ctx, input) =>
       ruleAsOwner(
