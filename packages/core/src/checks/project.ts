@@ -68,7 +68,7 @@ function configFindings(file: string, item: AnyItem, config: SrsConfig): Finding
     );
   }
   const problem = keyRuleProblem(item.kind, item.id, config);
-  if (problem !== null) findings.push(error('schema', target, `"${item.id}" is not a valid ${kindRegistry[item.kind].label} ID: ${problem}.`, item.kind === 'requirement' ? fix('renumber', item.id) : gitFix('diff', 'HEAD', '--', file)));
+  if (problem !== null) findings.push(error('schema', target, `"${item.id}" is not a valid ${kindRegistry[item.kind].label} ID: ${problem}.`, gitFix('diff', 'HEAD', '--', file)));
   return findings;
 }
 

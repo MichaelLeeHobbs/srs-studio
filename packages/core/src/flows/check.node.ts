@@ -41,7 +41,8 @@ async function branchPaths(ctx: ProjectContext): Promise<string[] | null> {
   const base = defaultBranch === null ? null : await git.mergeBase(defaultBranch, 'HEAD');
   if (base === null) return null;
   const srs = await ctx.treePath(SRS_DIR);
-  const prefix = srs.slice(0, -SRS_DIR.length);
+  const treePrefix = await ctx.treePrefix();
+  const prefix = treePrefix === '' ? '' : `${treePrefix}/`;
   const committed = await git.changedPaths(base, 'HEAD', srs);
   const status = await git.command(['status', '--porcelain=v1', '-z', '--untracked-files=all', '--', srs]);
   // Porcelain -z entries are "XY path"; a rename adds the old path as its own entry.
@@ -67,17 +68,18 @@ export async function checkProject(ctx: ProjectContext, input: CheckOpInput): Pr
   const result = runChecks({ config: ctx.config, files, now: ctx.env.now() }, { ...(only === undefined ? {} : { only }), extraChecks });
   const extra: Finding[] = tree.problems
     .filter((problem) => problem.code === 'unknown-file')
-    .map((problem) => ({ ...problem, severity: 'error', fix: problem.fix ?? gitFix('rm', '--', problem.path), kind: null, id: null, file: problem.path }));
+    .map((problem) => ({ ...problem, severity: 'error', fix: problem.fix ?? gitFix('status', '--short', '--', problem.path), kind: null, id: null, file: problem.path }));
   extra.push(
     ...malformed.map((bad): Finding => ({ severity: 'warning', code: 'request-invalid', message: `Request file ${bad.file} cannot be read: ${bad.message}`, fix: null, kind: null, id: null, file: null })),
   );
-  if (ctx.git.available) {
-    const srs = await ctx.treePath(SRS_DIR);
-    const generated = await checkGeneratedCommitted(ctx.git, { treePrefix: srs.slice(0, -SRS_DIR.length).replace(/\/$/, '') });
+  // Findings about the repository and the journal, not about items: only a whole-project check reports them.
+  const whole = only === undefined;
+  if (whole && ctx.git.available) {
+    const generated = await checkGeneratedCommitted(ctx.git, { treePrefix: await ctx.treePrefix() });
     const unknown = new Set(extra.map((finding) => finding.file));
     extra.push(...generated.filter((finding) => !unknown.has(finding.file)));
   }
-  const { unreadable } = await readJournal(ctx);
+  const { unreadable } = whole ? await readJournal(ctx) : { unreadable: 0 };
   if (unreadable > 0) {
     const lines = unreadable === 1 ? '1 line' : `${String(unreadable)} lines`;
     extra.push({

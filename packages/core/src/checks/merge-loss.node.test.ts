@@ -213,7 +213,9 @@ describe('merge-loss for a project in a subfolder of the repository', () => {
     if (!opened.available) throw new Error(opened.message);
     try {
       const findings = await checkKeep(opened, { keep: ['kept'], srsDir: 'apps/x/srs' });
-      expect(findings.map((finding) => [finding.code, finding.file])).toEqual([['lost-version', 'srs/req/ACCT/ACCT-MSET-01.json']]);
+      expect(findings.map((finding) => [finding.code, finding.file, finding.fix])).toEqual([
+        ['lost-version', 'srs/req/ACCT/ACCT-MSET-01.json', { verb: 'git', args: ['show', 'kept:./srs/req/ACCT/ACCT-MSET-01.json'] }],
+      ]);
     } finally {
       await opened.close();
     }
@@ -245,6 +247,8 @@ describe('merge-loss for a project in a subfolder of the repository', () => {
         ['.srs-studio/markdown/README.md', 'error', { verb: 'git', args: ['rm', '--cached', '--', '.srs-studio/markdown/README.md'] }],
         ['docs/srs/ACCT.md', 'error', { verb: 'git', args: ['rm', '--cached', '--', 'docs/srs/ACCT.md'] }],
       ]);
+      const scoped = await checkProject(ctx, { scope: 'all', only: ['ACCT-MSET-01'] });
+      expect(scoped.findings.filter((finding) => finding.code === 'generated-committed')).toEqual([]);
     } finally {
       await ctx.close();
       await git(repo, 'switch', 'lossy');

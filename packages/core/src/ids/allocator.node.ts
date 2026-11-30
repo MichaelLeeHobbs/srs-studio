@@ -131,6 +131,11 @@ export class IdAllocator {
     }
   }
 
+  // The project root's folder inside the repository's trees, "/" separated; "" at the repository root.
+  get treePrefix(): string {
+    return this.#treePrefix;
+  }
+
   // A project-relative path ("srs/req/...") as a path inside the repository's trees.
   treePath(projectPath: string): string {
     return withTreePrefix(this.#treePrefix, projectPath);

@@ -84,7 +84,7 @@ describe('propose under a racing writer', () => {
     expect(await textOf('PAY-CARD-01')).toBe('The site shall accept card payments.');
   });
 
-  it('gives two proposals racing in one project different IDs', async () => {
+  it('lets two proposals started together in one project both land, under different IDs', async () => {
     project = await testProject();
     const propose1 = project.agent('s-one').call('propose', { items: [{ area: 'NOTE', sub: 'MAIL', content: requirementContent('The site shall mail a weekly digest.') }] });
     const propose2 = project.agent('s-two').call('propose', { items: [{ area: 'NOTE', sub: 'MAIL', content: requirementContent('The site shall mail a receipt for each payment.') }] });

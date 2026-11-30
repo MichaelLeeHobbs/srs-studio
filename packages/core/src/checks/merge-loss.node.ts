@@ -64,11 +64,19 @@ function target(found: Located): FindingTarget {
   return { kind: found.item.kind, id: found.item.id, file: found.path };
 }
 
-function compare(kept: Located, ref: string, result: Located | undefined, head: string, prefix: string): Finding[] {
+function compare(kept: Located, ref: string, result: Located | undefined, head: string): Finding[] {
   const what = `${kept.item.kind} ${kept.item.id}`;
-  const restore = gitFix('show', `${ref}:${prefix}${kept.path}`);
+  // Fix paths are relative to the project root, as every other fix's are; "./" makes git read them so.
+  const restore = gitFix('show', `${ref}:./${kept.path}`);
   if (result === undefined) {
-    return [error('lost-item', target(kept), `${what} (uid ${kept.item.uid}) from ${ref} is missing or unreadable in ${head}; bring its file back from ${ref}.`, restore)];
+    return [
+      error(
+        'lost-item',
+        target(kept),
+        `${what} (uid ${kept.item.uid}) from ${ref} is missing or unreadable in ${head}; bring its file back from ${ref}.`,
+        gitFix('restore', `--source=${ref}`, '--', kept.path),
+      ),
+    ];
   }
   const findings: Finding[] = [];
   const versions = new Map(result.item.versions.map((version) => [version.vid, version]));
@@ -123,7 +131,7 @@ export async function checkKeep(git: GitReader | GitUnavailable, options: KeepOp
 
   const findings: Finding[] = [];
   for (const [ref, paths] of changed) {
-    for (const kept of await itemsAt(git, ref, paths, prefix)) findings.push(...compare(kept, ref, byUid.get(kept.item.uid), head, prefix));
+    for (const kept of await itemsAt(git, ref, paths, prefix)) findings.push(...compare(kept, ref, byUid.get(kept.item.uid), head));
   }
   return findings;
 }

@@ -449,6 +449,8 @@ describe('journal, replay and the authority checks', () => {
     expect(await unreadable()).toEqual([]);
     await appendFile(join(project.root, '.srs-studio', 'journal.ndjson'), 'not json\n{"type":"ruling","proj');
     expect(await unreadable()).toEqual([expect.objectContaining({ severity: 'warning', file: null, message: expect.stringMatching(/^2 lines of the journal/) as unknown })]);
+    const scoped = await project.agent().call('check', { scope: 'all', only: [id] });
+    expect(scoped.findings.filter((finding) => finding.code === 'journal-unreadable')).toEqual([]);
   });
 
   it('flags a hand-written human ruling and not one the server journaled', async () => {
