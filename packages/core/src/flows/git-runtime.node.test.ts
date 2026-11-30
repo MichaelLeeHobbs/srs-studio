@@ -45,21 +45,28 @@ describe('runtime files in a git repository', () => {
     expect(await unjournaled()).toEqual([id]);
   });
 
-  it('refuses a standing delegation only a remote ref holds, and check reports it the same way', async () => {
+  it('honours a standing delegation from the journal only: clean with the journal, a warning and a refusal with only a remote copy, an error with neither', async () => {
     project = await repoProject();
     const [row] = await project.agent().call('propose', { items: [{ area: 'ACCT', sub: 'MSET', content: requirementContent('The site shall be deferred elsewhere.') }] });
     const id = row?.id ?? '';
     const standing = await project.owner().call('delegate_standing', { words: 'any agent may defer ACCT', scope: { type: 'area', id: 'ACCT' }, actions: ['defer'] });
     await git(project.root, 'add', '-A');
-    await git(project.root, 'commit', '-q', '-m', 'standing delegation made on another machine');
+    await git(project.root, 'commit', '-q', '-m', 'standing delegation');
     await git(project.root, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
-    // This machine's journal is gone: the delegation now exists only in the tree and on the remote ref.
+    const reported = async () =>
+      (await project.agent().call('check', { scope: 'all' })).findings
+        .filter((finding) => finding.code === 'delegation-unjournaled')
+        .map((finding) => [finding.id, finding.severity]);
+    expect(await reported()).toEqual([]);
+
+    // As on another machine: the journal is gone, and only the remote ref still holds the delegation.
     await rm(join(project.root, '.home'), { recursive: true, force: true });
+    expect(await reported()).toEqual([[standing.id, 'warning']]);
     const refused = await project.agent().call('defer_under_delegation', { items: [{ id }] }).catch((error: unknown) => error);
     expect(isSrsError(refused) ? refused.code : refused).toBe('delegation-unjournaled');
-    const findings = (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'delegation-unjournaled');
-    expect(findings.map((finding) => [finding.id, finding.severity])).toEqual([[standing.id, 'error']]);
-    expect(findings[0]?.message).toMatch(/re-creates it here/);
+
+    await git(project.root, 'update-ref', '-d', 'refs/remotes/origin/main');
+    expect(await reported()).toEqual([[standing.id, 'error']]);
   });
 
   it('export refuses a folder inside the repository that git does not ignore, and allows an ignored one or one outside', async () => {
