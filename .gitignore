@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.srs-studio/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
+.claude/plans/
+.claude/agent-memory-local/
