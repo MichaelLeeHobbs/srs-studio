@@ -26,9 +26,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@srs-studio/core": "workspace:*"
+    "@modelcontextprotocol/server": "catalog:",
+    "@srs-studio/core": "workspace:*",
+    "zod": "catalog:"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:",
