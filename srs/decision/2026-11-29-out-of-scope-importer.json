@@ -46,6 +46,48 @@
         "quote": null,
         "note": "epic #1 \"Out of scope\" and \"Decided, don't reopen\"; design comment \"Decisions taken\" 2; first review pass 2026-11-30"
       }
+    },
+    {
+      "n": 3,
+      "vid": "XlDs2Gfo",
+      "basis": "7pJpDdzd",
+      "at": "2026-11-30T19:33:48.999Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Out of scope: an importer from the old markdown format",
+        "text": "srs-studio will not ship an importer that reads a markdown SRS and writes items. An old SRS migrates once, by an agent proposing its rows with their existing IDs, and the owner rules on them in bulk in the review client. An importer would either write rulings no human made or duplicate the propose path.\nSRS: none"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Out of scope\"; SRS: none marks an out-of-scope decision on purpose, so decision-uncited skips it"
+      }
+    },
+    {
+      "n": 4,
+      "vid": "bGMPihUB",
+      "basis": "XlDs2Gfo",
+      "at": "2026-11-30T19:34:00.852Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Out of scope: an importer from the old markdown format",
+        "text": "srs-studio will not ship an importer that reads a markdown SRS and writes items. An old SRS migrates once, by an agent proposing its rows with their existing IDs, and the owner rules on them in bulk in the review client. An importer would either write rulings no human made or duplicate the propose path.\nSRS: none"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Out of scope\" and \"Decided, don't reopen\"; design comment \"Decisions taken\" 2; SRS: none marks an out-of-scope decision on purpose, so decision-uncited skips it"
+      }
     }
   ],
   "rulings": []

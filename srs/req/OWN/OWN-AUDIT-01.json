@@ -84,6 +84,29 @@
         "quote": null,
         "note": "design comment on #1 \"Journal\"; issue #8; packages/core/src/store/runtime-paths.node.ts; first review pass 2026-11-30"
       }
+    },
+    {
+      "n": 4,
+      "vid": "YC90Acm5",
+      "basis": "FlZtz9Ee",
+      "at": "2026-11-30T19:33:49.845Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When the project is in a git repository, srs-studio shall append every human ruling to a journal kept outside the repository, writing all rulings from one submit in a single append, including those written before a later item in the submit failed.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-journal-no-size-cap",
+        "quote": null,
+        "note": "design comment on #1 \"Journal\"; issue #8; packages/core/src/store/runtime-paths.node.ts; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

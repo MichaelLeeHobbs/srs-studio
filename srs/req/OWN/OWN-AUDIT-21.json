@@ -41,6 +41,29 @@
         "quote": null,
         "note": "first review pass 2026-11-30 missing row 4; design comment on #1 \"Journal\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "w7nq9U4C",
+      "basis": "SFN63yeb",
+      "at": "2026-11-30T19:33:51.576Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall only append to the journal, never changing or removing a line already written.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-journal-no-size-cap",
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 4; design comment on #1 \"Journal\""
+      }
     }
   ],
   "rulings": []

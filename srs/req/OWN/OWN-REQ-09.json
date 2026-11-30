@@ -41,6 +41,29 @@
         "quote": null,
         "note": "first review pass 2026-11-30 missing row 3; packages/core/src/flows/requests.node.ts"
       }
+    },
+    {
+      "n": 2,
+      "vid": "ZJHxreeQ",
+      "basis": "iep99IPW",
+      "at": "2026-11-30T19:33:53.224Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall append every answer the owner gives to a request to the journal.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-journal-no-size-cap",
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 3; packages/core/src/flows/requests.node.ts"
+      }
     }
   ],
   "rulings": []
