@@ -15,7 +15,7 @@ import { loadTree } from '../store/items.node.js';
 import { answerSchema, type AnswerItem } from './answer.js';
 import { ACTION_STATUS, ANY_SESSION } from './delegation.js';
 import { createDelegation, revokeDelegation, type ResolvedDelegation } from './delegation.node.js';
-import { lastRid, updateItem, validItem, withRuling, withVersion, type RulingDraft } from './items.node.js';
+import { lastRid, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type RulingDraft } from './items.node.js';
 import { appendJournal, journalKey, readJournal, type JournalEntry, type JournalRulingEntry } from './journal.node.js';
 import type { ProjectContext } from './project.node.js';
 import { answerHash, readAnswers, readRequest, samePath, shownHash, verifiedAnswer } from './requests.node.js';
@@ -112,19 +112,46 @@ export interface OwnerSave {
   readonly acceptWords?: string | undefined;
 }
 
+export interface OwnerSaved {
+  readonly id: string;
+  readonly vid: string;
+  readonly n: number;
+  readonly ruled: HumanRuled | null;
+}
+
+async function acceptSaved(ctx: ProjectContext, caller: HumanCaller, id: string, version: { readonly vid: string; readonly n: number }, acceptWords: string | undefined): Promise<OwnerSaved> {
+  const ruled = acceptWords === undefined ? [] : await ruleAsOwner(ctx, caller, [{ kind: 'requirement', id, vid: version.vid, status: 'Accepted', words: acceptWords }]);
+  return { id, vid: version.vid, n: version.n, ruled: ruled[0] ?? null };
+}
+
 // The owner's own wording is a version by the owner; it never carries a pack source, so pack text never
 // becomes human-authored.
-export async function saveAsOwner(ctx: ProjectContext, caller: HumanCaller, input: OwnerSave): Promise<{ readonly id: string; readonly vid: string; readonly n: number; readonly ruled: HumanRuled | null }> {
+export async function saveAsOwner(ctx: ProjectContext, caller: HumanCaller, input: OwnerSave): Promise<OwnerSaved> {
   const by = humanActor(caller);
-  const written = await updateItem(ctx, 'requirement', input.id, (item) =>
-    withVersion(item, { content: input.content, by, at: ctx.env.now().toISOString(), basis: input.basis, source: OWNER_SOURCE }, ctx.env.random),
-  );
-  const version = latestVersion(written.item);
-  const ruled =
-    input.acceptWords === undefined
-      ? []
-      : await ruleAsOwner(ctx, caller, [{ kind: 'requirement', id: input.id, vid: version.vid, status: 'Accepted', words: input.acceptWords }]);
-  return { id: input.id, vid: version.vid, n: version.n, ruled: ruled[0] ?? null };
+  const written = await updateItem(ctx, 'requirement', input.id, (item) => {
+    if (input.basis !== undefined && input.basis !== latestVersion(item).vid) {
+      throw new SrsError('stale-basis', `${item.id} has a newer version than the one you edited; read it again and redo the edit.`, { verb: 'get', args: [item.id] });
+    }
+    return withVersion(item, { content: input.content, by, at: ctx.env.now().toISOString(), basis: input.basis, source: OWNER_SOURCE }, ctx.env.random);
+  });
+  return acceptSaved(ctx, caller, input.id, latestVersion(written.item), input.acceptWords);
+}
+
+export interface OwnerRevert {
+  readonly id: string;
+  readonly to: string;
+  readonly acceptWords?: string | undefined;
+}
+
+// Same source shape as an agent's revert (the note names the version copied), minus anything the old
+// version's source carried: the owner's versions never carry a pack source.
+export async function revertAsOwner(ctx: ProjectContext, caller: HumanCaller, input: OwnerRevert): Promise<OwnerSaved> {
+  const by = humanActor(caller);
+  const written = await updateItem(ctx, 'requirement', input.id, (item) => {
+    const target = revertTarget(item, input.to);
+    return withVersion(item, { content: target.content, by, at: ctx.env.now().toISOString(), source: { ...OWNER_SOURCE, note: revertNote(target) } }, ctx.env.random);
+  });
+  return acceptSaved(ctx, caller, input.id, latestVersion(written.item), input.acceptWords);
 }
 
 export interface OwnerCreate {
@@ -135,7 +162,7 @@ export interface OwnerCreate {
 }
 
 // "Add your first requirement": a new requirement whose first version is the owner's.
-export async function createAsOwner(ctx: ProjectContext, caller: HumanCaller, input: OwnerCreate): Promise<{ readonly id: string; readonly vid: string; readonly n: number; readonly ruled: HumanRuled | null }> {
+export async function createAsOwner(ctx: ProjectContext, caller: HumanCaller, input: OwnerCreate): Promise<OwnerSaved> {
   const by = humanActor(caller);
   const at = ctx.env.now().toISOString();
   const area = input.area ?? ctx.config.defaultArea;
@@ -153,12 +180,7 @@ export async function createAsOwner(ctx: ProjectContext, caller: HumanCaller, in
       rulings: [],
     }),
   );
-  const version = latestVersion<unknown>(created.item);
-  const ruled =
-    input.acceptWords === undefined
-      ? []
-      : await ruleAsOwner(ctx, caller, [{ kind: 'requirement', id: created.id, vid: version.vid, status: 'Accepted', words: input.acceptWords }]);
-  return { id: created.id, vid: version.vid, n: version.n, ruled: ruled[0] ?? null };
+  return acceptSaved(ctx, caller, created.id, latestVersion<unknown>(created.item), input.acceptWords);
 }
 
 export async function answerRequest(

@@ -12,7 +12,7 @@ import { canonicalJson } from '../shared/canonical.js';
 import { SrsError } from '../shared/errors.js';
 import { parseOrThrow } from '../shared/validate.js';
 import { createItem } from '../store/items.node.js';
-import { EMPTY_SOURCE, findVersion, updateItem, validItem, withVersion, type SourceInput } from './items.node.js';
+import { EMPTY_SOURCE, revertNote, revertTarget, updateItem, validItem, withVersion, type SourceInput } from './items.node.js';
 import type { ProjectContext } from './project.node.js';
 
 // Delegations, verdicts and requests each have their own op, with their own rules.
@@ -182,11 +182,8 @@ export async function edit(ctx: ProjectContext, by: AgentActor, input: EditInput
 export async function revert(ctx: ProjectContext, by: AgentActor, input: { readonly kind: Kind; readonly id: string; readonly to: string }): Promise<{ readonly id: string; readonly vid: string; readonly n: number }> {
   assertProposable(ctx, input.kind);
   const written = await updateItem(ctx, input.kind, input.id, (item) => {
-    const target = findVersion(item, input.to);
-    const latest = latestVersion<unknown>(item);
-    if (canonicalJson(target.content) === canonicalJson(latest.content)) throw new SrsError('no-change', `${item.id} already says what version ${String(target.n)} says.`);
-    const note = `revert to version ${String(target.n)}`;
-    return withVersion(item, { content: target.content, by, at: ctx.env.now().toISOString(), source: { ...target.source, note } }, ctx.env.random);
+    const target = revertTarget(item, input.to);
+    return withVersion(item, { content: target.content, by, at: ctx.env.now().toISOString(), source: { ...target.source, note: revertNote(target) } }, ctx.env.random);
   });
   const version = latestVersion<unknown>(written.item);
   return { id: input.id, vid: version.vid, n: version.n };
