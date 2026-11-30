@@ -39,6 +39,28 @@
         "quote": null,
         "note": "issue #14"
       }
+    },
+    {
+      "n": 2,
+      "vid": "F6hw1u1y",
+      "basis": "hMB5lTt0",
+      "at": "2026-11-30T16:16:42.845Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-vQuRmF3Y",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The requirement detail shall let the owner pick any two versions and show their field-by-field comparison.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #14"
+      }
     }
   ],
   "rulings": []

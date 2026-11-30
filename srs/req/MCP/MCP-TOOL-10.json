@@ -39,6 +39,28 @@
         "quote": null,
         "note": "packages/core/src/ops/agent-ops.node.ts (edit); skills/srs/SKILL.md \"Mode 2\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "yXamPP5U",
+      "basis": "WtUReJi1",
+      "at": "2026-11-30T16:16:20.838Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-Y9QwuB8r",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content and, optionally, the version id it was edited from, and shall refuse the edit when that version id is given and a newer version exists.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit, basis optional); packages/core/src/flows/write.node.ts"
+      }
     }
   ],
   "rulings": []

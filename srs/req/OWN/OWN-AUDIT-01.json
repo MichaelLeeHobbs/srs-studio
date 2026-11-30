@@ -39,6 +39,28 @@
         "quote": null,
         "note": "design comment on #1 \"Journal\"; issue #8"
       }
+    },
+    {
+      "n": 2,
+      "vid": "FyAfSHJK",
+      "basis": "1ExvZSn2",
+      "at": "2026-11-30T16:16:20.040Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-A3JzDMmw",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When the project is in a git repository, srs-studio shall append every human ruling to a journal kept outside the repository, in the user's home folder under the project uid, writing a bulk decision as one batch.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Journal\"; issue #8; packages/core/src/store/runtime-paths.node.ts"
+      }
     }
   ],
   "rulings": []

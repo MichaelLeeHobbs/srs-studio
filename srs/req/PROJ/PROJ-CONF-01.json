@@ -39,6 +39,28 @@
         "quote": null,
         "note": "design comment on #1 \"ID pattern\"; issue #4 tests for both styles"
       }
+    },
+    {
+      "n": 2,
+      "vid": "QbJhEO41",
+      "basis": "JJCZ6pa9",
+      "at": "2026-11-30T16:16:50.225Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-k4AFviVC",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let a project set its requirement ID pattern from the placeholders area code, optional sub-area code and a zero-padded number of a stated width, defaulting to area, sub-area and a two-digit number, and shall drop the sub-area code and its separator from the ID of a requirement with no sub-area.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"ID pattern\"; packages/core/src/config/id-pattern.ts"
+      }
     }
   ],
   "rulings": []

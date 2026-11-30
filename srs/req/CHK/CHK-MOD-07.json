@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-MOD-07",
+  "uid": "GJ3QZBCA",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "MOD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "mI21QkKX",
+      "basis": null,
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When the access module is on, srs-studio shall report a grant naming a role, group or permission that does not exist.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (grant-target)"
+      }
+    }
+  ],
+  "rulings": []
+}

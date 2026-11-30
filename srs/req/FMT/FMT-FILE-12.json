@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "FMT-FILE-12",
+  "uid": "GG8AVNH3",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "FMT",
+      "sub": "FILE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "g1weypaA",
+      "basis": null,
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall read the project config from srs.config.json at the project root, with the fields schema, project.uid, idPattern, defaultArea, modules, priorities, verify, customFields and packs.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #4 (config schema); packages/core/src/config/schema.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

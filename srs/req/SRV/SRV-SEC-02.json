@@ -39,6 +39,28 @@
         "quote": null,
         "note": "design comment on #1 \"Human path\" (a speed bump, not proof); packages/srs-studio/src/serve/agent-env.ts"
       }
+    },
+    {
+      "n": 2,
+      "vid": "aNP5PXR0",
+      "basis": "2mCS0VPV",
+      "at": "2026-11-30T16:16:46.540Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-whzbnK8e",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to start the local server when the environment shows it is running inside a known coding agent's shell.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Human path\" (a speed bump, not proof); issue #11 (for example CLAUDECODE); packages/srs-studio/src/serve/agent-env.ts"
+      }
     }
   ],
   "rulings": []

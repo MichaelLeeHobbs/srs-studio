@@ -45,8 +45,9 @@ serves contributors working in this repo.
 ## This project's own SRS
 
 srs-studio's requirements are kept with srs-studio itself: `srs.config.json` and the items under `srs/`.
-Write them only through the CLI or MCP tools (the `srs` skill in `skills/srs`), never by editing item
-files. Run the CLI from this checkout with `node packages/srs-studio/bin/srs-studio.js` after `pnpm build`.
+Write them only through srs-studio's own tools (the `srs` skill in `skills/srs`), never by editing item
+files. Until the package is published the plugin's MCP server can't start, so use the CLI from this
+checkout: `node packages/srs-studio/bin/srs-studio.js` after `pnpm build`.
 
 ## Decisions that change behaviour update the SRS
 

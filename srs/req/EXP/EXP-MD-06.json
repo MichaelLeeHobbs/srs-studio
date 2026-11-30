@@ -39,6 +39,28 @@
         "quote": null,
         "note": "issue #7 comment (default .srs-studio/markdown)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "RkQUeK4L",
+      "basis": "SORovZDg",
+      "at": "2026-11-30T16:16:30.330Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-DHl7BYCs",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall write the markdown export to a git-ignored folder by default.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-out-of-scope-committed-markdown",
+        "quote": null,
+        "note": "issue #7 comment (default .srs-studio/markdown)"
+      }
     }
   ],
   "rulings": []

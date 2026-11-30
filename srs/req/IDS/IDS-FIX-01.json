@@ -39,6 +39,28 @@
         "quote": null,
         "note": "design comment on #1 \"Writes, IDs and git\" (renumber)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "VYdCNJMw",
+      "basis": "yxc8LXSa",
+      "at": "2026-11-30T16:16:29.582Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-AkroxjVg",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall give a requirement a new ID after two branches took the same one, rewriting citations of the old ID inside the SRS and recording the old ID on the item.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Writes, IDs and git\" (renumber)"
+      }
     }
   ],
   "rulings": []

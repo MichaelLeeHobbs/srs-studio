@@ -39,6 +39,28 @@
         "quote": null,
         "note": "issue #6 (verdict-target, verdict-stale, verdict-evidence, verdict-independence)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "WtNBxd6R",
+      "basis": "NKeB3TEO",
+      "at": "2026-11-30T16:16:24.127Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-YM3ZVIyQ",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a verdict on a version the requirement does not have.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (verdict-target, verdict-stale, verdict-evidence, verdict-independence)"
+      }
     }
   ],
   "rulings": []

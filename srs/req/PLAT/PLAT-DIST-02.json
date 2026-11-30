@@ -39,6 +39,28 @@
         "quote": null,
         "note": "LICENSE; brainstorm (open source, MIT)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "D4LvDiYU",
+      "basis": "ODcfeMa1",
+      "at": "2026-11-30T16:17:19.125Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-rhDF5oCI",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's packages shall be released under the MIT licence.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "LICENSE; epic #1 \"Repos\""
+      }
     }
   ],
   "rulings": []

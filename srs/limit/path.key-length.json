@@ -32,6 +32,33 @@
         "quote": null,
         "note": "packages/core/src/kinds/paths.ts MAX_KEY_LENGTH"
       }
+    },
+    {
+      "n": 2,
+      "vid": "YnWhnyIt",
+      "basis": "r6mj7iCz",
+      "at": "2026-11-30T16:16:58.326Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QqqehA5Q",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "characters in an item key that maps to a file name",
+        "default": 200,
+        "unit": "characters",
+        "range": {
+          "min": 200,
+          "max": 200
+        },
+        "changeableBy": [],
+        "reason": "Keeps the full path under Windows' 260-character limit in a typical checkout."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/kinds/paths.ts MAX_KEY_LENGTH"
+      }
     }
   ],
   "rulings": []

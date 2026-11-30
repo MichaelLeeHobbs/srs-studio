@@ -39,6 +39,28 @@
         "quote": null,
         "note": "issue #6 acceptance criteria"
       }
+    },
+    {
+      "n": 2,
+      "vid": "GcBwWbhb",
+      "basis": "Rlm8Otgy",
+      "at": "2026-11-30T16:16:24.959Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-kPokRAKw",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When comparing near duplicates, srs-studio shall ignore words that appear in more than the boilerplate share of requirements (limit near-duplicate.boilerplate-share).",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 acceptance criteria"
+      }
     }
   ],
   "rulings": []

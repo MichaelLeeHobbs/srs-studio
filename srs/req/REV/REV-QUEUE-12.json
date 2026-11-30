@@ -39,6 +39,28 @@
         "quote": null,
         "note": "For later (owner to Defer): design comment on #1 \"Decisions taken\" 4. Returns with the sentence grammar."
       }
+    },
+    {
+      "n": 2,
+      "vid": "8wBk4KwS",
+      "basis": "7hAX111A",
+      "at": "2026-11-30T16:16:42.125Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-c5h6t8TF",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review client shall let the owner answer a debate's numbered questions.",
+        "priority": "P3",
+        "verify": "Demonstration",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-debate-questions-later",
+        "quote": null,
+        "note": "For later (owner to Defer): design comment on #1 \"Decisions taken\" 4. Returns with the sentence grammar."
+      }
     }
   ],
   "rulings": []

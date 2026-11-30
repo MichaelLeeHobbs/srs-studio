@@ -32,6 +32,33 @@
         "quote": null,
         "note": "packages/core/src/checks/near-duplicate.ts; design comment on #1 \"Checks\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "ls5Kn7Xw",
+      "basis": "9KacZQ8n",
+      "at": "2026-11-30T16:16:55.349Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-VbWw01lY",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "word-set similarity at which two requirements are near duplicates",
+        "default": 0.6,
+        "unit": null,
+        "range": {
+          "min": 0.6,
+          "max": 0.6
+        },
+        "changeableBy": [],
+        "reason": "The value the design chose for flagging near duplicates (Jaccard 0.6): high enough that rows sharing common phrasing pass, low enough to catch a reworded copy. Change it only with evidence from real use."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/checks/near-duplicate.ts; design comment on #1 \"Checks\""
+      }
     }
   ],
   "rulings": []

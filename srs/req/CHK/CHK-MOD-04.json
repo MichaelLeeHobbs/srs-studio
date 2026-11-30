@@ -39,6 +39,28 @@
         "quote": null,
         "note": "issue #6 (pack-unpinned, applicability-reason)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "ZnRYQTEY",
+      "basis": "sqIdANxf",
+      "at": "2026-11-30T16:16:23.185Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-dgcrZ1jJ",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report an item from a pack the project has not pinned.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (pack-unpinned, applicability-reason)"
+      }
     }
   ],
   "rulings": []

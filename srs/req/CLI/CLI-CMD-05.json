@@ -39,6 +39,28 @@
         "quote": null,
         "note": "issue #9"
       }
+    },
+    {
+      "n": 2,
+      "vid": "VmYICmcJ",
+      "basis": "crM6qOAV",
+      "at": "2026-11-30T16:16:31.104Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-5u8LC5yv",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio check shall print each finding as file, code and message followed by its fix.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9"
+      }
     }
   ],
   "rulings": []

@@ -39,6 +39,28 @@
         "quote": null,
         "note": "issue #8 (agent-ruling-uncovered); packages/core/src/checks/authority.ts"
       }
+    },
+    {
+      "n": 2,
+      "vid": "ld8C9EMv",
+      "basis": "psZhjmOg",
+      "at": "2026-11-30T16:16:26.494Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-V63zjpFJ",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report an agent ruling covered by neither a delegation nor an applied answer.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8 (agent-ruling-uncovered); packages/core/src/checks/authority.ts"
+      }
     }
   ],
   "rulings": []
