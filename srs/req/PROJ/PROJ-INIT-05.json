@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #9"
       }
+    },
+    {
+      "n": 2,
+      "vid": "e3OhDE1w",
+      "basis": "E44tYWFj",
+      "at": "2026-11-30T18:51:04.908Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "After starting a project, srs-studio shall print the command that opens the review client, an example command that proposes a first requirement, and a reminder to set the project's name and purpose.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9; issue #22"
+      }
     }
   ],
   "rulings": []

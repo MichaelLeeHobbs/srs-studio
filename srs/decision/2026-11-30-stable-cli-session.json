@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-30-stable-cli-session",
+  "uid": "SEY4Y2F5",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "xrWNPCGO",
+      "basis": null,
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "A command-line run names its own session",
+        "text": "A command-line caller may name its session with a label, so every command of one agent run writes as one session and that session can later withdraw what it proposed. Labelled sessions live in their own namespace, so a label can never name an MCP session or an unlabelled one. Any command-line caller can name any labelled session; that is accepted because the threat model leaves out a hostile agent with a shell. Lost option: a new random session per process, which showed one run as many agents."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #22 \"One run, one agent\"; PR #23; packages/srs-studio/src/cli/channel.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

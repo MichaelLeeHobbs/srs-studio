@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "EXP-MD-10",
+  "uid": "FH5R8M8C",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "EXP",
+      "sub": "MD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "STmdf5Vx",
+      "basis": null,
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's markdown export shall leave withdrawals out of the change log.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-agent-withdraws-own-proposal",
+        "quote": null,
+        "note": "issue #22; packages/core/src/export/markdown.ts (changeLog)"
+      }
+    }
+  ],
+  "rulings": []
+}

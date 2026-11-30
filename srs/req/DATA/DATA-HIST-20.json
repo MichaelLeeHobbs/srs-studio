@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "DATA-HIST-20",
+  "uid": "JRB77J28",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "DATA",
+      "sub": "HIST",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "bcGxtSVn",
+      "basis": null,
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall write a new version when only an item's source changes, keeping its content unchanged.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-version-numbers-count-wording",
+        "quote": null,
+        "note": "issue #22 \"Fix only a row's source\"; packages/srs-studio/src/cli/commands/edit.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

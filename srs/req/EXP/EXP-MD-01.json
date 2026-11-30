@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #7"
       }
+    },
+    {
+      "n": 2,
+      "vid": "vp4XhRPp",
+      "basis": "gSDwW1Ul",
+      "at": "2026-11-30T18:51:04.134Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall export the SRS as markdown on request: a README opening with the project's name and purpose, then scope, an area index and a change log built from rulings with the owner's words, and one file per area and per interface.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #7; issue #22"
+      }
     }
   ],
   "rulings": []

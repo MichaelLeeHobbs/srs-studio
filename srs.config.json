@@ -1,7 +1,9 @@
 {
   "schema": 1,
   "project": {
-    "uid": "K8CFY7T5M51NZFFB"
+    "uid": "K8CFY7T5M51NZFFB",
+    "name": "srs-studio",
+    "purpose": "srs-studio keeps a Software Requirements Specification as versioned JSON items in the repository, lets agents propose changes to it, and lets the owner review and rule on them in a local client."
   },
   "idPattern": "{AREA}-{SUB}-{n:2}",
   "defaultArea": "REQ",

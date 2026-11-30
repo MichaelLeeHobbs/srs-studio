@@ -59,6 +59,35 @@
         "quote": null,
         "note": "packages/core/src/store/fs.node.ts LOCK_WAIT_MS"
       }
+    },
+    {
+      "n": 3,
+      "vid": "A4fauPtQ",
+      "basis": "r8jCYdQE",
+      "at": "2026-11-30T18:51:22.668Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "time a write waits for another writer's file lock before failing",
+        "default": 10,
+        "unit": "seconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Long enough for a parallel agent's write to finish; short enough that a stuck writer surfaces as an error instead of a hang."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/store/fs.node.ts LOCK_WAIT_MS; issue #22"
+      }
     }
   ],
   "rulings": []

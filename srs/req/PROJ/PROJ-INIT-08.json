@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PROJ-INIT-08",
+  "uid": "NRWCMAQ2",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PROJ",
+      "sub": "INIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "lNNvb5wE",
+      "basis": null,
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall write an area item for the project's default area when it starts a project.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #22 \"Default area title\"; packages/core/src/flows/init.node.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

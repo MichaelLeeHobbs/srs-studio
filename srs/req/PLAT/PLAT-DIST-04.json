@@ -61,6 +61,30 @@
         "quote": null,
         "note": "For later (owner to Defer): issue #20 \"Release script and first publish\"."
       }
+    },
+    {
+      "n": 3,
+      "vid": "iKbzT3WE",
+      "basis": "bmPgjxxp",
+      "at": "2026-11-30T18:51:15.206Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall be released by a script that publishes @srs-studio/core and srs-studio together.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): issue #20 \"Release script and first publish\"."
+      },
+      "suggest": "defer"
     }
   ],
   "rulings": []

@@ -59,6 +59,35 @@
         "quote": null,
         "note": "packages/core/src/flows/read.node.ts MAX_PAGE"
       }
+    },
+    {
+      "n": 3,
+      "vid": "RHutJ3jM",
+      "basis": "Io9ByzJ7",
+      "at": "2026-11-30T18:51:20.597Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "items one search or list page may return when the caller asks for a page size",
+        "default": 200,
+        "unit": "items",
+        "range": {
+          "min": 1,
+          "max": 200
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Keeps one tool result inside an agent's context budget; the default page is 50 and agents page for more."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/flows/read.node.ts MAX_PAGE; issue #22"
+      }
     }
   ],
   "rulings": []

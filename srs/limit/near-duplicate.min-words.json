@@ -59,6 +59,35 @@
         "quote": null,
         "note": "packages/core/src/checks/near-duplicate.ts"
       }
+    },
+    {
+      "n": 3,
+      "vid": "CsYToZ30",
+      "basis": "7JZTlPUK",
+      "at": "2026-11-30T18:51:18.800Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "content words a requirement needs before it is compared for near duplicates",
+        "default": 5,
+        "unit": "words",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Short texts share most of their words by chance; below five content words the similarity score is noise."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/checks/near-duplicate.ts; issue #22"
+      }
     }
   ],
   "rulings": []

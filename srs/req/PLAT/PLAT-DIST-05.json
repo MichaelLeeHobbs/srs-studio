@@ -39,6 +39,30 @@
         "quote": null,
         "note": "For later (owner to Defer): issue #20 \"Release script and first publish\"."
       }
+    },
+    {
+      "n": 2,
+      "vid": "R7oZYVS3",
+      "basis": "QNoenZBU",
+      "at": "2026-11-30T18:51:15.974Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The plugin manifest and the reusable CI workflow shall pin the released srs-studio version.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): issue #20 \"Release script and first publish\"."
+      },
+      "suggest": "defer"
     }
   ],
   "rulings": []

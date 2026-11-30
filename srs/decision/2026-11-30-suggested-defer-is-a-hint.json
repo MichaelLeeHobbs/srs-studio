@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-30-suggested-defer-is-a-hint",
+  "uid": "6MGDJR00",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Cv2cfEVf",
+      "basis": null,
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "An agent suggests Defer; only the owner defers",
+        "text": "A proposer may mark a version as meant for later. The mark is a hint stored beside the version's source, not a ruling: the item stays Proposed until the owner rules, and the review queue shows and filters the hint. Lost option: letting agents record Deferred themselves, which would let an agent park the owner's decisions."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #22 \"Mark a proposal as meant for later\"; PR #23"
+      }
+    }
+  ],
+  "rulings": []
+}

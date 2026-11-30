@@ -59,6 +59,35 @@
         "quote": null,
         "note": "packages/core/src/git/reader.node.ts COMMAND_TIMEOUT_MS"
       }
+    },
+    {
+      "n": 3,
+      "vid": "H1DdnzjY",
+      "basis": "FZM60Wns",
+      "at": "2026-11-30T18:51:17.904Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "time one git command may run before it is stopped",
+        "default": 30,
+        "unit": "seconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "A hung git process (a credential prompt, a network fetch) must not hang an agent's tool call."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/git/reader.node.ts COMMAND_TIMEOUT_MS; issue #22"
+      }
     }
   ],
   "rulings": []

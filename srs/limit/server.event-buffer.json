@@ -59,6 +59,35 @@
         "quote": null,
         "note": "packages/srs-studio/src/serve/events.ts MAX_BUFFERED_BYTES"
       }
+    },
+    {
+      "n": 3,
+      "vid": "s9iduQCM",
+      "basis": "bJ5tF3qG",
+      "at": "2026-11-30T18:51:21.431Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "bytes buffered for one slow event-stream client before it is dropped",
+        "default": 1,
+        "unit": "MiB",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "A stalled tab must not grow the server's memory; a dropped client reconnects and reloads the snapshot."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/srs-studio/src/serve/events.ts MAX_BUFFERED_BYTES; issue #22"
+      }
     }
   ],
   "rulings": []

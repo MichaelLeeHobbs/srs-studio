@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 \"Surfaces\" (citing is writing the ID in the text)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "ggVS22vy",
+      "basis": "czfpG00K",
+      "at": "2026-11-30T18:51:03.412Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall treat an item ID written in another item's text as a citation of that item, except inside a backtick code span, where it is an example, with no separate citation field.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Surfaces\" (citing is writing the ID in the text); issue #22"
+      }
     }
   ],
   "rulings": []

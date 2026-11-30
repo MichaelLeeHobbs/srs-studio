@@ -59,6 +59,35 @@
         "quote": null,
         "note": "packages/srs-studio/src/serve/watcher.ts debounceMs"
       }
+    },
+    {
+      "n": 3,
+      "vid": "mfeoJvRB",
+      "basis": "CGRq2Iku",
+      "at": "2026-11-30T18:51:23.477Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "quiet time the file watcher waits before sending a batch of changes",
+        "default": 100,
+        "unit": "milliseconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "A git checkout or a propose batch touches many files at once; one hint per burst keeps the client from re-rendering per file."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/srs-studio/src/serve/watcher.ts debounceMs; issue #22"
+      }
     }
   ],
   "rulings": []

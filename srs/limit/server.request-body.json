@@ -59,6 +59,35 @@
         "quote": null,
         "note": "packages/core/src/http/constants.ts MAX_BODY_BYTES"
       }
+    },
+    {
+      "n": 3,
+      "vid": "MZSQLXQQ",
+      "basis": "UZKxr2jh",
+      "at": "2026-11-30T18:51:21.846Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "size of one request body to the local server",
+        "default": 4,
+        "unit": "MiB",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Bounds memory per request from a local caller; 4 MiB holds a decision submit at the decision item limit with room to spare."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/http/constants.ts MAX_BODY_BYTES; issue #22"
+      }
     }
   ],
   "rulings": []
