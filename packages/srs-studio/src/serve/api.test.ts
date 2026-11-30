@@ -214,6 +214,14 @@ describe('serve API', () => {
     expect(delegationsResponseSchema.parse(delegations.json()).delegations.length).toBeGreaterThan(0);
   });
 
+  it('answers a request only with the shown hash the drawer was sent, refusing any other with 409', async () => {
+    const created = await h.agent().call('request_accept', { items: [{ id: ids[2] ?? '' }] });
+    const { shown } = requestDetailSchema.parse((await h.api('GET', API.request(created.request))).json());
+    const items = created.items.map(({ uid, vid }) => ({ uid, vid, action: 'accept' }));
+    expect((await h.api('POST', API.answer(created.request), { words: 'yes', items, shown: 'f'.repeat(64) })).status).toBe(409);
+    expect((await h.api('POST', API.answer(created.request), { words: 'yes', items, shown })).status).toBe(200);
+  });
+
   it('reports a file with git conflict markers read-only in the snapshot', async () => {
     const path = pathFor('requirement', 'REQ-90');
     await writeFile(join(h.root, path), '<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> other\n', 'utf8');

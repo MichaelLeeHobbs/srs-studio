@@ -18,9 +18,13 @@ import type { ProjectContext } from './project.node.js';
 // Delegations, verdicts and requests each have their own op, with their own rules.
 const OWN_OP: Partial<Record<Kind, string>> = { delegation: 'delegate', verdict: 'record_verdict', request: 'request_accept' };
 
-export function assertProposable(ctx: ProjectContext, kind: Kind): void {
+export function assertNoOwnOp(kind: Kind, doing: string): void {
   const own = OWN_OP[kind];
-  if (own !== undefined) throw new SrsError('kind-not-proposable', `A ${kind} is written with ${own}, not proposed or edited.`, { verb: own, args: [] });
+  if (own !== undefined) throw new SrsError('kind-not-proposable', `A ${kind} is written with ${own}, not ${doing}.`, { verb: own, args: [] });
+}
+
+export function assertProposable(ctx: ProjectContext, kind: Kind): void {
+  assertNoOwnOp(kind, 'proposed or edited');
   const { module } = kindRegistry[kind];
   if (!isModuleOn(ctx.config, module)) {
     throw new SrsError('module-off', `The ${module} module is off in srs.config.json, so ${kind} items cannot be added.`, { verb: 'describe', args: [] });

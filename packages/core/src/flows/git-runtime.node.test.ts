@@ -25,7 +25,7 @@ describe('runtime files in a git repository', () => {
     expect(await readdir(join(project.root, '.git', 'srs-studio', 'requests'))).toEqual([`${created.request}.json`]);
   });
 
-  it('does not flag an unjournaled human ruling that a remote ref already holds', async () => {
+  it('does not flag an unjournaled human ruling that a remote ref holds, but flags it once its status differs from the remote copy', async () => {
     project = await repoProject();
     const [row] = await project.agent().call('propose', { items: [{ area: 'ACCT', sub: 'MSET', content: requirementContent('The site shall be pushed.') }] });
     const id = row?.id ?? '';
@@ -40,5 +40,7 @@ describe('runtime files in a git repository', () => {
     await git(project.root, 'commit', '-q', '-m', 'ruling from another machine');
     await git(project.root, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
     expect(await unjournaled()).toEqual([]);
+    await writeFile(file, (await readFile(file, 'utf8')).replace('"Accepted"', '"Rejected"'));
+    expect(await unjournaled()).toEqual([id]);
   });
 });

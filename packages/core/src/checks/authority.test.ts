@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { defaultConfig } from '../config/schema.js';
 import type { AnyItem, ItemOf } from '../kinds/registry.js';
 import type { Actor, Ruling } from '../model/schema.js';
-import { humanRulingUnjournaledCheck, requestCoverCheck, rulingKey, type AnswerEvidence } from './authority.js';
+import { delegationUnjournaledCheck, humanRulingUnjournaledCheck, requestCoverCheck, rulingKey, type AnswerEvidence } from './authority.js';
 import { runChecks } from './run.js';
 import type { ProjectCheck } from './types.js';
 
@@ -64,7 +64,7 @@ function ruled(item: ItemOf<'requirement'>, extra: Partial<Ruling>): ItemOf<'req
 function codes(items: AnyItem[], extraChecks: readonly ProjectCheck[] = []): string[] {
   const files = items.map((item) => ({ path: `srs/${item.kind}/${item.id}.json`, item }));
   return runChecks({ config, files, now: new Date(AT) }, { extraChecks })
-    .findings.filter((finding) => ['agent-ruling-uncovered', 'delegation-scope', 'delegation-expired-use', 'human-ruling-unjournaled'].includes(finding.code))
+    .findings.filter((finding) => ['agent-ruling-uncovered', 'delegation-scope', 'delegation-expired-use', 'human-ruling-unjournaled', 'delegation-unjournaled'].includes(finding.code))
     .map((finding) => `${finding.severity} ${finding.code}`);
 }
 
@@ -112,5 +112,11 @@ describe('authority checks', () => {
     const item = ruled(base, { by: owner });
     expect(codes([item], [humanRulingUnjournaledCheck(new Set([rulingKey('A0000001', 'r-0001')]))])).toEqual(['error human-ruling-unjournaled']);
     expect(codes([item], [humanRulingUnjournaledCheck(new Set())])).toEqual([]);
+  });
+
+  it('delegation-unjournaled: flags exactly the delegations it is given, on the delegation itself', () => {
+    const standing = delegation(['A0000001'], { standing: true });
+    expect(codes([base, standing], [delegationUnjournaledCheck(new Map([['d-AAAAAAAA', 'not in the journal']]))])).toEqual(['error delegation-unjournaled']);
+    expect(codes([base, standing], [delegationUnjournaledCheck(new Map())])).toEqual([]);
   });
 });

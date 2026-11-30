@@ -230,13 +230,15 @@ export const requestStatusSchema = z.strictObject({
 
 export const requestsResponseSchema = z.strictObject({ requests: z.array(requestStatusSchema) });
 
-export const answerRequestSchema = z.strictObject({ words: z.string(), items: z.array(answerItemSchema).min(1).max(MAX_DECISION_ITEMS) });
+// shown: the request detail's `shown`, echoed so the server refuses an answer to wording it no longer holds.
+export const answerRequestSchema = z.strictObject({ words: z.string(), items: z.array(answerItemSchema).min(1).max(MAX_DECISION_ITEMS), shown: z.string().min(1) });
 
 export const answerResponseSchema = z.strictObject({ answer: id, hash: id, waiting: z.int().min(0) });
 
 export const requestDetailSchema = z.strictObject({
   request: id,
   readable: z.boolean(),
+  shown: z.string().nullable(),
   items: z.array(
     z.strictObject({
       uid: uidSchema,

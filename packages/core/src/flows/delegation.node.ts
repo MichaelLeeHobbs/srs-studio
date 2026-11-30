@@ -14,6 +14,7 @@ import { createItem } from '../store/items.node.js';
 import type { LoadedItem, SrsTree } from '../store/items.node.js';
 import { delegationRefusal, grantOf, placementInScope, revokedAt, type DelegationRefusal } from './delegation.js';
 import { EMPTY_SOURCE, itemNotFound, updateItem, validItem } from './items.node.js';
+import type { DelegationJournal } from './journal.node.js';
 import type { ProjectContext } from './project.node.js';
 
 export interface DelegationDraft {
@@ -57,6 +58,10 @@ function resolveScope(tree: SrsTree, scope: DelegationScope): LoadedItem<ItemOf<
 }
 
 export async function createDelegation(ctx: ProjectContext, by: Actor, draft: DelegationDraft): Promise<ResolvedDelegation> {
+  return (await writeDelegation(ctx, by, draft)).resolved;
+}
+
+export async function writeDelegation(ctx: ProjectContext, by: Actor, draft: DelegationDraft): Promise<{ readonly resolved: ResolvedDelegation; readonly item: ItemOf<'delegation'> }> {
   const now = ctx.env.now();
   const frozen = resolveScope(await ctx.loadTree(), draft.scope);
   const content: DelegationContent = {
@@ -79,7 +84,7 @@ export async function createDelegation(ctx: ProjectContext, by: Actor, draft: De
     rulings: [],
   });
   const written = await createItem(ctx.root, item);
-  return {
+  const resolved = {
     id: item.id,
     path: written.path,
     words: content.words,
@@ -91,11 +96,17 @@ export async function createDelegation(ctx: ProjectContext, by: Actor, draft: De
     standing: content.standing,
     expiry: content.expiry,
   };
+  return { resolved, item };
 }
 
 // `onlySession` limits an agent to revoking delegations given to its own session.
 export async function revokeDelegation(ctx: ProjectContext, by: Actor, id: string, onlySession?: string): Promise<{ readonly id: string }> {
-  await updateItem(ctx, 'delegation', id, (item) => {
+  await revokeDelegationItem(ctx, by, id, onlySession);
+  return { id };
+}
+
+export async function revokeDelegationItem(ctx: ProjectContext, by: Actor, id: string, onlySession?: string): Promise<ItemOf<'delegation'>> {
+  const written = await updateItem(ctx, 'delegation', id, (item) => {
     const latest = latestVersion(item);
     if (latest.content.revoked === true) throw new SrsError('delegation-revoked', `Delegation ${id} is already revoked.`);
     if (onlySession !== undefined && item.versions[0]?.content.session !== onlySession) {
@@ -113,7 +124,7 @@ export async function revokeDelegation(ctx: ProjectContext, by: Actor, id: strin
     };
     return { ...item, versions: [...item.versions, version] };
   });
-  return { id };
+  return written.item;
 }
 
 export type DelegationState = 'active' | 'standing' | 'expired' | 'revoked';
@@ -189,21 +200,22 @@ export async function delegationsOverview(ctx: ProjectContext): Promise<Delegati
     .sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
 }
 
-export type Cover ={ readonly ok: true; readonly delegation: string; readonly words: string } | { readonly ok: false; readonly refusal: DelegationRefusal | null };
+export type Cover = { readonly ok: true; readonly delegation: string; readonly words: string } | { readonly ok: false; readonly refusal: DelegationRefusal | null };
 
 // The first delegation that lets `session` take `action` on `target` now; with `only`, just that one.
 export function findCover(
-  delegations: readonly LoadedItem<ItemOf<'delegation'>>[],
+  delegations: readonly ItemOf<'delegation'>[],
   target: ItemOf<'requirement'>,
   action: DelegatedAction,
   session: string,
   when: Date,
+  journal: DelegationJournal,
   only?: string,
 ): Cover {
   let refusal: DelegationRefusal | null = null;
-  for (const { item } of delegations) {
+  for (const item of delegations) {
     if (only !== undefined && item.id !== only) continue;
-    const problem = delegationRefusal(item, target, action, session, when);
+    const problem = delegationRefusal(item, target, action, session, when, journal.vouch(item));
     if (problem === null) return { ok: true, delegation: item.id, words: item.versions[0]?.content.words ?? '' };
     refusal ??= problem;
   }

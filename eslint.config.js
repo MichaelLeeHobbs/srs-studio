@@ -36,14 +36,27 @@ const browserSafeRules = {
 const ownerChannelMessage =
   "Only the local server (packages/srs-studio/src/serve) may record the owner's decisions; agents' surfaces use the agent op table from @srs-studio/core/node.";
 
-const ownerChannelRules = {
+const ownerChannelImports = {
+  paths: [{ name: '@srs-studio/core/server', message: ownerChannelMessage }],
+  patterns: [{ regex: '(?:^|/)(?:server|human)\\.node(?:\\.[cm]?[jt]sx?)?$', message: ownerChannelMessage }],
+};
+
+const ownerChannelRules = { 'no-restricted-imports': ['error', ownerChannelImports] };
+
+const serveFolderMessage =
+  "Only the serve command (src/cli/commands/serve.ts) may import the local server; the serve folder holds the owner's channel.";
+
+// The CLI and MCP must not reach the owner's channel through the serve folder either.
+const outsideServeRules = {
   'no-restricted-imports': [
     'error',
-    {
-      paths: [{ name: '@srs-studio/core/server', message: ownerChannelMessage }],
-      patterns: [{ regex: '(?:^|/)(?:server|human)\\.node(?:\\.[cm]?[jt]sx?)?$', message: ownerChannelMessage }],
-    },
+    { ...ownerChannelImports, patterns: [...ownerChannelImports.patterns, { regex: '(?:^|/)serve(?:/|$)', message: serveFolderMessage }] },
   ],
+};
+
+// A dynamic import() names its module at run time, past every import rule above.
+const noDynamicImportRules = {
+  'no-restricted-syntax': ['error', { selector: 'ImportExpression', message: 'Use a static import: dynamic import() escapes the import boundary rules.' }],
 };
 
 export default defineConfig(
@@ -73,7 +86,17 @@ export default defineConfig(
   {
     files: ['packages/srs-studio/**/*.ts'],
     ignores: ['packages/srs-studio/src/serve/**'],
+    rules: outsideServeRules,
+  },
+  {
+    files: ['packages/srs-studio/src/cli/commands/serve.ts', 'packages/srs-studio/**/*.test.ts'],
+    ignores: ['packages/srs-studio/src/serve/**'],
     rules: ownerChannelRules,
+  },
+  {
+    files: ['packages/core/src/**/*.ts', 'packages/srs-studio/src/**/*.ts'],
+    ignores: ['**/*.test.ts'],
+    rules: noDynamicImportRules,
   },
   {
     files: ['packages/client/src/**/*.{ts,tsx}'],

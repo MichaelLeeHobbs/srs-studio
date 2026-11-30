@@ -13,7 +13,7 @@ import { getItem, MAX_PAGE, search } from '../flows/read.node.js';
 import { applyAnswer, createRequest, listRequests, readRequest, requestStatus } from '../flows/requests.node.js';
 import { ruleUnderDelegation } from '../flows/rulings.node.js';
 import { recordVerdict } from '../flows/verdict.node.js';
-import { edit, move, propose, revert } from '../flows/write.node.js';
+import { assertNoOwnOp, edit, move, propose, revert } from '../flows/write.node.js';
 import { renumber } from '../ids/renumber.node.js';
 import { DELEGATED_ACTIONS, delegationScopeSchema, type DelegatedAction } from '../kinds/delegation/index.js';
 import { enabledKinds } from '../kinds/registry.js';
@@ -243,7 +243,10 @@ export const agentWriteOps = {
     summary: 'Fold one item into another after two branches added the same natural key; refused when either has rulings.',
     args: ['keep', 'fold'],
     input: z.strictObject({ kind: kindSchema, keep: id, fold: id }),
-    run: (ctx, input) => mergeItems({ root: ctx.root, ...input }),
+    run: (ctx, input) => {
+      assertNoOwnOp(input.kind, 'merged');
+      return mergeItems({ root: ctx.root, ...input });
+    },
   }),
   export: writeOp('write', {
     name: 'export',

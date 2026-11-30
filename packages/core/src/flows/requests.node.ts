@@ -56,9 +56,48 @@ async function requestFiles(ctx: ProjectContext): Promise<string[]> {
   }
 }
 
+export interface MalformedRequest {
+  readonly request: string;
+  readonly file: string;
+  readonly message: string;
+}
+
+// Every readable request; one broken file is reported, never allowed to hide the others.
+export async function readRequests(ctx: ProjectContext): Promise<{ readonly requests: RequestItem[]; readonly malformed: MalformedRequest[] }> {
+  const ids = (await requestFiles(ctx)).filter((name) => /^q-[A-Za-z0-9]{8}\.json$/.test(name)).map((name) => name.slice(0, -'.json'.length)).sort();
+  const settled = await Promise.allSettled(ids.map((id) => readRequest(ctx, id)));
+  const requests: RequestItem[] = [];
+  const malformed: MalformedRequest[] = [];
+  settled.forEach((result, index) => {
+    const request = ids[index] ?? '';
+    if (result.status === 'fulfilled') requests.push(result.value);
+    else malformed.push({ request, file: requestFile(ctx, request), message: result.reason instanceof Error ? result.reason.message : String(result.reason) });
+  });
+  return { requests, malformed };
+}
+
 export async function listRequests(ctx: ProjectContext): Promise<RequestItem[]> {
-  const ids = (await requestFiles(ctx)).filter((name) => /^q-[A-Za-z0-9]{8}\.json$/.test(name)).map((name) => name.slice(0, -'.json'.length));
-  return Promise.all(ids.sort().map((id) => readRequest(ctx, id)));
+  return (await readRequests(ctx)).requests;
+}
+
+async function isWorktree(ctx: ProjectContext, path: string): Promise<boolean> {
+  const worktrees = ctx.git.available ? (await ctx.git.worktrees()).map((worktree) => worktree.path) : [ctx.root];
+  return worktrees.some((worktree) => samePath(worktree, path));
+}
+
+// A request file names its worktree, and request files are plain files anyone can write: only a worktree
+// of this repository is ever read for it.
+export async function assertRequestWorktree(ctx: ProjectContext, request: RequestItem): Promise<string> {
+  const { worktree } = latestVersion(request).content;
+  if (!(await isWorktree(ctx, worktree))) throw new SrsError('wrong-worktree', `${request.id} names ${worktree}, which is not a worktree of this repository.`);
+  return worktree;
+}
+
+async function askingTree(ctx: ProjectContext, request: RequestItem): Promise<SrsTree | null> {
+  const { worktree } = latestVersion(request).content;
+  if (samePath(worktree, ctx.root)) return ctx.loadTree();
+  if (!(await isWorktree(ctx, worktree))) return null;
+  return loadTree(worktree).catch(() => null);
 }
 
 export interface StoredAnswer {
@@ -168,7 +207,7 @@ export interface RequestStatus {
 export async function requestStatus(ctx: ProjectContext, request: RequestItem): Promise<RequestStatus> {
   const content = latestVersion(request).content;
   const answers = await readAnswers(ctx, request.id);
-  const tree = samePath(content.worktree, ctx.root) ? await ctx.loadTree() : await loadTree(content.worktree).catch(() => null);
+  const tree = await askingTree(ctx, request);
   const items = tree === null ? new Map<string, ItemOf<'requirement'>>() : byUid(tree);
   const rows = content.items.map(({ uid, vid }) => {
     const found = answers.find((stored) => stored.answer.items.some((answered) => answered.uid === uid && answered.vid === vid));
@@ -210,6 +249,9 @@ export interface RequestDetail {
   readonly request: string;
   // False when the asking worktree can no longer be read; items then carry only uid and vid.
   readonly readable: boolean;
+  // shownHash of exactly these rows; the drawer sends it back with the answer, and the answer is refused
+  // when the wording changed in between. Null when a requested version cannot be shown.
+  readonly shown: string | null;
   readonly items: readonly RequestDetailItem[];
   readonly answers: readonly { readonly answer: string; readonly at: string; readonly words: string; readonly items: readonly AnswerItem[] }[];
 }
@@ -218,7 +260,7 @@ export interface RequestDetail {
 // content the answer's `shown` hash is computed over.
 export async function requestDetail(ctx: ProjectContext, request: RequestItem): Promise<RequestDetail> {
   const content = latestVersion(request).content;
-  const tree = samePath(content.worktree, ctx.root) ? await ctx.loadTree() : await loadTree(content.worktree).catch(() => null);
+  const tree = await askingTree(ctx, request);
   const answers = (await readAnswers(ctx, request.id)).map(({ answer }) => ({ answer: answer.id, at: answer.at, words: answer.words, items: answer.items }));
   const items = tree === null ? new Map<string, ItemOf<'requirement'>>() : byUid(tree);
   const byId = new Map([...items.values()].map((item) => [item.id, item]));
@@ -246,7 +288,8 @@ export async function requestDetail(ctx: ProjectContext, request: RequestItem): 
       pendingCites: [...new Set(pendingCites)],
     };
   });
-  return { request: request.id, readable: tree !== null, items: rows, answers };
+  const shown = tree !== null && rows.every((row) => row.n !== null) ? shownHash(request, tree) : null;
+  return { request: request.id, readable: tree !== null, shown, items: rows, answers };
 }
 
 // The checks apply_answer and the owner's orphan path both make before an answer may become a ruling.
