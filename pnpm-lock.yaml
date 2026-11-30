@@ -319,6 +319,9 @@ importers:
         specifier: workspace:*
         version: link:../core
     devDependencies:
+      '@srs-studio/client':
+        specifier: workspace:*
+        version: link:../client
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
