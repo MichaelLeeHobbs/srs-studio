@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "project": {
+    "uid": "01JDFXTRPRJ00000"
+  },
+  "idPattern": "{AREA}-{SUB}-{n:2}",
+  "defaultArea": "REQ",
+  "modules": {
+    "access": true,
+    "limits": true,
+    "settings": false,
+    "glossary": true,
+    "userClasses": false
+  },
+  "priorities": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "verify": [
+    "Test",
+    "Demonstration",
+    "Inspection",
+    "Analysis"
+  ],
+  "customFields": [],
+  "packs": [
+    {
+      "name": "web-basics",
+      "version": "1.0.0",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

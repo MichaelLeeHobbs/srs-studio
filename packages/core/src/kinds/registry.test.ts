@@ -77,12 +77,9 @@ function shuffledKeys(value: unknown): unknown {
 }
 
 describe('kind registry', () => {
-  it('registers every kind exactly once, with empty checks for later slices to fill', () => {
+  it('registers every kind exactly once', () => {
     expect(Object.keys(kindRegistry).sort()).toEqual([...KIND_NAMES].sort());
-    for (const [kind, def] of Object.entries(kindRegistry)) {
-      expect(def.kind).toBe(kind);
-      expect(def.checks).toEqual([]);
-    }
+    for (const [kind, def] of Object.entries(kindRegistry)) expect(def.kind).toBe(kind);
   });
 
   it('registers no module kinds while every module is off, and adds them when one is on', () => {

@@ -1,0 +1,2 @@
+# The format check compares item files byte for byte with the serializer's LF output.
+** text eol=lf
