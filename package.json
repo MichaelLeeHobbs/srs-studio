@@ -10,7 +10,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "typecheck": "tsc -p tsconfig.json && tsc -p tests/e2e/tsconfig.json && pnpm -r typecheck",
-    "lint": "eslint .",
+    "lint": "node --max-old-space-size=4096 node_modules/eslint/bin/eslint.js .",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },
