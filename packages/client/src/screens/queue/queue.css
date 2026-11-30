@@ -19,6 +19,9 @@
     background: var(--status-proposed-bg);
   }
 
+  .queue-submitted { margin: 0; padding: 0 var(--space-4); }
+  .queue-submitted:not(:empty) { padding-block: var(--space-2); border-block-end: var(--border-width) solid var(--border); }
+
   .queue-elsewhere, .queue-bulk {
     padding: var(--space-2) var(--space-4);
     border-block-end: var(--border-width) solid var(--border);

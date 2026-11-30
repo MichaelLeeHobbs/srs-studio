@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { Client } from '@modelcontextprotocol/client';
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { test as base } from '@playwright/test';
 
 // The built CLI: run `pnpm build` before `pnpm test:e2e`.
@@ -19,6 +21,8 @@ export interface Served {
   readonly root: string;
   // Runs an srs-studio command (as an agent would) in the served project.
   cli(args: readonly string[]): string;
+  // An agent session: the built `srs-studio mcp` over stdio, driven with the official SDK client.
+  mcp(): Promise<Client>;
 }
 
 function startServe(root: string): Promise<{ child: ChildProcess; url: string }> {
@@ -55,7 +59,15 @@ export const test = base.extend<{ served: Served }>({
     const cli = (args: readonly string[]) => execFileSync(process.execPath, [BIN, ...args], { cwd: root, encoding: 'utf8' });
     cli(['init']);
     const { child, url } = await startServe(root);
-    await use({ url, root, cli });
+    const sessions: Client[] = [];
+    const mcp = async () => {
+      const client = new Client({ name: 'srs-studio-e2e', version: '1.0.0' });
+      await client.connect(new StdioClientTransport({ command: process.execPath, args: [BIN, 'mcp'], cwd: root, stderr: 'pipe' }));
+      sessions.push(client);
+      return client;
+    };
+    await use({ url, root, cli, mcp });
+    for (const session of sessions) await session.close();
     // Windows refuses to delete a folder a live process has as its working directory.
     const exited = new Promise((resolve) => child.once('exit', resolve));
     child.kill();

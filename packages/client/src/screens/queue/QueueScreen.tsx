@@ -231,7 +231,8 @@ export function QueueScreen() {
       group: group.key,
       text: `${plural(outcome.ok.length, 'decision')} written with your words.${refused > 0 ? ` ${plural(refused, 'item')} changed since you looked and ${refused === 1 ? 'was' : 'were'} not written: look again.` : ''}`,
     });
-    if (refused > 0) return;
+    // Something in this group still needs the owner: keep their words and stay here.
+    if (refused > 0 || staleCount > 0) return;
     setWordsByGroup(new Map([...wordsByGroup].filter(([key]) => key !== group.key)));
     // The snapshot catches up a moment later; the group just submitted counts as answered now.
     const next = nextOpenGroup(
@@ -288,6 +289,13 @@ export function QueueScreen() {
             <span className="muted small">waiting below the list; the rows you are on stay put.</span>
           </p>
         )}
+        <p className="queue-submitted small" role="status">
+          {submitted === null ? null : (
+            <>
+              <span className="mono">{submitted.group}</span>: {submitted.text}
+            </>
+          )}
+        </p>
         <Elsewhere rows={elsewhere} />
         {group === null ? (
           <EmptyState title="Nothing is waiting for you">Every item matching the filters has a ruling. New proposals show up here as agents write them.</EmptyState>
@@ -357,11 +365,6 @@ export function QueueScreen() {
                   }}
                 />
                 {staleCount > 0 ? <span className="warn small">{plural(staleCount, 'mark')} to look at again; not sent.</span> : null}
-                {submitted?.group === group.key ? (
-                  <span role="status" className="small">
-                    {submitted.text}
-                  </span>
-                ) : null}
               </p>
             </form>
             <ConfirmDialog
@@ -390,7 +393,8 @@ export function QueueScreen() {
             </ConfirmDialog>
           </>
         )}
-        {waitingShown.length === 0 ? null : (
+        {/* Mounted while the list has rows, so a finished job's outcome stays on screen. */}
+        {order.length === 0 ? null : (
           <details className="queue-bulk">
             <summary>Decide everything the filters show at once</summary>
             <BulkDecide items={waitingShown} scope="the queue's filters show" />
