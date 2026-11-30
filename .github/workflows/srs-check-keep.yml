@@ -32,8 +32,6 @@ permissions:
 
 jobs:
   merge-loss:
-    # Skipped until the CLI ships `check --keep` (MichaelLeeHobbs/srs-studio#9).
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
