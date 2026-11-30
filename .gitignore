@@ -12,3 +12,6 @@ CLAUDE.local.md
 .claude/worktrees/
 .claude/plans/
 .claude/agent-memory-local/
+
+# Playwright MCP output
+.playwright-mcp/
