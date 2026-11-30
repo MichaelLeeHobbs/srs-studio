@@ -41,7 +41,7 @@ modules are on.
 ## Tools
 
 The MCP server `srs-studio` (this plugin starts it with `srs-studio mcp`) gives: `search`, `get`,
-`propose`, `edit`, `move`, `check`, `describe`, `delegate`, `accept_under_delegation`,
+`propose`, `edit`, `move`, `withdraw`, `check`, `describe`, `delegate`, `accept_under_delegation`,
 `reject_under_delegation`, `defer_under_delegation`, `request_accept`, `request_status`,
 `apply_answer`, `record_verdict`. Errors come back as `{code, message, fix}`: do what `fix` names.
 
@@ -49,7 +49,19 @@ Some jobs are CLI-only: `srs-studio init` (start a project: no questions, every 
 `srs-studio revert`, `srs-studio export md` (readable markdown, never committed),
 `srs-studio renumber`, `srs-studio merge-items`, `srs-studio repair` and `srs-studio fmt`. `srs-studio
 <command> --help` prints the usage. If the MCP tools are missing, the same writes work through
-`srs-studio propose --file <batch.json>` and `srs-studio edit`.
+`srs-studio propose --file <batch.json>` and `srs-studio edit`. Before the first CLI call of a run, set
+`SRS_STUDIO_SESSION` to one label for the whole run (for example `bootstrap-2026-11-30`) and
+`SRS_STUDIO_AGENT` to your name: without them every CLI call is a separate session, so the owner sees
+one agent per call and you cannot withdraw your own proposals in a later call.
+
+**Meant for later.** A proposal for later (a roadmap item, an idea the owner wants kept) carries
+`source.suggest: "defer"` (CLI: `--suggest-defer`). The owner sees "Suggested Defer" in the queue and
+defers it; the hint is not a ruling.
+
+**Your own mistakes.** A proposal of yours that nobody has ruled on yet and that turns out wrong (a
+duplicate, a row that cannot be verified) is taken back with `withdraw` and a `why`; it stays in the
+history. Once the owner has ruled, ask the owner instead. A wrong source note alone is fixed with
+`edit` giving only the new `source`: the content stays and a new version records the fix.
 
 ## 0. Before anything
 

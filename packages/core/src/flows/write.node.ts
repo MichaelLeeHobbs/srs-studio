@@ -7,12 +7,12 @@ import type { Finding } from '../kinds/types.js';
 import { newUid, newVid } from '../model/identifiers.js';
 import type { Kind } from '../model/names.js';
 import type { AgentActor, Placement, Source } from '../model/schema.js';
-import { currentPlacement, latestVersion } from '../model/status.js';
+import { currentPlacement, latestVersion, withdrawRefusal } from '../model/status.js';
 import { canonicalJson } from '../shared/canonical.js';
 import { SrsError } from '../shared/errors.js';
 import { parseOrThrow } from '../shared/validate.js';
 import { createItem } from '../store/items.node.js';
-import { EMPTY_SOURCE, revertNote, revertTarget, updateItem, validItem, withVersion, type SourceInput } from './items.node.js';
+import { EMPTY_SOURCE, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type SourceInput } from './items.node.js';
 import type { ProjectContext } from './project.node.js';
 
 // Delegations, verdicts and requests each have their own op, with their own rules.
@@ -194,6 +194,25 @@ export async function revert(ctx: ProjectContext, by: AgentActor, input: { reado
   });
   const version = latestVersion<unknown>(written.item);
   return { id: input.id, vid: version.vid, n: version.n };
+}
+
+// The proposer takes back its own version before anyone ruled on it; the version and the reason stay in
+// the item's history, and the owner can still rule on it later.
+export async function withdraw(
+  ctx: ProjectContext,
+  by: AgentActor,
+  input: { readonly kind: Kind; readonly id: string; readonly vid?: string | undefined; readonly why: string },
+): Promise<{ readonly id: string; readonly vid: string; readonly n: number; readonly rid: string }> {
+  assertNoOwnOp(input.kind, 'withdrawn');
+  const written = await updateItem(ctx, input.kind, input.id, (item) => {
+    const vid = input.vid ?? latestVersion<unknown>(item).vid;
+    const refusal = withdrawRefusal(item, vid, by.session);
+    if (refusal !== null) throw new SrsError('withdraw-refused', `Cannot withdraw ${item.id}: ${refusal}.`, { verb: 'request_status', args: [] });
+    return withRuling(item, { vid, status: 'Withdrawn', words: input.why, by, at: ctx.env.now().toISOString() }, ctx.env.random);
+  });
+  const ruling = written.item.rulings.at(-1);
+  if (ruling === undefined) throw new Error('a ruling was just appended');
+  return { id: input.id, vid: ruling.vid, n: ruling.n, rid: ruling.rid };
 }
 
 export async function move(

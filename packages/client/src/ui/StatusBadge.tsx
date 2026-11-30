@@ -6,6 +6,7 @@ export const STATUS_GLYPH: Readonly<Record<ItemStatus, string>> = {
   Accepted: '✓︎',
   Deferred: '‖︎',
   Rejected: '✕︎',
+  Withdrawn: '⊘︎',
   Superseded: '↪︎',
 };
 

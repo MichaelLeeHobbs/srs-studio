@@ -93,7 +93,7 @@ Each colour token is defined once as `--name-light` and `--name-dark` and resolv
 
 ## Status
 
-The five status values are fixed in core. Each badge is glyph + word on its tinted fill; the glyph is
+The six status values are fixed in core. Each badge is glyph + word on its tinted fill; the glyph is
 `aria-hidden`, the word is the accessible name.
 
 | Status | Glyph | Colour | Meaning on screen |
@@ -102,6 +102,7 @@ The five status values are fixed in core. Each badge is glyph + word on its tint
 | Accepted | ✓︎ (U+2713 U+FE0E) | green | ruled accepted; the latest accepted version is "what builders build to" |
 | Deferred | ‖︎ (U+2016 U+FE0E) | amber | parked |
 | Rejected | ✕︎ (U+2715 U+FE0E) | red | ruled rejected |
+| Withdrawn | ⊘︎ (U+2298 U+FE0E) | grey | taken back by the agent that proposed it, before anyone ruled |
 | Superseded | ↪︎ (U+21AA U+FE0E) | grey | replaced by another item's accepted version |
 
 Every glyph is followed by U+FE0E (text presentation selector) and also styled `font-variant-emoji: text`,

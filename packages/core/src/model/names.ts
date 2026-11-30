@@ -22,10 +22,12 @@ export const OPTIONAL_MODULES = ['access', 'limits', 'settings', 'glossary', 'us
 export type OptionalModule = (typeof OPTIONAL_MODULES)[number];
 export type Module = 'core' | OptionalModule;
 
-export const RULING_STATUSES = ['Accepted', 'Rejected', 'Deferred'] as const;
+// Withdrawn is the one ruling an agent records without cover: on a version its own session wrote, before
+// anyone ruled on it (checks/authority.ts holds it to that).
+export const RULING_STATUSES = ['Accepted', 'Rejected', 'Deferred', 'Withdrawn'] as const;
 export type RulingStatus = (typeof RULING_STATUSES)[number];
 
-export const ITEM_STATUSES = ['Proposed', 'Accepted', 'Rejected', 'Deferred', 'Superseded'] as const;
+export const ITEM_STATUSES = ['Proposed', 'Accepted', 'Rejected', 'Deferred', 'Withdrawn', 'Superseded'] as const;
 export type ItemStatus = (typeof ITEM_STATUSES)[number];
 
 export function isKind(value: string): value is Kind {

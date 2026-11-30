@@ -116,6 +116,37 @@ describe('propose, edit and move', () => {
     await rejects(project.agent().call('edit', { id, content }), 'no-change');
   });
 
+  it("withdraws a version only for the session that wrote it and only before anyone ruled, and the check accepts it", async () => {
+    project = await testProject();
+    const [mine = '', ruled = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be a duplicate row.', 'The site shall be ruled on first.');
+    await rejects(project.agent('s-other').call('withdraw', { id: mine, why: 'not mine' }), 'withdraw-refused');
+    const withdrawn = await project.agent().call('withdraw', { id: mine, why: 'duplicates ACCT-MSET-02' });
+    expect(withdrawn.n).toBe(1);
+    const item = await requirement(mine);
+    expect(item.rulings[0]).toMatchObject({ status: 'Withdrawn', words: 'duplicates ACCT-MSET-02', by: { role: 'agent', session: 's-agent1' } });
+    expect((await project.agent().call('get', { id: mine, view: 'full' })).status).toBe('Withdrawn');
+    await rejects(project.agent().call('withdraw', { id: mine, why: 'again' }), 'withdraw-refused');
+
+    const vid = (await requirement(ruled)).versions[0]?.vid ?? '';
+    await project.owner().call('rule', { items: [{ id: ruled, vid, status: 'Deferred', seen: null }], words: 'later' });
+    await rejects(project.agent().call('withdraw', { id: ruled, why: 'too late' }), 'withdraw-refused');
+
+    const findings = (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'agent-ruling-uncovered');
+    expect(findings).toEqual([]);
+  });
+
+  it('flags a hand-written withdrawal of a version another session wrote', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall not be withdrawn by a stranger.');
+    const item = await requirement(id);
+    const version = item.versions[0];
+    if (version === undefined) throw new Error('no version');
+    const forged = { ...item, rulings: [{ rid: 'r-9Zz9', after: null, vid: version.vid, n: 1, status: 'Withdrawn' as const, at: '2026-11-29T10:00:00.000Z', by: { role: 'agent' as const, session: 's-stranger' }, words: 'mine now' }] };
+    await writeFile(join(project.root, pathFor('requirement', id)), serializeItem(forged));
+    const findings = (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'agent-ruling-uncovered');
+    expect(findings.map((finding) => finding.id)).toEqual([id]);
+  });
+
   it('records a move as a placement and leaves the file where it is', async () => {
     project = await testProject();
     const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall move.');

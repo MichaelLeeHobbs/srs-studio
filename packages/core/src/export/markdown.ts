@@ -287,7 +287,8 @@ function changeLog(context: Context): string[] {
   for (const kind of KIND_NAMES) {
     for (const item of itemsOf(context, kind)) {
       for (const entry of history(item)) {
-        if (entry.type !== 'ruling') continue;
+        // A withdrawal is the proposer taking its draft back, not a decision on the SRS.
+        if (entry.type !== 'ruling' || entry.ruling.status === 'Withdrawn') continue;
         const { ruling } = entry;
         const key =
           ruling.bulk === undefined

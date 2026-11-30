@@ -3,6 +3,7 @@ import { ACTION_STATUS, delegationCovers, grantChanged, grantOf, revokedAt, ANY_
 import type { DelegationContent } from '../kinds/delegation/index.js';
 import type { CheckEntry, Finding } from '../kinds/types.js';
 import type { Ruling } from '../model/schema.js';
+import { withdrawRefusal } from '../model/status.js';
 import { error, fix, targetOf, warning } from './finding.js';
 import type { ProjectCheck, ProjectCheckContext } from './types.js';
 
@@ -35,6 +36,11 @@ const agentRulingUncovered: ProjectCheck = {
   run: (context) =>
     agentRulings(context).flatMap((found) => {
       const { entry, ruling } = found;
+      if (ruling.status === 'Withdrawn') {
+        const session = ruling.by.role === 'agent' ? ruling.by.session : '';
+        const refusal = ruling.delegation !== undefined || ruling.request !== undefined ? 'a withdrawal never rests on a delegation or a request' : withdrawRefusal(entry.item, ruling.vid, session, ruling);
+        return refusal === null ? [] : [error('agent-ruling-uncovered', targetOf(entry), `${describe(found)}: ${refusal}.`, ownerFix(entry))];
+      }
       if (ruling.delegation !== undefined) {
         if (context.project.lookup('delegation', ruling.delegation) !== undefined) return [];
         return [error('agent-ruling-uncovered', targetOf(entry), `${describe(found)} names delegation ${ruling.delegation}, which is not in this SRS.`, ownerFix(entry))];

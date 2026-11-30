@@ -54,8 +54,9 @@ finds a number with no home.
 
 ## Future ideas
 
-- An idea that belongs to an existing area is a requirement in that area, proposed as meant for later.
-  Only the owner defers; see [bootstrap](bootstrap.md) for how to mark it.
+- An idea that belongs to an existing area is a requirement in that area, proposed as meant for later:
+  `source.suggest: "defer"` (CLI: `--suggest-defer`). The owner sees "Suggested Defer" in the queue and
+  defers it; only the owner defers.
 - An idea for a capability with no area yet gets its own `area` item, with its requirements proposed as
   meant for later. When the owner schedules it, the requirements are accepted in place and keep their IDs;
   `move` places them elsewhere later without changing them.

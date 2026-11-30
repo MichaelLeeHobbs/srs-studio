@@ -13,7 +13,7 @@ import { getItem, MAX_PAGE, search } from '../flows/read.node.js';
 import { applyAnswer, createRequest, listRequests, readRequest, requestStatus } from '../flows/requests.node.js';
 import { ruleUnderDelegation } from '../flows/rulings.node.js';
 import { recordVerdict } from '../flows/verdict.node.js';
-import { assertNoOwnOp, edit, move, propose, revert } from '../flows/write.node.js';
+import { assertNoOwnOp, edit, move, propose, revert, withdraw } from '../flows/write.node.js';
 import { renumber } from '../ids/renumber.node.js';
 import { DELEGATED_ACTIONS, delegationScopeSchema, type DelegatedAction } from '../kinds/delegation/index.js';
 import { enabledKinds } from '../kinds/registry.js';
@@ -153,6 +153,14 @@ export const agentWriteOps = {
     args: ['id', 'to'],
     input: z.strictObject({ kind: requirementKind, id, to: vidSchema }),
     run: async (ctx, input) => revert(await ctx.project(), await actorFor(ctx), input),
+  }),
+  withdraw: writeOp('write', {
+    name: 'withdraw',
+    summary:
+      'Take back a version this session proposed, before anyone ruled on it (default: the newest version). why: the reason, kept in the history. Not a ruling on the SRS: the owner can still rule on it.',
+    args: ['id'],
+    input: z.strictObject({ kind: requirementKind, id, vid: vidSchema.optional(), why: z.string().min(1) }),
+    run: async (ctx, input) => withdraw(await ctx.project(), await actorFor(ctx), input),
   }),
   delegate: writeOp('write', {
     name: 'delegate',

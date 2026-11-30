@@ -12,7 +12,7 @@ export const ACTION_STATUS: Readonly<Record<DelegatedAction, RulingStatus>> = {
   defer: 'Deferred',
 };
 
-export function actionOf(status: RulingStatus): DelegatedAction {
+export function actionOf(status: Exclude<RulingStatus, 'Withdrawn'>): DelegatedAction {
   return status === 'Accepted' ? 'accept' : status === 'Rejected' ? 'reject' : 'defer';
 }
 
