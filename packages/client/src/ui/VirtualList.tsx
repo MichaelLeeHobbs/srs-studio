@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 
+import { useSequencePending } from './KeyMap.js';
+
 export interface Column<T> {
   readonly key: string;
   readonly header: ReactNode;
@@ -34,6 +36,7 @@ const OVERSCAN = 8;
 // rows in view (plus a margin) in the DOM, so thousands of items scroll smoothly.
 export function VirtualList<T>({ items, columns, getKey, label, selectedKey, onSelect, onActivate, onRowKey, isTicked, empty }: VirtualListProps<T>) {
   const baseId = useId();
+  const sequencePending = useSequencePending();
   const viewport = useRef<HTMLDivElement>(null);
   const [rowPx, setRowPx] = useState(FALLBACK_ROW_PX);
   const [viewportPx, setViewportPx] = useState(FALLBACK_VIEWPORT_PX);
@@ -76,7 +79,7 @@ export function VirtualList<T>({ items, columns, getKey, label, selectedKey, onS
   );
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || sequencePending()) return;
     const from = selectedIndex < 0 ? -1 : selectedIndex;
     const steps: Record<string, number> = { ArrowDown: from + 1, j: from + 1, ArrowUp: from - 1, k: from - 1, PageDown: from + pageRows, PageUp: from - pageRows, Home: 0, End: items.length - 1 };
     const target = steps[event.key];

@@ -4,7 +4,8 @@ import type { MarkState } from '../../app/decide/index.js';
 import { humanize } from '../../ui/format.js';
 import { summaryKey } from '../../ui/ItemList.js';
 
-export const QUEUE_PARAM = { round: 'round', agent: 'agent', request: 'request', group: 'group' } as const;
+// `request` is taken: it opens the requests drawer from any screen.
+export const QUEUE_PARAM = { round: 'round', agent: 'agent', request: 'qrequest', group: 'group' } as const;
 
 export interface QueueFilters {
   readonly round: string | null;

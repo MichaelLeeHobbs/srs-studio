@@ -126,6 +126,7 @@ test('an agent proposes 23 rows in 3 sub-areas over MCP; the owner decides them 
     expect(ruling?.vid).toBe(item.versions.at(-1)?.vid);
   }
   expect(stored(served.root, 'ACCT-MSET-03').versions).toHaveLength(2);
+  expect(stored(served.root, 'ACCT-MSET-03').rulings).toHaveLength(1);
 });
 
 test('a migrated set is bulk-decided over a filter with the owner words and a typed count', async ({ page, served }) => {

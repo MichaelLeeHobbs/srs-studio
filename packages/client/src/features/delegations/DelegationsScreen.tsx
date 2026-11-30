@@ -1,6 +1,7 @@
 import { createElement, useEffect, useState, type MouseEvent } from 'react';
 
-import { useApiClient, useApiQuery, useProject, useSnapshot } from '../../api/react.js';
+import { unseenDelegations, type OwnerStateStore } from '../../api/owner-state.js';
+import { useApiClient, useApiQuery, useProject, useStore } from '../../api/react.js';
 import { detailFor } from '../../app/details.js';
 import { hrefFor, navigate, selectItem, selectionPatch, useSearch, useSelection } from '../../app/router.js';
 import { ActionButton } from '../../ui/actions.js';
@@ -13,9 +14,9 @@ import { ReplayPreview } from '../replay/index.js';
 import {
   actionsLabel,
   DELEGATION_PARAM,
-  delegationIds,
   expiryLabel,
   grantee,
+  isLive,
   scopeLabel,
   STATE_ORDER,
   STATE_TITLE,
@@ -23,7 +24,6 @@ import {
   type Delegation,
 } from './model.js';
 import { ReDecideDialog, type ReDecideTarget } from './ReDecideDialog.js';
-import { markSeen, seenDelegations } from './seen.js';
 import { StandingDelegationForm } from './StandingDelegationForm.js';
 
 const UNCOVERED_GLYPH = '✕︎';
@@ -44,35 +44,34 @@ export function revokeDelegation(client: ReturnType<typeof useApiClient>, toast:
   );
 }
 
-function selectDelegation(project: string, id: string, event?: MouseEvent<HTMLAnchorElement>): void {
+function selectDelegation(owner: OwnerStateStore, id: string, event?: MouseEvent<HTMLAnchorElement>): void {
   if (event !== undefined) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
   }
-  // Marked before navigating, so the re-render the navigation causes already drops it from the badge.
-  markSeen(project, [id]);
+  owner.markSeen([id]);
   navigate({ [DELEGATION_PARAM]: id, ...selectionPatch(null) });
 }
 
 export function DelegationsScreen() {
-  const snapshot = useSnapshot();
-  const project = snapshot.config.project.uid;
+  const owner = useStore().owner;
+  const { owner: ownerState } = useProject();
   const delegations = useDelegations();
   const search = useSearch();
   const selection = useSelection();
   const [creating, setCreating] = useState(false);
-  const seen = seenDelegations(project, delegationIds(snapshot));
+  const unseen = new Set(unseenDelegations(ownerState));
   const list = delegations.data ?? [];
   const selectedId = search.get(DELEGATION_PARAM) ?? list[0]?.id ?? null;
   const selected = list.find((delegation) => delegation.id === selectedId) ?? null;
   const shownByDefault = search.get(DELEGATION_PARAM) === null ? (selected?.id ?? null) : null;
 
-  // The delegation shown on arrival counts as opened; naming it in the address re-renders the tab badge.
+  // The delegation shown on arrival counts as opened.
   useEffect(() => {
     if (shownByDefault === null) return;
-    markSeen(project, [shownByDefault]);
+    owner.markSeen([shownByDefault]);
     navigate({ [DELEGATION_PARAM]: shownByDefault }, { replace: true });
-  }, [project, shownByDefault]);
+  }, [owner, shownByDefault]);
 
   return (
     <div className="delegations">
@@ -108,12 +107,12 @@ export function DelegationsScreen() {
                       href={hrefFor({ [DELEGATION_PARAM]: delegation.id, ...selectionPatch(null) })}
                       aria-current={delegation.id === selected?.id ? 'true' : undefined}
                       onClick={(event) => {
-                        selectDelegation(project, delegation.id, event);
+                        selectDelegation(owner, delegation.id, event);
                       }}
                     >
                       <span className="row">
                         <span className="mono">{delegation.id}</span>
-                        {seen.has(delegation.id) ? null : <span className="badge new-badge">New</span>}
+                        {unseen.has(delegation.id) ? <span className="badge new-badge">New</span> : null}
                         <span className="muted small">{plural(delegation.rulings.length, 'decision')}</span>
                       </span>
                       <span className="truncate">“{delegation.words}”</span>
@@ -143,7 +142,7 @@ export function DelegationsScreen() {
           setCreating(false);
         }}
         onCreated={(id) => {
-          markSeen(project, [id]);
+          owner.markSeen([id]);
           navigate({ [DELEGATION_PARAM]: id, ...selectionPatch(null) });
         }}
       />
@@ -171,7 +170,7 @@ function DelegationDetail({ delegation }: { readonly delegation: Delegation }) {
   const client = useApiClient();
   const toast = useToast();
   const [target, setTarget] = useState<ReDecideTarget | null>(null);
-  const live = delegation.state === 'active' || delegation.state === 'standing';
+  const live = isLive(delegation);
   return (
     <section className="feature-section delegation-detail" aria-labelledby="delegation-title">
       <header className="detail-head">

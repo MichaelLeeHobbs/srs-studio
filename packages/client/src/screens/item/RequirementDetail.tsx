@@ -80,20 +80,23 @@ function VerdictNote({ verdicts, version, versions }: { readonly verdicts: reado
 interface Pending {
   readonly entry: VersionEntry;
   readonly action: DelegatedAction;
+  // The item as the owner saw it when the dialog opened: a ruling written while it is open makes the
+  // decision stale instead of silently overriding it.
+  readonly item: Pick<ItemSummary, 'uid' | 'id' | 'lastRid'>;
 }
 
-function DecideDialog({ pending, summary, onClose }: { readonly pending: Pending | null; readonly summary: ItemSummary | undefined; readonly onClose: () => void }) {
+function DecideDialog({ pending, onClose }: { readonly pending: Pending | null; readonly onClose: () => void }) {
   const client = useApiClient();
   const toast = useToast();
   const wordsId = useId();
   const [words, setWords] = useState('');
-  const word =pending === null ? null : ACTION_WORD[pending.action];
+  const word = pending === null ? null : ACTION_WORD[pending.action];
   const confirm = async () => {
-    if (pending === null || summary === undefined) return;
-    const { results } = await client.decisions({ words, items: [decisionFor(summary, pending.entry.vid, pending.action)] });
+    if (pending === null) return;
+    const { results } = await client.decisions({ words, items: [decisionFor(pending.item, pending.entry.vid, pending.action)] });
     const result = results[0];
     if (result?.outcome !== 'ok') throw new Error(result?.message ?? 'srs-studio gave no answer for this item.');
-    toast.show({ title: `${summary.id} Version ${String(result.n)} ${ACTION_WORD[pending.action].done}`, timeoutMs: 6000 });
+    toast.show({ title: `${pending.item.id} Version ${String(result.n)} ${ACTION_WORD[pending.action].done}`, timeoutMs: 6000 });
     setWords('');
   };
   return (
@@ -254,6 +257,9 @@ function Body({ view, summary, verdicts }: BodyProps) {
   const compareTo = pair?.to ?? latest.vid;
   const nextN = Math.max(...versions.map((entry) => entry.n)) + 1;
   const canDecide = summary !== undefined;
+  const openDecision = (entry: VersionEntry, action: DelegatedAction) => {
+    if (summary !== undefined) setDeciding({ entry, action, item: { uid: summary.uid, id: summary.id, lastRid: summary.lastRid } });
+  };
 
   const decideButtons = (entry: VersionEntry) =>
     (['accept', 'reject', 'defer'] as const).map((action) => (
@@ -262,7 +268,7 @@ function Body({ view, summary, verdicts }: BodyProps) {
         tone={action === 'accept' ? 'primary' : action === 'reject' ? 'danger' : 'plain'}
         disabled={!canDecide}
         onClick={() => {
-          setDeciding({ entry, action });
+          openDecision(entry, action);
         }}
       >
         {ACTION_WORD[action].verb} Version {entry.n}
@@ -285,7 +291,7 @@ function Body({ view, summary, verdicts }: BodyProps) {
             <ActionButton
               disabled={!canDecide}
               onClick={() => {
-                setDeciding({ entry, action: 'accept' });
+                openDecision(entry, 'accept');
               }}
             >
               Accept Version {entry.n}
@@ -387,7 +393,6 @@ function Body({ view, summary, verdicts }: BodyProps) {
 
       <DecideDialog
         pending={deciding}
-        summary={summary}
         onClose={() => {
           setDeciding(null);
         }}

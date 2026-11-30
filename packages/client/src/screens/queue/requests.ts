@@ -1,30 +1,4 @@
 import { ACTION_STATUS, type ItemSummary, type RequestStatusResponse } from '@srs-studio/core';
-import { useEffect, useState } from 'react';
-
-import { useApiClient, useProject } from '../../api/react.js';
-
-// Every request in this repository (requests live in the git common dir, so other worktrees' requests show
-// too), re-read whenever the server says a request or answer was written.
-export function useRequests(): readonly RequestStatusResponse[] {
-  const client = useApiClient();
-  const { requestsRevision } = useProject();
-  const [requests, setRequests] = useState<readonly RequestStatusResponse[]>([]);
-  useEffect(() => {
-    const controller = new AbortController();
-    client.requests(controller.signal).then(
-      (response) => {
-        setRequests(response.requests);
-      },
-      () => {
-        // The queue works without requests: the filter and the waiting list just stay empty.
-      },
-    );
-    return () => {
-      controller.abort();
-    };
-  }, [client, requestsRevision]);
-  return requests;
-}
 
 export function requestUidsOf(requests: readonly RequestStatusResponse[], request: string | null): ReadonlySet<string> | null {
   if (request === null) return null;

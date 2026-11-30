@@ -192,6 +192,26 @@ describe('requirement detail screen', () => {
     expect(sent[0]).toEqual({ path: API.decisions, body: { words: 'two pages after all', items: [{ uid: '0000ABCD', vid: 'bbbbbbb2', action: 'accept', seen: 'r-bbbb' }] } });
   });
 
+  it('sends the ruling the owner saw when the dialog opened, so an agent ruling while it is open makes the decision stale', async () => {
+    const view = threeVersions();
+    const { server, sent } = serve(view);
+    const store = storeWith(server);
+    history.replaceState(null, '', `/?item=${view.id}`);
+    render(<App store={store} />);
+    const detail = await screen.findByRole('region', { name: 'Detail' });
+    await within(detail).findByRole('heading', { name: view.id });
+    server.respond(API.decisions, { results: [{ outcome: 'stale', uid: '0000ABCD', id: 'REQ-01', code: 'stale-ruling', message: 'REQ-01 was ruled on since you looked; review it again.' }] });
+    await userEvent.click(within(detail).getByRole('button', { name: 'Accept Version 2' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Accept Version 2?' });
+    server.respond(API.snapshot, snapshotOf([summary({ id: view.id, uid: view.uid, status: view.status, lastRid: 'r-cccc', latestVid: 'ccccccc3' })]));
+    await store.refresh();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Accept Version 2' }));
+    await waitFor(() => {
+      expect(sent).toHaveLength(1);
+    });
+    expect(sent[0]?.body).toMatchObject({ items: [{ uid: '0000ABCD', vid: 'bbbbbbb2', seen: 'r-bbbb' }] });
+  });
+
   it('shows why an older acceptance failed when someone ruled since the owner looked', async () => {
     const { detail, server } = await openDetail(threeVersions());
     server.respond(API.decisions, { results: [{ outcome: 'stale', uid: '0000ABCD', id: 'REQ-01', code: 'stale-ruling', message: 'REQ-01 was ruled on since you looked; review it again.' }] });

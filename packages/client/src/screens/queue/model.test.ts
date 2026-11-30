@@ -23,7 +23,7 @@ describe('queue model', () => {
   it('filters by debate round, agent and the items of one request', () => {
     expect(freezeOrder(items, readQueueFilters(new URLSearchParams('round=r-1')), null)).toEqual(['requirement/ACCT-PROF-02']);
     expect(freezeOrder(items, readQueueFilters(new URLSearchParams('agent=scout')), null)).toEqual(['requirement/ACCT-MSET-10']);
-    expect(freezeOrder(items, readQueueFilters(new URLSearchParams('request=q-1')), new Set([items[2]?.uid ?? '']))).toEqual(['requirement/ACCT-MSET-09']);
+    expect(freezeOrder(items, readQueueFilters(new URLSearchParams('qrequest=q-1')), new Set([items[2]?.uid ?? '']))).toEqual(['requirement/ACCT-MSET-09']);
   });
 
   it('groups by sub-area, and by kind for items with no area', () => {

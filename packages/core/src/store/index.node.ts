@@ -18,3 +18,5 @@ export { mergeItems, type MergeItemsInput, type MergeItemsResult } from './merge
 export { repair, type RepairReport, type RepairedFile } from './repair.node.js';
 export { repairItem, type RepairResult, type Renumbered } from './repair.js';
 export { LOCAL_STATE_DIR, runtimePaths, type RuntimePaths } from './runtime-paths.node.js';
+
+export { readText, replaceFile } from './fs.node.js';

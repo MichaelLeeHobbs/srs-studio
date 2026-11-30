@@ -1,9 +1,9 @@
 import { TOKEN_HEADER } from '@srs-studio/core';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { fakeServer, snapshotOf, summary } from '../test-support.js';
 import { ApiClient, ApiError, UNREACHABLE } from './client.js';
-import { patchSnapshot, ProjectStore } from './store.js';
+import { patchSnapshot, ProjectStore, withVerdictTargets } from './store.js';
 
 describe('patchSnapshot', () => {
   it('replaces only the named items and keeps every other summary as the same object', () => {
@@ -85,6 +85,75 @@ describe('ProjectStore', () => {
     await store.refresh();
     expect(store.getState()).toMatchObject({ status: 'ready', error: null });
     expect(store.getState().snapshot?.items).toHaveLength(1);
+  });
+
+  it("re-reads a requirement when its verdict changes, so the requirement's verdict summary is current", async () => {
+    const server = fakeServer();
+    const requirement = summary({ id: 'REQ-01' });
+    server.respond('/api/snapshot', snapshotOf([requirement]));
+    server.respond('/api/snapshot?only=', snapshotOf([{ ...requirement, verdict: 'Met' }]));
+    const client = new ApiClient('t', (input, init) => {
+      if (input !== '/api/events') return server.fetch(input, init);
+      const lines = [
+        { seq: 0, type: 'hello', run: 'srv-test' },
+        { seq: 1, type: 'changed', items: [{ kind: 'verdict', id: 'REQ-01' }] },
+      ];
+      return Promise.resolve(new Response(lines.map((line) => `${JSON.stringify(line)}\n`).join(''), { status: 200 }));
+    });
+    const store = new ProjectStore(client);
+    store.start();
+    await vi.waitFor(() => {
+      expect(store.getState().snapshot?.items[0]?.verdict).toBe('Met');
+    });
+    expect(server.calls).toContain('/api/snapshot?only=verdict%2FREQ-01,requirement%2FREQ-01');
+    store.stop();
+  });
+
+  it('adds each verdict target once and keeps a requirement already named', () => {
+    expect(
+      withVerdictTargets([
+        { kind: 'verdict', id: 'REQ-01' },
+        { kind: 'verdict', id: 'REQ-02' },
+        { kind: 'requirement', id: 'REQ-02' },
+      ]),
+    ).toEqual([
+      { kind: 'verdict', id: 'REQ-01' },
+      { kind: 'verdict', id: 'REQ-02' },
+      { kind: 'requirement', id: 'REQ-02' },
+      { kind: 'requirement', id: 'REQ-01' },
+    ]);
+  });
+
+  it('re-reads the snapshot once the event channel opens, so a change written before the first hello is not lost', async () => {
+    const server = fakeServer();
+    const first = summary({ id: 'REQ-01' });
+    const second = summary({ id: 'REQ-02' });
+    server.respond('/api/snapshot', snapshotOf([first]));
+    let release: () => void = () => undefined;
+    const helloSent = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const client = new ApiClient('t', (input, init) => {
+      if (input !== '/api/events') return server.fetch(input, init);
+      const body = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          await helloSent;
+          controller.enqueue(new TextEncoder().encode(`${JSON.stringify({ seq: 0, type: 'hello', run: 'srv-test' })}\n`));
+        },
+      });
+      return Promise.resolve(new Response(body, { status: 200 }));
+    });
+    const store = new ProjectStore(client);
+    store.start();
+    await vi.waitFor(() => {
+      expect(store.getState().snapshot?.items).toHaveLength(1);
+    });
+    server.respond('/api/snapshot', snapshotOf([first, second]));
+    release();
+    await vi.waitFor(() => {
+      expect(store.getState().snapshot?.items).toHaveLength(2);
+    });
+    store.stop();
   });
 
   it('says to open the printed address when the page has no token', () => {

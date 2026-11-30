@@ -1,4 +1,4 @@
-import { ANY_SESSION, type DelegationOverviewResponse, type DelegationScope, type Snapshot } from '@srs-studio/core';
+import { ANY_SESSION, type DelegationOverviewResponse, type DelegationScope } from '@srs-studio/core';
 
 import { formatWhen, plural } from '../../ui/format.js';
 
@@ -15,6 +15,9 @@ export const STATE_TITLE: Readonly<Record<Delegation['state'], string>> = {
   expired: 'Expired',
   revoked: 'Revoked',
 };
+
+// An agent may still rule under it.
+export const isLive = (delegation: Pick<Delegation, 'state'>): boolean => delegation.state === 'active' || delegation.state === 'standing';
 
 export function scopeLabel(scope: DelegationScope): string {
   if (scope.type === 'ids') return scope.ids.length === 1 ? `requirement ${scope.ids[0] ?? ''}` : plural(scope.ids.length, 'named requirement');
@@ -35,13 +38,6 @@ export function expiryLabel(delegation: Delegation): string {
   if (delegation.expiry === null) return 'Until you revoke it';
   if (delegation.expiry.at === null) return "Until the agent's session ends";
   return `${delegation.state === 'expired' ? 'Ended' : 'Until'} ${formatWhen(delegation.expiry.at)}`;
-}
-
-export function delegationIds(snapshot: Snapshot): string[] {
-  return snapshot.items
-    .filter((item) => item.kind === 'delegation')
-    .map((item) => item.id)
-    .sort();
 }
 
 // Findings about agent rulings that no delegation covers, shown in red in the view.

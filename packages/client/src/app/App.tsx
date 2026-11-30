@@ -85,7 +85,7 @@ function Shell() {
   const project = useProject();
   const view = useSearch().get(PARAM.view);
   const snapshot = project.snapshot;
-  const context = snapshot === null ? null : { snapshot, requestsRevision: project.requestsRevision };
+  const context = snapshot === null ? null : { snapshot, requestsRevision: project.requestsRevision, owner: project.owner };
   const screens = context === null ? [] : visibleScreens(context);
   const current = context === null ? null : screenFor(view, context);
 

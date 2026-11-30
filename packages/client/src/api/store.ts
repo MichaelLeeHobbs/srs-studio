@@ -2,6 +2,7 @@ import { MAX_SNAPSHOT_REFS, type ItemRef, type ItemSummary, type ServerEvent, ty
 
 import { ApiError, type ApiClient } from './client.js';
 import { connectEvents, type ConnectionState, type EventOptions } from './events.js';
+import { INITIAL_OWNER_STATE, OwnerStateStore, type OwnerState } from './owner-state.js';
 
 export const itemKey = (kind: string, id: string): string => `${kind}/${id}`;
 
@@ -16,6 +17,7 @@ export interface ProjectState {
   readonly changed: ReadonlyMap<string, number>;
   // Bumps on each `requests` event.
   readonly requestsRevision: number;
+  readonly owner: OwnerState;
 }
 
 type Listener = () => void;
@@ -29,6 +31,7 @@ const initial: ProjectState = {
   revision: 0,
   changed: new Map(),
   requestsRevision: 0,
+  owner: INITIAL_OWNER_STATE,
 };
 
 const problemKey = (problem: SnapshotProblem) => (problem.kind === null || problem.id === null ? null : itemKey(problem.kind, problem.id));
@@ -60,6 +63,13 @@ export function patchSnapshot(current: Snapshot, refs: readonly ItemRef[], parti
   return { ...partial, items, problems };
 }
 
+// A verdict shares its requirement's ID and feeds that requirement's `verdict` summary.
+export function withVerdictTargets(refs: readonly ItemRef[]): ItemRef[] {
+  const keys = new Set(refs.map((ref) => itemKey(ref.kind, ref.id)));
+  const extra = refs.filter((ref) => ref.kind === 'verdict' && !keys.has(itemKey('requirement', ref.id))).map((ref) => ({ kind: 'requirement' as const, id: ref.id }));
+  return [...refs, ...new Map(extra.map((ref) => [ref.id, ref])).values()];
+}
+
 export class ProjectStore {
   private state: ProjectState = initial;
   private readonly listeners = new Set<Listener>();
@@ -67,12 +77,18 @@ export class ProjectStore {
   private stopEvents: (() => void) | null = null;
   private pending: Promise<void> = Promise.resolve();
 
+  private wentLive = false;
+
   readonly client: ApiClient;
+  readonly owner: OwnerStateStore;
   private readonly eventOptions: EventOptions;
 
   constructor(client: ApiClient, eventOptions: EventOptions = {}) {
     this.client = client;
     this.eventOptions = eventOptions;
+    this.owner = new OwnerStateStore(client, (owner) => {
+      this.set({ owner });
+    });
   }
 
   getState = (): ProjectState => this.state;
@@ -95,11 +111,17 @@ export class ProjectStore {
       return;
     }
     void this.refresh();
+    void this.owner.load();
     this.stopEvents = connectEvents(
       this.client,
       {
         onState: (connection) => {
           this.set({ connection });
+          // The first read above ran before the channel was open; a change written in between had no event.
+          if (connection === 'live' && !this.wentLive) {
+            this.wentLive = true;
+            void this.refresh();
+          }
         },
         onResync: () => void this.refresh(),
         onEvent: (event) => {
@@ -161,7 +183,7 @@ export class ProjectStore {
   }
 
   private handle(event: ServerEvent): void {
-    if (event.type === 'changed') void this.applyChanged(event.items);
+    if (event.type === 'changed') void this.applyChanged(withVerdictTargets(event.items));
     else if (event.type === 'rescan') void this.refresh();
     else if (event.type === 'requests') this.set({ requestsRevision: this.state.requestsRevision + 1 });
     for (const listener of this.eventListeners) listener(event);
