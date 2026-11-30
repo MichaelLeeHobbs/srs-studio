@@ -2,6 +2,7 @@ import type { GitReader, GitUnavailable } from '../git/reader.node.js';
 import { SRS_DIR, parsePath } from '../kinds/paths.js';
 import { parseItem, type AnyItem } from '../kinds/registry.js';
 import type { Finding } from '../kinds/types.js';
+import { canonicalJson } from '../shared/canonical.js';
 import { isSrsError, SrsError } from '../shared/errors.js';
 import { error, type FindingTarget } from './finding.js';
 
@@ -17,18 +18,9 @@ interface Located {
   readonly item: AnyItem;
 }
 
-function canonical(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
-  if (typeof value === 'object' && value !== null) {
-    const entries = Object.entries(value).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-    return `{${entries.map(([key, inner]) => `${JSON.stringify(key)}:${canonical(inner)}`).join(',')}}`;
-  }
-  return JSON.stringify(value);
-}
-
 // `n` is left out: repair renumbers version numbers (and the rulings that cite them) after a kept-both merge.
 function withoutN(value: { readonly n: number }): string {
-  return canonical(Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'n')));
+  return canonicalJson(Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'n')));
 }
 
 async function readItem(git: GitReader, ref: string, path: string): Promise<AnyItem | null> {

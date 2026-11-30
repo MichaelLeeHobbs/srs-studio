@@ -62,7 +62,7 @@ const citeTarget: KindCheck<RequirementContent> = {
             'cite-target',
             targetOf(context),
             `${item.id} cites ${id}, which has no accepted version yet, so there is nothing settled to build to.`,
-            fix('show', id),
+            fix('get', id),
           ),
         );
       }

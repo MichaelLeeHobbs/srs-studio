@@ -9,22 +9,25 @@ export const VID_PATTERN = /^[A-Za-z0-9]{8}$/;
 export const RID_PATTERN = /^r-[A-Za-z0-9]{4,12}$/;
 export const AREA_CODE_PATTERN = /^[A-Z][A-Z0-9]*$/;
 
-export function newUid(): string {
-  return randomString(8, CROCKFORD);
+// Tests pass a seeded source so generated identifiers are deterministic.
+export type RandomSource = (length: number, alphabet: string) => string;
+
+export function newUid(random: RandomSource = randomString): string {
+  return random(8, CROCKFORD);
 }
 
-export function newProjectUid(): string {
-  return randomString(16, CROCKFORD);
+export function newProjectUid(random: RandomSource = randomString): string {
+  return random(16, CROCKFORD);
 }
 
-export function newVid(): string {
-  return randomString(8, ALPHANUMERIC);
+export function newVid(random: RandomSource = randomString): string {
+  return random(8, ALPHANUMERIC);
 }
 
 // Rids only need to be unique within one item, so four characters (62^4) are enough.
-export function newRid(taken: ReadonlySet<string> = new Set()): string {
+export function newRid(taken: ReadonlySet<string> = new Set(), random: RandomSource = randomString): string {
   for (;;) {
-    const rid = `r-${randomString(4, ALPHANUMERIC)}`;
+    const rid = `r-${random(4, ALPHANUMERIC)}`;
     if (!taken.has(rid)) return rid;
   }
 }

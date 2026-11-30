@@ -165,7 +165,7 @@ const rulingConflict = perItem('ruling-conflict', (entry) =>
       'ruling-conflict',
       targetOf(entry),
       `${entry.item.id}: rulings ${a.rid} (${a.status}) and ${b.rid} (${b.status}) on version ${String(a.n)} were made without seeing each other; the owner rules on it again in the client.`,
-      fix('show', entry.item.id),
+      fix('get', entry.item.id),
     ),
   ),
 );

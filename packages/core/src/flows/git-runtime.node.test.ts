@@ -1,0 +1,44 @@
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { requirementContent, testProject, type TestProject } from '../ops/test-support.node.js';
+import { git, tempDir } from '../store/test-support.node.js';
+
+let project: TestProject;
+afterEach(async () => {
+  await project.close();
+});
+
+async function repoProject(): Promise<TestProject> {
+  const root = await tempDir('srs-flows-git-');
+  await git(root, 'init', '-q', '-b', 'main');
+  return testProject({ root });
+}
+
+describe('runtime files in a git repository', () => {
+  it('writes requests to <git-common-dir>/srs-studio/requests', async () => {
+    project = await repoProject();
+    const [row] = await project.agent().call('propose', { items: [{ area: 'ACCT', sub: 'MSET', content: requirementContent('The site shall ask.') }] });
+    const created = await project.agent().call('request_accept', { items: [{ id: row?.id ?? '' }] });
+    expect(await readdir(join(project.root, '.git', 'srs-studio', 'requests'))).toEqual([`${created.request}.json`]);
+  });
+
+  it('does not flag an unjournaled human ruling that a remote ref already holds', async () => {
+    project = await repoProject();
+    const [row] = await project.agent().call('propose', { items: [{ area: 'ACCT', sub: 'MSET', content: requirementContent('The site shall be pushed.') }] });
+    const id = row?.id ?? '';
+    const file = join(project.root, 'srs', 'req', 'ACCT', `${id}.json`);
+    const item = JSON.parse(await readFile(file, 'utf8')) as { versions: { vid: string }[]; rulings: unknown[] };
+    item.rulings.push({ rid: 'r-push', after: null, vid: item.versions[0]?.vid, n: 1, status: 'Accepted', at: '2026-11-29T10:00:00Z', by: { role: 'human', name: 'owner', channel: 'client', run: 'srv-other' }, words: 'yes' });
+    await writeFile(file, `${JSON.stringify(item, null, 2)}\n`);
+    const unjournaled = async () =>
+      (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'human-ruling-unjournaled').map((finding) => finding.id);
+    expect(await unjournaled()).toEqual([id]);
+    await git(project.root, 'add', '-A');
+    await git(project.root, 'commit', '-q', '-m', 'ruling from another machine');
+    await git(project.root, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+    expect(await unjournaled()).toEqual([]);
+  });
+});

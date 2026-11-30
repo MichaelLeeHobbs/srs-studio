@@ -1,0 +1,208 @@
+import { NearDuplicateIndex, type NearDuplicateHit } from '../checks/near-duplicate.js';
+import { nearDuplicateRows } from '../checks/project-checks.js';
+import { runChecks } from '../checks/run.js';
+import { isModuleOn } from '../config/schema.js';
+import { contentSchemaFor, keyRuleProblem, kindRegistry, type AnyItem } from '../kinds/registry.js';
+import type { Finding } from '../kinds/types.js';
+import { newUid, newVid } from '../model/identifiers.js';
+import type { Kind } from '../model/names.js';
+import type { AgentActor, Placement, Source } from '../model/schema.js';
+import { currentPlacement, latestVersion } from '../model/status.js';
+import { canonicalJson } from '../shared/canonical.js';
+import { SrsError } from '../shared/errors.js';
+import { parseOrThrow } from '../shared/validate.js';
+import { createItem } from '../store/items.node.js';
+import { EMPTY_SOURCE, findVersion, updateItem, validItem, withVersion, type SourceInput } from './items.node.js';
+import type { ProjectContext } from './project.node.js';
+
+// Delegations, verdicts and requests each have their own op, with their own rules.
+const OWN_OP: Partial<Record<Kind, string>> = { delegation: 'delegate', verdict: 'record_verdict', request: 'request_accept' };
+
+export function assertProposable(ctx: ProjectContext, kind: Kind): void {
+  const own = OWN_OP[kind];
+  if (own !== undefined) throw new SrsError('kind-not-proposable', `A ${kind} is written with ${own}, not proposed or edited.`, { verb: own, args: [] });
+  const { module } = kindRegistry[kind];
+  if (!isModuleOn(ctx.config, module)) {
+    throw new SrsError('module-off', `The ${module} module is off in srs.config.json, so ${kind} items cannot be added.`, { verb: 'describe', args: [] });
+  }
+}
+
+// Pack content is untrusted: it may supply proposals only, never a superuser role.
+function assertPackSafe(kind: Kind, content: unknown, source: Source): void {
+  if (source.pack === undefined || kind !== 'role') return;
+  if (typeof content === 'object' && content !== null && 'all' in content && content.all === true) {
+    throw new SrsError('pack-refused', `A pack cannot supply a superuser role; propose it without the pack source if the project needs one.`);
+  }
+}
+
+function fullSource(source: SourceInput | undefined): Source {
+  return {
+    decision: source?.decision ?? EMPTY_SOURCE.decision,
+    quote: source?.quote ?? EMPTY_SOURCE.quote,
+    note: source?.note ?? EMPTY_SOURCE.note,
+    ...(source?.round === undefined ? {} : { round: source.round }),
+    ...(source?.pack === undefined ? {} : { pack: source.pack }),
+  };
+}
+
+export interface ProposeEntry {
+  readonly ref?: string | undefined;
+  readonly kind: Kind;
+  readonly id?: string | undefined;
+  readonly area?: string | undefined;
+  readonly sub?: string | null | undefined;
+  readonly content: unknown;
+  readonly source?: SourceInput | undefined;
+}
+
+export interface Proposed {
+  readonly ref: string | null;
+  readonly kind: Kind;
+  readonly id: string;
+  readonly path: string;
+  readonly nearDuplicates: readonly NearDuplicateHit[];
+  readonly citeTargets: readonly Finding[];
+}
+
+const LOCAL_REF = /\$[A-Za-z][A-Za-z0-9_]*/g;
+
+function substituteRefs(value: unknown, refs: ReadonlyMap<string, string>): unknown {
+  if (typeof value === 'string') return value.replace(LOCAL_REF, (token) => refs.get(token) ?? token);
+  if (Array.isArray(value)) return value.map((inner) => substituteRefs(inner, refs));
+  if (typeof value === 'object' && value !== null) {
+    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, substituteRefs(inner, refs)]));
+  }
+  return value;
+}
+
+// A batch: requirement IDs are allocated (or kept, in migration mode) for the whole batch first, so a
+// local reference like $p in any entry's content resolves to the ID allocated for the entry named $p.
+export async function propose(ctx: ProjectContext, by: AgentActor, entries: readonly ProposeEntry[], options: { readonly keepId: boolean }): Promise<Proposed[]> {
+  const allocator = await ctx.allocator();
+  const ids: string[] = [];
+  const refs = new Map<string, string>();
+  const groups = new Map<string, number[]>();
+  for (const [index, entry] of entries.entries()) {
+    assertProposable(ctx, entry.kind);
+    if (entry.kind !== 'requirement') {
+      if (entry.id === undefined) throw new SrsError('input-invalid', `Entry ${String(index + 1)}: a ${entry.kind} needs its key as id.`);
+      const problem = keyRuleProblem(entry.kind, entry.id, ctx.config);
+      if (problem !== null) throw new SrsError('input-invalid', `Entry ${String(index + 1)}: "${entry.id}" is not a valid ${entry.kind} key: ${problem}.`);
+      ids[index] = entry.id;
+    } else if (options.keepId) {
+      if (entry.id === undefined) throw new SrsError('input-invalid', `Entry ${String(index + 1)}: migration mode keeps each row's existing ID, so give id.`);
+      ids[index] = await allocator.keepId(entry.id);
+    } else {
+      if (entry.id !== undefined) throw new SrsError('input-invalid', `Entry ${String(index + 1)}: requirement IDs are allocated; leave id out (or use keepId to migrate).`, { verb: 'propose', args: [] });
+      const key = canonicalJson([entry.area ?? ctx.config.defaultArea, entry.sub ?? null]);
+      groups.set(key, [...(groups.get(key) ?? []), index]);
+    }
+  }
+  for (const [key, indexes] of groups) {
+    const [area, sub] = JSON.parse(key) as [string, string | null];
+    const allocated = await allocator.allocate({ area, sub }, indexes.length);
+    indexes.forEach((index, offset) => (ids[index] = allocated[offset] ?? ''));
+  }
+  for (const [index, entry] of entries.entries()) {
+    if (entry.ref === undefined) continue;
+    if (refs.has(entry.ref)) throw new SrsError('input-invalid', `The local reference ${entry.ref} is used twice in one batch.`);
+    refs.set(entry.ref, ids[index] ?? '');
+  }
+
+  const at = ctx.env.now().toISOString();
+  const items = entries.map((entry, index): AnyItem => {
+    const id = ids[index] ?? '';
+    const source = fullSource(entry.source);
+    const content = parseOrThrow(contentSchemaFor(entry.kind, ctx.config), substituteRefs(entry.content, refs), 'input-invalid', `${entry.kind} ${id} content`);
+    assertPackSafe(entry.kind, content, source);
+    const placement: Placement[] =
+      entry.kind === 'requirement' ? [{ at, by, area: entry.area ?? ctx.config.defaultArea, sub: entry.sub ?? null, why: 'created' }] : [];
+    return validItem<AnyItem>(ctx, {
+      schema: 1,
+      kind: entry.kind,
+      id,
+      uid: newUid(ctx.env.random),
+      formerly: [],
+      placement,
+      versions: [{ n: 1, vid: newVid(ctx.env.random), basis: null, at, by, content, source }],
+      rulings: [],
+    } as AnyItem);
+  });
+  const paths: string[] = [];
+  for (const item of items) paths.push((await createItem(ctx.root, item)).path);
+
+  const tree = await ctx.loadTree();
+  const index = new NearDuplicateIndex(nearDuplicateRows(ctx.checkProject(tree)));
+  const newIds = items.map((item) => item.id);
+  const citeTargets = runChecks(ctx.checkInput(tree), { only: newIds }).findings.filter((finding) => finding.code === 'cite-target');
+  return items.map((item, i) => {
+    let nearDuplicates: NearDuplicateHit[] = [];
+    if (item.kind === 'requirement') {
+      const { text, distinctFrom } = latestVersion(item).content;
+      nearDuplicates = index.query({ text, id: item.id, area: currentPlacement(item)?.area ?? null, distinctFrom: (distinctFrom ?? []).map((link) => link.id) });
+    }
+    return {
+      ref: entries[i]?.ref ?? null,
+      kind: item.kind,
+      id: item.id,
+      path: paths[i] ?? '',
+      nearDuplicates,
+      citeTargets: citeTargets.filter((finding) => finding.id === item.id && finding.kind === item.kind),
+    };
+  });
+}
+
+export interface EditInput {
+  readonly kind: Kind;
+  readonly id: string;
+  readonly content: unknown;
+  readonly basis?: string | undefined;
+  readonly source?: SourceInput | undefined;
+}
+
+export async function edit(ctx: ProjectContext, by: AgentActor, input: EditInput): Promise<{ readonly id: string; readonly vid: string; readonly n: number }> {
+  assertProposable(ctx, input.kind);
+  const written = await updateItem(ctx, input.kind, input.id, (item) => {
+    const latest = latestVersion<unknown>(item);
+    if (input.basis !== undefined && input.basis !== latest.vid) {
+      throw new SrsError('stale-basis', `${item.id} has a newer version than ${input.basis}; read it again and redo the edit.`, { verb: 'get', args: [item.id] });
+    }
+    const source = fullSource(input.source);
+    const content = parseOrThrow(contentSchemaFor(input.kind, ctx.config), input.content, 'input-invalid', `${input.kind} ${item.id} content`);
+    assertPackSafe(input.kind, content, source);
+    if (canonicalJson(content) === canonicalJson(latest.content)) {
+      throw new SrsError('no-change', `That is what ${item.id} version ${String(latest.n)} already says.`);
+    }
+    return withVersion(item, { content, by, at: ctx.env.now().toISOString(), source }, ctx.env.random);
+  });
+  const version = latestVersion<unknown>(written.item);
+  return { id: input.id, vid: version.vid, n: version.n };
+}
+
+export async function revert(ctx: ProjectContext, by: AgentActor, input: { readonly kind: Kind; readonly id: string; readonly to: string }): Promise<{ readonly id: string; readonly vid: string; readonly n: number }> {
+  assertProposable(ctx, input.kind);
+  const written = await updateItem(ctx, input.kind, input.id, (item) => {
+    const target = findVersion(item, input.to);
+    const latest = latestVersion<unknown>(item);
+    if (canonicalJson(target.content) === canonicalJson(latest.content)) throw new SrsError('no-change', `${item.id} already says what version ${String(target.n)} says.`);
+    const note = `revert to version ${String(target.n)}`;
+    return withVersion(item, { content: target.content, by, at: ctx.env.now().toISOString(), source: { ...target.source, note } }, ctx.env.random);
+  });
+  const version = latestVersion<unknown>(written.item);
+  return { id: input.id, vid: version.vid, n: version.n };
+}
+
+export async function move(
+  ctx: ProjectContext,
+  by: AgentActor,
+  input: { readonly kind: Kind; readonly id: string; readonly area: string; readonly sub: string | null; readonly why: string },
+): Promise<{ readonly id: string; readonly area: string; readonly sub: string | null }> {
+  assertProposable(ctx, input.kind);
+  await updateItem(ctx, input.kind, input.id, (item) => {
+    const current = currentPlacement(item);
+    if (current?.area === input.area && current.sub === input.sub) throw new SrsError('no-change', `${item.id} is already in ${input.area}${input.sub === null ? '' : `-${input.sub}`}.`);
+    const placement: Placement = { at: ctx.env.now().toISOString(), by, area: input.area, sub: input.sub, why: input.why };
+    return { ...item, placement: [...item.placement, placement] };
+  });
+  return { id: input.id, area: input.area, sub: input.sub };
+}

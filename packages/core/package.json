@@ -24,6 +24,11 @@
       "types": "./dist/node.d.ts",
       "default": "./dist/node.js"
     },
+    "./server": {
+      "@srs-studio/source": "./src/ops/server.node.ts",
+      "types": "./dist/ops/server.node.d.ts",
+      "default": "./dist/ops/server.node.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -39,6 +44,10 @@
       "./node": {
         "types": "./dist/node.d.ts",
         "default": "./dist/node.js"
+      },
+      "./server": {
+        "types": "./dist/ops/server.node.d.ts",
+        "default": "./dist/ops/server.node.js"
       },
       "./package.json": "./package.json"
     }
