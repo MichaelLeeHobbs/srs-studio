@@ -5,9 +5,10 @@ import { keyProblem } from '../kinds/paths.js';
 import { currentVersion, kindRegistry, summary, type AnyItem, type ItemOf } from '../kinds/registry.js';
 import { statusOf, supersededByIndex } from '../kinds/supersede.js';
 import type { KindDef } from '../kinds/types.js';
+import { actorText } from '../model/actor.js';
 import { history } from '../model/history.js';
 import { KIND_NAMES, RULING_STATUSES, type Kind, type RulingStatus } from '../model/names.js';
-import type { Actor, Ruling, Source, Version } from '../model/schema.js';
+import type { Ruling, Source, Version } from '../model/schema.js';
 import { currentPlacement, type DerivedStatus } from '../model/status.js';
 import { escapeMarkdown as esc } from './escape.js';
 
@@ -269,11 +270,6 @@ function count(file: AreaFile): number {
 
 function link(path: string): string {
   return `[${path}](${path})`;
-}
-
-function actorText(by: Actor): string {
-  if (by.role === 'human') return by.name;
-  return by.name === undefined ? `agent session ${by.session}` : `agent ${by.name} (session ${by.session})`;
 }
 
 interface RulingLine {

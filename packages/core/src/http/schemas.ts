@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { configSchema } from '../config/schema.js';
 import { answerItemSchema } from '../flows/answer.js';
 import { DELEGATED_ACTIONS, delegationScopeSchema } from '../kinds/delegation/index.js';
+import { VERDICT_RESULTS } from '../kinds/verdict/index.js';
 import { ITEM_STATUSES } from '../model/names.js';
 import {
   actorSchema,
@@ -53,6 +54,13 @@ export const itemSummarySchema = z.strictObject({
   // The last ruling in causal order; a decision sends it back as `seen` so a newer ruling makes it stale.
   lastRid: ridSchema.nullable(),
   latestVid: vidSchema,
+  // What the client's browse filters read, so a filter never fetches every item.
+  priority: z.string().nullable(),
+  rounds: z.array(z.string()),
+  agents: z.array(z.string()),
+  changedAt: timestampSchema,
+  // The latest verdict on a requirement (verdict items share its ID); null without one.
+  verdict: z.enum(VERDICT_RESULTS).nullable(),
 });
 
 export const snapshotProblemSchema = z.strictObject({
