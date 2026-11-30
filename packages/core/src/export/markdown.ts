@@ -2,9 +2,8 @@ import { parseId, type IdPattern } from '../config/id-pattern.js';
 import { idPatternOf, isModuleOn, type SrsConfig } from '../config/schema.js';
 import { holderKey } from '../kinds/grant/index.js';
 import { keyProblem } from '../kinds/paths.js';
-import { currentVersion, kindRegistry, summary, type AnyItem, type ItemOf } from '../kinds/registry.js';
+import { currentVersion, erasedKindDef, kindRegistry, summary, type AnyItem, type ItemOf } from '../kinds/registry.js';
 import { statusOf, supersededByIndex } from '../kinds/supersede.js';
-import type { KindDef } from '../kinds/types.js';
 import { actorText } from '../model/actor.js';
 import { history } from '../model/history.js';
 import { KIND_NAMES, RULING_STATUSES, type Kind, type RulingStatus } from '../model/names.js';
@@ -100,8 +99,7 @@ function sourceText(source: Source): string | null {
 // A pending requirement shows its full text; other kinds their one-line summary.
 function versionSummary(kind: Kind, version: Version): string {
   if (kind === 'requirement') return (version as Version<{ text: string }>).content.text;
-  const def: KindDef = kindRegistry[kind];
-  return def.summary(version.content);
+  return erasedKindDef(kind).summary(version.content);
 }
 
 function applicabilityOf(content: unknown): { applies: boolean; reason: string } | null {

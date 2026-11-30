@@ -1,6 +1,6 @@
-import { kindRegistry } from '../kinds/registry.js';
+import { erasedKindDef } from '../kinds/registry.js';
 import { OWN_OP } from '../model/names.js';
-import type { CheckEntry, Finding, KindDef } from '../kinds/types.js';
+import type { CheckEntry, Finding } from '../kinds/types.js';
 import { authorityChecks } from './authority.js';
 import { loadProject, type CheckInput } from './project.js';
 import { projectChecks } from './project-checks.js';
@@ -63,7 +63,7 @@ export function runChecks(input: CheckInput, options: CheckOptions = {}): CheckR
   }
   for (const entry of loaded.active) {
     if (!isSelected(entry)) continue;
-    const def: KindDef = kindRegistry[entry.item.kind];
+    const def = erasedKindDef(entry.item.kind);
     for (const check of def.checks) findings.push(...check.run({ ...entry, project: loaded.project }));
   }
 

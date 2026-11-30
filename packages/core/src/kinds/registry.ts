@@ -87,8 +87,12 @@ export function serializeItem(item: AnyItem): string {
   return serialize(kindRegistry[item.kind].schema, item, `${item.kind} ${item.id}`);
 }
 
-function erased(kind: Kind): KindDef {
-  return kindRegistry[kind];
+// The one place the registry is widened to KindDef: each widening costs type-aware lint a deep walk of
+// every kind's zod types, so callers that need a kind-erased def use this instead of annotating their own.
+const erasedRegistry: { readonly [K in Kind]: KindDef } = kindRegistry;
+
+export function erasedKindDef(kind: Kind): KindDef {
+  return erasedRegistry[kind];
 }
 
 // What the item says now: the contract, or the latest version while nothing is accepted.
@@ -101,11 +105,11 @@ export function currentContent<K extends Kind>(item: ItemOf<K>): ContentOf<K> {
 }
 
 export function summary(item: AnyItem): string {
-  return erased(item.kind).summary(currentContent(item));
+  return erasedKindDef(item.kind).summary(currentContent(item));
 }
 
 export function linksOf(item: AnyItem, content: unknown = currentContent(item)): Link[] {
-  return erased(item.kind).links(content);
+  return erasedKindDef(item.kind).links(content);
 }
 
 // Why a key is not valid for this kind (beyond file-name safety, which pathFor checks), or null.
