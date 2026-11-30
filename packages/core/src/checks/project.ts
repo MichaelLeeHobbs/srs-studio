@@ -8,7 +8,7 @@ import type { Kind } from '../model/names.js';
 import type { Item } from '../model/schema.js';
 import { deriveStatus, type DerivedStatus } from '../model/status.js';
 import { isSrsError } from '../shared/errors.js';
-import { error, fix, type FindingTarget } from './finding.js';
+import { error, fix, gitFix, type FindingTarget } from './finding.js';
 
 // One file of the project. Give `text` when the raw file is at hand (schema and format check it); give
 // `item` when it is already parsed. A file with neither is ignored.
@@ -45,14 +45,14 @@ function parseFile(file: ProjectFile, findings: Finding[]): AnyItem | null {
     value = JSON.parse(file.text);
   } catch (cause) {
     const reason = cause instanceof Error ? cause.message : String(cause);
-    findings.push(error('schema', fileTarget(file.path), `${file.path} is not valid JSON (${reason}), so nothing else in it was checked.`));
+    findings.push(error('schema', fileTarget(file.path), `${file.path} is not valid JSON (${reason}), so nothing else in it was checked.`, gitFix('diff', 'HEAD', '--', file.path)));
     return null;
   }
   try {
     return parseItem(value);
   } catch (cause) {
     if (!isSrsError(cause)) throw cause;
-    findings.push(error('schema', fileTarget(file.path), `${cause.message}\nNothing else in ${file.path} was checked.`));
+    findings.push(error('schema', fileTarget(file.path), `${cause.message}\nNothing else in ${file.path} was checked.`, gitFix('diff', 'HEAD', '--', file.path)));
     return null;
   }
 }
@@ -68,7 +68,7 @@ function configFindings(file: string, item: AnyItem, config: SrsConfig): Finding
     );
   }
   const problem = keyRuleProblem(item.kind, item.id, config);
-  if (problem !== null) findings.push(error('schema', target, `"${item.id}" is not a valid ${kindRegistry[item.kind].label} ID: ${problem}.`));
+  if (problem !== null) findings.push(error('schema', target, `"${item.id}" is not a valid ${kindRegistry[item.kind].label} ID: ${problem}.`, gitFix('diff', 'HEAD', '--', file)));
   return findings;
 }
 

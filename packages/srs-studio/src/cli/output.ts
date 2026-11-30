@@ -26,6 +26,7 @@ function quoteArg(arg: string): string {
 
 export function formatFix(fix: Fix): string {
   const args = fix.args.map(quoteArg).join(' ');
+  if (fix.verb === 'git') return `git ${args}`;
   const command = CLI_VERBS[fix.verb];
   if (command === undefined) return `${fix.verb}${args === '' ? '' : ` ${args}`} (an MCP tool)`;
   return `srs-studio ${command}${args === '' ? '' : ` ${args}`}`;

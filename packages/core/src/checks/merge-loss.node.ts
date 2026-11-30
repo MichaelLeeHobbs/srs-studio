@@ -4,7 +4,7 @@ import { parseItem, type AnyItem } from '../kinds/registry.js';
 import type { Finding } from '../kinds/types.js';
 import { canonicalJson } from '../shared/canonical.js';
 import { isSrsError, SrsError } from '../shared/errors.js';
-import { error, type FindingTarget } from './finding.js';
+import { error, gitFix, type FindingTarget } from './finding.js';
 
 export interface KeepOptions {
   // The result to check; defaults to HEAD.
@@ -66,21 +66,31 @@ function target(found: Located): FindingTarget {
 
 function compare(kept: Located, ref: string, result: Located | undefined, head: string): Finding[] {
   const what = `${kept.item.kind} ${kept.item.id}`;
+  // Fix paths are relative to the project root, as every other fix's are; "./" makes git read them so.
+  const restore = gitFix('show', `${ref}:./${kept.path}`);
   if (result === undefined) {
-    return [error('lost-item', target(kept), `${what} (uid ${kept.item.uid}) from ${ref} is missing or unreadable in ${head}.`)];
+    return [
+      error(
+        'lost-item',
+        target(kept),
+        `${what} (uid ${kept.item.uid}) from ${ref} is missing or unreadable in ${head}; bring its file back from ${ref}.`,
+        gitFix('restore', `--source=${ref}`, '--', kept.path),
+      ),
+    ];
   }
   const findings: Finding[] = [];
   const versions = new Map(result.item.versions.map((version) => [version.vid, version]));
   for (const version of kept.item.versions) {
     const survivor = versions.get(version.vid);
     if (survivor === undefined) {
-      findings.push(error('lost-version', target(result), `${what} version ${String(version.n)} (${version.vid}) from ${ref} is missing in ${head}.`));
+      findings.push(error('lost-version', target(result), `${what} version ${String(version.n)} (${version.vid}) from ${ref} is missing in ${head}; copy it back from ${ref}'s file.`, restore));
     } else if (withoutN(survivor) !== withoutN(version)) {
       findings.push(
         error(
           'version-rewritten',
           target(result),
-          `${what} version ${String(version.n)} (${version.vid}) differs in ${head} from ${ref}; versions never change once written.`,
+          `${what} version ${String(version.n)} (${version.vid}) differs in ${head} from ${ref}; versions never change once written; copy it back from ${ref}'s file.`,
+          restore,
         ),
       );
     }
@@ -90,7 +100,7 @@ function compare(kept: Located, ref: string, result: Located | undefined, head: 
     const survivor = rulings.get(ruling.rid);
     if (survivor === undefined || withoutN(survivor) !== withoutN(ruling)) {
       const how = survivor === undefined ? 'is missing' : 'was changed';
-      findings.push(error('lost-ruling', target(result), `${what} ruling ${ruling.rid} (${ruling.status}) from ${ref} ${how} in ${head}.`));
+      findings.push(error('lost-ruling', target(result), `${what} ruling ${ruling.rid} (${ruling.status}) from ${ref} ${how} in ${head}; copy it back from ${ref}'s file.`, restore));
     }
   }
   return findings;

@@ -16,7 +16,11 @@ import { keepIdProblem, nextIds, type IdRequest } from './allocate.js';
 const REQ_DIR = pathFor('requirement', 'REQ-1').split('/').slice(0, 2).join('/');
 // Each retry follows an exclusive create that lost to another writer, so this many means something is
 // creating files faster than a scan can see them.
-const MAX_CREATE_ATTEMPTS = 25;
+export const MAX_CREATE_ATTEMPTS = 25;
+
+export function allocationFailed(): SrsError {
+  return new SrsError('allocation-failed', `Could not create a new ID after ${String(MAX_CREATE_ATTEMPTS)} attempts; other writers kept taking them.`);
+}
 
 export interface IdAllocatorOptions {
   // Reuse an open reader; otherwise the allocator opens one and closes it in close().
@@ -127,6 +131,11 @@ export class IdAllocator {
     }
   }
 
+  // The project root's folder inside the repository's trees, "/" separated; "" at the repository root.
+  get treePrefix(): string {
+    return this.#treePrefix;
+  }
+
   // A project-relative path ("srs/req/...") as a path inside the repository's trees.
   treePath(projectPath: string): string {
     return withTreePrefix(this.#treePrefix, projectPath);
@@ -183,7 +192,7 @@ export class IdAllocator {
         if (!isSrsError(error, 'item-exists')) throw error;
       }
     }
-    throw new SrsError('allocation-failed', `Could not create a new ID after ${String(MAX_CREATE_ATTEMPTS)} attempts; other writers kept taking them.`);
+    throw allocationFailed();
   }
 
   // Migration mode: create the item under the ID it already had.

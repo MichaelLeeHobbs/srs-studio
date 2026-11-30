@@ -23,6 +23,7 @@ the requirement tells you what to look for in the code.
   requirements are the owner's, in the review client they open by running `srs-studio serve` in their
   own terminal. A requirement you find wrong gets a note for the srs skill or the owner, never an edit
   from you; if nothing in scope is accepted yet, point the owner at `srs-studio serve` to rule first.
+  Never tell the owner something is accepted unless a ruling says so.
 - **Independence.** Whoever built the work never marks it Met. If you wrote or changed the code under
   verification in this session, hand verification to a fresh context if your agent can start one (a new
   session given only this skill and the repo). If it can't, you may record any verdict except Met; where
