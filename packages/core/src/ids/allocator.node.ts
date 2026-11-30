@@ -1,9 +1,10 @@
-import { readdir, realpath, stat } from 'node:fs/promises';
-import { isAbsolute, join, relative, sep } from 'node:path';
+import { readdir, stat } from 'node:fs/promises';
+import { join, sep } from 'node:path';
 
 import { findIds, type IdPattern } from '../config/id-pattern.js';
 import { idPatternOf, type SrsConfig } from '../config/schema.js';
 import { openGitReader, type GitReader, type GitUnavailable } from '../git/reader.node.js';
+import { projectTreePrefix, withTreePrefix } from '../git/tree-prefix.node.js';
 import { pathFor } from '../kinds/paths.js';
 import type { AnyItem } from '../kinds/registry.js';
 import { SrsError, isSrsError } from '../shared/errors.js';
@@ -57,7 +58,6 @@ export class IdAllocator {
   readonly git: GitReader | GitUnavailable;
   readonly #pattern: IdPattern;
   readonly #ownsGit: boolean;
-  // The project root's folder inside the repository, "/" separated; "" when it is the repository root.
   readonly #treePrefix: string;
   readonly #reserved = new Set<string>();
   readonly #fileCache = new Map<string, { readonly stamp: string; readonly ids: readonly string[] }>();
@@ -73,15 +73,7 @@ export class IdAllocator {
 
   static async open(root: string, config: SrsConfig, options: IdAllocatorOptions = {}): Promise<IdAllocator> {
     const git = options.git ?? (await openGitReader(root));
-    let treePrefix = '';
-    if (git.available) {
-      // realpath on both sides: on Windows a temp or home path can arrive in 8.3 form (MICHAE~1).
-      const inside = relative(await realpath(git.root), await realpath(root));
-      if (inside.startsWith('..') || isAbsolute(inside)) {
-        throw new SrsError('project-outside-repository', `${root} is not inside the git work tree at ${git.root}.`);
-      }
-      treePrefix = inside.split(sep).join('/');
-    }
+    const treePrefix = git.available ? await projectTreePrefix(git, root) : '';
     return new IdAllocator(root, config, git, options.git === undefined, treePrefix);
   }
 
@@ -137,7 +129,7 @@ export class IdAllocator {
 
   // A project-relative path ("srs/req/...") as a path inside the repository's trees.
   treePath(projectPath: string): string {
-    return this.#treePrefix === '' ? projectPath : `${this.#treePrefix}/${projectPath}`;
+    return withTreePrefix(this.#treePrefix, projectPath);
   }
 
   // Every requirement ID seen anywhere, plus the IDs this allocator has handed out but not seen written.

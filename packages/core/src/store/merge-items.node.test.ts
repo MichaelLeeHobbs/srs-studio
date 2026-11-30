@@ -1,4 +1,4 @@
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -109,6 +109,32 @@ describe('merge-items', () => {
     expect(merged?.formerly).toEqual([theirs.uid]);
     expect(merged?.versions).toHaveLength(2);
   });
+
+  it('folds from a git ref when the project sits in a subfolder of the repository', async () => {
+    const project = join(root, 'apps', 'x');
+    await mkdir(project, { recursive: true });
+    await git(root, 'init', '--initial-branch=main');
+    await writeFile(join(root, 'README.md'), 'x\n');
+    await git(root, 'add', '.');
+    await git(root, 'commit', '-m', 'base');
+    await git(root, 'switch', '-c', 'other');
+    const theirs = permission('comment.pin', 'Pin a comment.');
+    await createItem(project, theirs);
+    await git(root, 'add', '.');
+    await git(root, 'commit', '-m', 'theirs');
+    await git(root, 'switch', 'main');
+    const ours = permission('comment.pin', 'Pin a comment to the top.');
+    await createItem(project, ours);
+
+    const reader = await openGitReader(project);
+    if (!reader.available) throw new Error(reader.message);
+    try {
+      await mergeItems({ root: project, kind: 'permission', keep: 'comment.pin', fold: 'comment.pin', from: { git: reader, ref: 'other' } });
+    } finally {
+      await reader.close();
+    }
+    expect((await readItem(project, 'permission', 'comment.pin'))?.item.formerly).toEqual([theirs.uid]);
+  });
 });
 
 describe('repair on disk', () => {
@@ -134,6 +160,26 @@ describe('repair on disk', () => {
 
     expect(report.repaired).toEqual([{ path: 'srs/req/ACCT/ACCT-MSET-01.json', renumbered: [{ vid: 'Theirs02', from: 2, to: 3 }], droppedCopies: 0 }]);
     expect((await readItem(root, 'requirement', 'ACCT-MSET-01'))?.item.versions.map((version) => version.n)).toEqual([1, 2, 3]);
+  });
+
+  it('skips a file whose id does not match its name and still repairs the others', async () => {
+    const needsRepair = (id: string): ItemOf<'requirement'> => {
+      const item = requirement(id, { versions: 2 });
+      const [v1, v2] = item.versions;
+      if (v1 === undefined || v2 === undefined) throw new Error('fixture');
+      return { ...item, versions: [v1, v2, { ...v2, vid: newVid() }] };
+    };
+    await mkdir(join(root, 'srs/req/ACCT'), { recursive: true });
+    const mismatched = serializeItem(needsRepair('ACCT-MSET-02'));
+    await writeFile(join(root, 'srs/req/ACCT/ACCT-MSET-01.json'), mismatched);
+    await writeFile(join(root, 'srs/req/ACCT/ACCT-MSET-03.json'), serializeItem(needsRepair('ACCT-MSET-03')));
+
+    const report = await repair(root);
+
+    expect(report.problems.map((found) => [found.code, found.path])).toEqual([['id-filename', 'srs/req/ACCT/ACCT-MSET-01.json']]);
+    expect(report.repaired.map((file) => file.path)).toEqual(['srs/req/ACCT/ACCT-MSET-03.json']);
+    expect(await readFile(join(root, 'srs/req/ACCT/ACCT-MSET-01.json'), 'utf8')).toBe(mismatched);
+    expect(await readItem(root, 'requirement', 'ACCT-MSET-02')).toBeNull();
   });
 });
 

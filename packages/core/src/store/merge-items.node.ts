@@ -1,4 +1,5 @@
 import type { GitReader } from '../git/reader.node.js';
+import { projectTreePrefix, withTreePrefix } from '../git/tree-prefix.node.js';
 import { pathFor } from '../kinds/paths.js';
 import { kindDef, parseItem, type AnyItem } from '../kinds/registry.js';
 import type { Kind } from '../model/names.js';
@@ -30,8 +31,9 @@ async function readFold(input: MergeItemsInput): Promise<{ item: AnyItem; head: 
     if (loaded === null) throw new SrsError('item-missing', `No ${input.kind} ${input.fold} in this tree.`);
     return { item: loaded.item, head: loaded.head };
   }
-  const text = await input.from.git.readFile(input.from.ref, pathFor(input.kind, input.fold));
-  if (text === null) throw new SrsError('item-missing', `No ${input.kind} ${input.fold} at ${input.from.ref}.`);
+  const { git, ref } = input.from;
+  const text = await git.readFile(ref, withTreePrefix(await projectTreePrefix(git, input.root), pathFor(input.kind, input.fold)));
+  if (text === null) throw new SrsError('item-missing', `No ${input.kind} ${input.fold} at ${ref}.`);
   return { item: parseItem(JSON.parse(text)), head: null };
 }
 

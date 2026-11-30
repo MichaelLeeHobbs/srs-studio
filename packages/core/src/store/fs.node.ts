@@ -93,21 +93,32 @@ async function isStale(lock: string): Promise<boolean> {
   }
 }
 
-// A short exclusive lock on one file, held as `<file>.lock` beside it, around a read-compare-write.
+// Removes the lock only while it still holds `token`: another writer may have taken over a lock that went
+// stale, or replaced the stale one this writer is about to remove.
+async function removeLockHolding(lock: string, token: string): Promise<void> {
+  if ((await readText(lock)) === token) await retryTransient(() => rm(lock, { force: true }));
+}
+
+// A short exclusive lock on one file, held as `<file>.lock` beside it, around a read-compare-write. The lock
+// file holds a token unique to this acquisition, so a writer only ever deletes the lock it saw.
 export async function withFileLock<T>(path: string, action: () => Promise<T>): Promise<T> {
   const lock = `${path}.lock`;
+  const token = `${String(process.pid)} ${randomString(16, ALPHANUMERIC)}\n`;
   const deadline = Date.now() + LOCK_WAIT_MS;
   await mkdir(dirname(path), { recursive: true });
   for (let attempt = 0; ; attempt++) {
     try {
-      await writeAndSync(lock, `${String(process.pid)}\n`, 'wx');
+      await writeAndSync(lock, token, 'wx');
       break;
     } catch (error) {
       const code = errorCode(error) ?? '';
       if (code !== 'EEXIST' && !TRANSIENT.has(code)) throw error;
-      if (code === 'EEXIST' && (await isStale(lock))) {
-        await rm(lock, { force: true }).catch(() => undefined);
-        continue;
+      if (code === 'EEXIST') {
+        const stale = await readText(lock).catch(() => null);
+        if (stale !== null && (await isStale(lock))) {
+          await removeLockHolding(lock, stale).catch(() => undefined);
+          continue;
+        }
       }
       if (Date.now() > deadline) {
         throw new SrsError('file-locked', `${path} stayed locked by another writer; if no srs-studio process is running, delete ${lock}.`, null, {
@@ -120,6 +131,6 @@ export async function withFileLock<T>(path: string, action: () => Promise<T>): P
   try {
     return await action();
   } finally {
-    await retryTransient(() => rm(lock, { force: true }));
+    await removeLockHolding(lock, token);
   }
 }

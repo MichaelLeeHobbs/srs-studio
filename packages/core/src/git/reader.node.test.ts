@@ -1,11 +1,12 @@
 import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, isAbsolute, join } from 'node:path';
 import { promisify } from 'node:util';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { findExecutable } from './executable.node.js';
 import { GitReader, openGitReader, type GitUnavailable } from './reader.node.js';
 
 const run = promisify(execFile);
@@ -100,6 +101,32 @@ describe('git reader', () => {
   it('reports git-not-found when git is absent', async () => {
     const result = await openGitReader(repo, { git: 'git-binary-that-does-not-exist' });
     expect(result).toMatchObject({ available: false, reason: 'git-not-found' });
+  });
+
+  it('resolves git to an absolute path from absolute PATH entries only, so a planted git in the working folder is not run', async () => {
+    const resolved = await findExecutable('git');
+    expect(resolved).not.toBeNull();
+    expect(isAbsolute(resolved ?? '')).toBe(true);
+    expect(await findExecutable('git', ['.', ''].join(delimiter))).toBeNull();
+
+    const planted = join(repo, process.platform === 'win32' ? 'git.exe' : 'git');
+    const marker = join(repo, 'planted-git-ran');
+    // An empty git.exe cannot start on Windows; the POSIX script would leave a marker if it ran.
+    await writeFile(planted, process.platform === 'win32' ? '' : `#!/bin/sh\ntouch "${marker}"\nexit 1\n`, { mode: 0o755 });
+    try {
+      const opened = await openGitReader(repo);
+      if (!opened.available) throw new Error(opened.message);
+      try {
+        expect(opened.root).toBe(reader.root);
+        expect(await opened.readFile('main', 'srs.config.json')).toBe('{}\n');
+        expect(await opened.localBranches()).toEqual(['feature', 'main']);
+      } finally {
+        await opened.close();
+      }
+      await expect(stat(marker)).rejects.toMatchObject({ code: 'ENOENT' });
+    } finally {
+      await rm(planted, { force: true });
+    }
   });
 
   it('rejects reads after close', async () => {

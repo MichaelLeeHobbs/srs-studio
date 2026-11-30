@@ -6,9 +6,15 @@ import { promisify } from 'node:util';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { CONFIG_FILE, defaultConfig, serializeConfig } from '../config/schema.js';
+import { checkProject } from '../flows/check.node.js';
+import { openProject } from '../flows/project.node.js';
 import { openGitReader, type GitReader } from '../git/reader.node.js';
 import { pathFor } from '../kinds/paths.js';
 import { serializeItem, type ItemOf } from '../kinds/registry.js';
+import { randomString } from '../shared/random.js';
+import { createItem } from '../store/items.node.js';
+import { mergeItems } from '../store/merge-items.node.js';
 import { checkGeneratedCommitted } from './generated.node.js';
 import { checkKeep } from './merge-loss.node.js';
 
@@ -43,6 +49,29 @@ function requirement(id: string, uid: string, texts: string[], accepted: number[
     words: 'yes',
   }));
   return { schema: 1, kind: 'requirement', id, uid, formerly: [], placement: [], versions, rulings };
+}
+
+function permission(id: string, uid: string, description: string): ItemOf<'permission'> {
+  return {
+    schema: 1,
+    kind: 'permission',
+    id,
+    uid,
+    formerly: [],
+    placement: [],
+    versions: [
+      {
+        n: 1,
+        vid: `v${uid.slice(0, 7)}`,
+        basis: null,
+        at: '2026-11-20T10:00:00Z',
+        by: agent,
+        content: { description },
+        source: { decision: null, quote: null, note: null },
+      },
+    ],
+    rulings: [],
+  };
 }
 
 describe('merge-loss and generated-committed checks', () => {
@@ -112,6 +141,21 @@ describe('merge-loss and generated-committed checks', () => {
     ]);
   });
 
+  it('a uid folded by merge-items is matched through formerly, so merge-items then check --keep is clean', async () => {
+    const keep = permission('comment.pin', 'KKKKKKKK', 'Pin a comment to the top.');
+    const fold = permission('comment.pin-2', 'FFFFFFFF', 'Pin a comment.');
+    await git(repo, 'switch', '-c', 'both', 'main');
+    await createItem(repo, keep);
+    await createItem(repo, fold);
+    await commit('both keys');
+    await git(repo, 'switch', '-c', 'folded');
+    await mergeItems({ root: repo, kind: 'permission', keep: keep.id, fold: fold.id });
+    await commit('merge-items');
+    await git(repo, 'switch', 'main');
+
+    expect(await checkKeep(reader, { head: 'folded', keep: ['both'] })).toEqual([]);
+  });
+
   it('refuses loudly without git, without a ref to keep, or with an unknown ref', async () => {
     const missing = await openGitReader(repo, { git: 'git-binary-that-does-not-exist' });
     await expect(checkKeep(missing, { keep: ['main'] })).rejects.toMatchObject({ code: 'git-unavailable' });
@@ -128,5 +172,59 @@ describe('merge-loss and generated-committed checks', () => {
     ]);
     const missing = await openGitReader(repo, { git: 'git-binary-that-does-not-exist' });
     expect(await checkGeneratedCommitted(missing)).toEqual([]);
+  });
+}, 60_000);
+
+describe('merge-loss for a project in a subfolder of the repository', () => {
+  let repo: string;
+  const project = (...parts: string[]): string => join(repo, 'apps', 'x', ...parts);
+
+  async function put(item: ItemOf<'requirement'>): Promise<void> {
+    const path = project(pathFor('requirement', item.id));
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, serializeItem(item));
+  }
+
+  async function commit(message: string): Promise<void> {
+    await git(repo, 'add', '-A');
+    await git(repo, 'commit', '-m', message);
+  }
+
+  beforeAll(async () => {
+    repo = await realpath(await mkdtemp(join(tmpdir(), 'srs-keep-sub-')));
+    await git(repo, 'init', '--initial-branch=main');
+    await mkdir(project(), { recursive: true });
+    await writeFile(project(CONFIG_FILE), serializeConfig(defaultConfig('0123456789ABCDEF')));
+    await put(requirement('ACCT-MSET-01', 'AAAAAAAA', ['The site shall have a Settings page.']));
+    await commit('base');
+    await git(repo, 'switch', '-c', 'kept');
+    await put(requirement('ACCT-MSET-01', 'AAAAAAAA', ['The site shall have a Settings page.', 'The site shall have one Settings page.']));
+    await commit('kept work');
+    await git(repo, 'switch', '-c', 'lossy', 'main');
+  });
+
+  afterAll(async () => {
+    await rm(repo, { recursive: true, force: true });
+  });
+
+  it('a project in a subfolder still finds merge-loss, reported with project-relative paths', async () => {
+    const opened = await openGitReader(project());
+    if (!opened.available) throw new Error(opened.message);
+    try {
+      const findings = await checkKeep(opened, { keep: ['kept'], srsDir: 'apps/x/srs' });
+      expect(findings.map((finding) => [finding.code, finding.file])).toEqual([['lost-version', 'srs/req/ACCT/ACCT-MSET-01.json']]);
+    } finally {
+      await opened.close();
+    }
+  });
+
+  it('check --keep run from the subfolder project reports the loss instead of "No findings"', async () => {
+    const ctx = await openProject(project(), { env: { now: () => new Date('2026-11-29T12:00:00Z'), random: randomString, home: repo } });
+    try {
+      const result = await checkProject(ctx, { scope: 'all', keep: ['kept'] });
+      expect(result.findings.filter((finding) => finding.code.startsWith('lost-')).map((finding) => finding.code)).toEqual(['lost-version']);
+    } finally {
+      await ctx.close();
+    }
   });
 }, 60_000);

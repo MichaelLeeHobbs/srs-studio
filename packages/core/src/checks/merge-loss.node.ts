@@ -11,6 +11,9 @@ export interface KeepOptions {
   readonly head?: string;
   // Refs whose items, versions and rulings must all survive in `head`, usually the merge parents.
   readonly keep: readonly string[];
+  // The project's srs folder as a path inside the repository's trees (ProjectContext.treePath(SRS_DIR)), for
+  // a project that does not sit at the repository root; defaults to SRS_DIR.
+  readonly srsDir?: string;
 }
 
 interface Located {
@@ -34,16 +37,27 @@ async function readItem(git: GitReader, ref: string, path: string): Promise<AnyI
   }
 }
 
-async function itemsAt(git: GitReader, ref: string, paths: readonly string[]): Promise<Located[]> {
+// `paths` are tree paths; a Located path is project-relative, as every other finding's file is.
+async function itemsAt(git: GitReader, ref: string, paths: readonly string[], prefix: string): Promise<Located[]> {
   const located = await Promise.all(
     paths
-      .filter((path) => parsePath(path) !== null)
-      .map(async (path) => {
-        const item = await readItem(git, ref, path);
-        return item === null ? null : { path, item };
+      .filter((treePath) => treePath.startsWith(prefix) && parsePath(treePath.slice(prefix.length)) !== null)
+      .map(async (treePath) => {
+        const item = await readItem(git, ref, treePath);
+        return item === null ? null : { path: treePath.slice(prefix.length), item };
       }),
   );
   return located.filter((entry) => entry !== null);
+}
+
+// Head items by uid and by every uid they absorbed (merge-items records the folded uid in `formerly`), so a
+// folded item is compared with the item that now holds its versions.
+function indexByUid(items: readonly Located[]): Map<string, Located> {
+  const byUid = new Map(items.map((found) => [found.item.uid, found]));
+  for (const found of items) {
+    for (const former of found.item.formerly) if (!byUid.has(former)) byUid.set(former, found);
+  }
+  return byUid;
 }
 
 function target(found: Located): FindingTarget {
@@ -82,7 +96,8 @@ function compare(kept: Located, ref: string, result: Located | undefined, head: 
   return findings;
 }
 
-// The merge-loss check: everything each kept ref holds must survive in head, matched by uid. Only paths that
+// The merge-loss check: everything each kept ref holds must survive in head, matched by uid (or by a uid a
+// head item records in `formerly`). Only paths that
 // differ between a kept ref and head are read; an unchanged file survived by definition.
 export async function checkKeep(git: GitReader | GitUnavailable, options: KeepOptions): Promise<Finding[]> {
   if (!git.available) {
@@ -95,14 +110,18 @@ export async function checkKeep(git: GitReader | GitUnavailable, options: KeepOp
   for (const ref of [head, ...options.keep]) {
     if ((await git.resolveCommit(ref)) === null) throw new SrsError('unknown-ref', `${ref} is not a commit in this repository.`);
   }
+  const srsDir = options.srsDir ?? SRS_DIR;
+  if (srsDir !== SRS_DIR && !srsDir.endsWith(`/${SRS_DIR}`)) {
+    throw new SrsError('invalid-path', `${srsDir} is not a project's ${SRS_DIR} folder.`);
+  }
+  const prefix = srsDir.slice(0, -SRS_DIR.length);
   const changed = new Map<string, string[]>();
-  for (const ref of options.keep) changed.set(ref, await git.changedPaths(ref, head, SRS_DIR));
-  const headItems = await itemsAt(git, head, [...new Set([...changed.values()].flat())]);
-  const byUid = new Map(headItems.map((found) => [found.item.uid, found]));
+  for (const ref of options.keep) changed.set(ref, await git.changedPaths(ref, head, srsDir));
+  const byUid = indexByUid(await itemsAt(git, head, [...new Set([...changed.values()].flat())], prefix));
 
   const findings: Finding[] = [];
   for (const [ref, paths] of changed) {
-    for (const kept of await itemsAt(git, ref, paths)) findings.push(...compare(kept, ref, byUid.get(kept.item.uid), head));
+    for (const kept of await itemsAt(git, ref, paths, prefix)) findings.push(...compare(kept, ref, byUid.get(kept.item.uid), head));
   }
   return findings;
 }
