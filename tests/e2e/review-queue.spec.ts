@@ -80,7 +80,8 @@ test('an agent proposes 23 rows in 3 sub-areas over MCP; the owner decides them 
   await page.keyboard.press('j');
   for (let row = 0; row < 8; row++) await page.keyboard.press('a');
   await expect(count).toHaveText('8 of 24 answered');
-  await call(agent, 'edit', { id: 'ACCT-MSET-03', content: req('The site shall support member settings case 3, saved per device.') });
+  const read = await call<{ item: { versions: { vid: string }[] } }>(agent, 'get', { id: 'ACCT-MSET-03', view: 'full' });
+  await call(agent, 'edit', { id: 'ACCT-MSET-03', basis: read.item.versions.at(-1)?.vid, content: req('The site shall support member settings case 3, saved per device.') });
   const staleRow = grid.getByRole('row').filter({ hasText: 'ACCT-MSET-03' });
   await expect(staleRow).toContainText('look again');
   await page.getByLabel('Your words for ACCT-MSET, stored as you type them').fill(words.MSET);

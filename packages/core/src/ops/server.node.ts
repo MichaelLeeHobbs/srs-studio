@@ -18,7 +18,7 @@ import {
   saveAsOwner,
 } from '../flows/human.node.js';
 import { delegationsOverview } from '../flows/delegation.node.js';
-import { BASIS_REQUIRED } from '../http/schemas.js';
+import { BASIS_REQUIRED, basisGivenForUpdate } from '../http/schemas.js';
 import { listRequests, readRequest, requestDetail, requestStatus } from '../flows/requests.node.js';
 import { DELEGATED_ACTIONS, delegationScopeSchema } from '../kinds/delegation/index.js';
 import { areaCodeSchema, kindSchema, ownerRulingStatusSchema, ridSchema, uidSchema, vidSchema } from '../model/schema.js';
@@ -62,11 +62,11 @@ export const humanOps = {
       basis: vidSchema.optional(),
       content,
       acceptWords: z.string().optional(),
-    }).refine((input) => input.id === undefined || input.basis !== undefined, { error: BASIS_REQUIRED, path: ['basis'] }),
+    }).refine(basisGivenForUpdate, { error: BASIS_REQUIRED, path: ['basis'] }),
     run: async (ctx, input) => {
       const project = await ctx.project();
       if (input.id === undefined) return createAsOwner(project, ctx.caller, input);
-      if (input.basis === undefined) throw new Error(BASIS_REQUIRED);
+      if (input.basis === undefined) throw new SrsError('input-invalid', BASIS_REQUIRED);
       return saveAsOwner(project, ctx.caller, { id: input.id, content: input.content, basis: input.basis, acceptWords: input.acceptWords });
     },
   }),

@@ -17,8 +17,8 @@ export interface GeneratedOptions {
 
 // srs/ holds only item files; anything else there, and anything under a generated folder, is generated output
 // or a stray, and generated output is never committed. A markdown file elsewhere that opens with the export's
-// marker is not flagged: the export refuses any unignored folder inside the repository, so such a file was
-// put there on purpose (the export's own golden fixtures are). Findings name project-relative files.
+// marker is not flagged: the export refuses an unignored folder inside the repository, so such a file was
+// most likely put there on purpose (the export's own golden fixtures are). Findings name project-relative files.
 export async function checkGeneratedCommitted(git: GitReader | GitUnavailable, options: GeneratedOptions = {}): Promise<Finding[]> {
   if (!git.available) return [];
   const ref = options.ref ?? 'HEAD';

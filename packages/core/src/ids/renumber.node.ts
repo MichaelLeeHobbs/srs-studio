@@ -113,6 +113,9 @@ async function rewriteCitations(input: RenumberInput, from: string, to: string):
   const kept: KeptCitation[] = [];
   const tree = await loadTree(input.root);
   for (const loaded of tree.items) {
+    // A delegation binds by uid, its words are the owner's as typed, and any new version of it reads as a
+    // changed grant (grantChanged); a request is the agent's own record of what it asked.
+    if (loaded.item.kind === 'delegation' || loaded.item.kind === 'request') continue;
     const latest = latestVersion<unknown>(loaded.item);
     if (!citesIn(latest.content, from)) continue;
     if (loaded.item.rulings.some((ruling) => ruling.vid === latest.vid)) {

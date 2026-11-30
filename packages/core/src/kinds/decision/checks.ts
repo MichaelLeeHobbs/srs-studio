@@ -8,8 +8,8 @@ const OPT_OUT = /^\s*SRS:\s*none\b/im;
 
 const citations = new WeakMap<CheckProject, { readonly sources: ReadonlySet<string>; readonly text: string }>();
 
-// A rejected or withdrawn requirement carries nothing into the SRS, so only Proposed (work in flight) and
-// Accepted requirements count; every version of those counts.
+// Only Proposed (work in flight) and Accepted requirements count, every version of those: a Rejected,
+// Withdrawn, Deferred or Superseded one carries nothing into the SRS being built now (CHK-TEXT-08).
 const CITING_STATUSES: ReadonlySet<string> = new Set(['Proposed', 'Accepted']);
 
 function citationsOf(project: CheckProject) {

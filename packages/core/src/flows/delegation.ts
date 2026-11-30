@@ -98,7 +98,7 @@ export function delegationRefusal(
     if (!vouch.granted) {
       return {
         code: 'delegation-unjournaled',
-        message: `Standing delegation ${delegation.id} is not in this machine's journal; the owner creates standing delegations in the client, so this one was written by hand.`,
+        message: `Standing delegation ${delegation.id} is not in this machine's journal, so agents here cannot rule under it: if the owner made it on another machine, they re-create it in the client on this one; otherwise it was written by hand.`,
       };
     }
   }

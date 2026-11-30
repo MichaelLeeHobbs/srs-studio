@@ -8,9 +8,9 @@ import { newUid, newVid } from '../model/identifiers.js';
 import { randomString } from '../shared/random.js';
 import { createItem, readItem } from '../store/items.node.js';
 import { agent, config, git, requirement, ruling, tempDir } from '../store/test-support.node.js';
+import { renumber } from './renumber.node.js';
 
 const writer = { by: agent, at: '2026-11-30T10:00:00Z', random: randomString };
-import { renumber } from './renumber.node.js';
 
 function verdictFor(id: string, vid: string): ItemOf<'verdict'> {
   return {
@@ -156,5 +156,34 @@ describe('renumber with no git', () => {
     const result = await renumber({ root, config: { ...config, idPattern: '{prefix}-{n:3}' }, id: 'FR-002', to: 'FR-041', ...writer });
     expect(result).toMatchObject({ rewritten: [], kept: [] });
     expect((await readItem(root, 'requirement', 'FR-003'))?.item.versions).toEqual(versions);
+  });
+
+  it('never writes a version of a delegation that names the old ID, since any new version reads as a changed grant', async () => {
+    const cited = requirement('FR-004', { text: 'The site shall be delegated.' });
+    await createItem(root, cited);
+    const granted: ItemOf<'delegation'> = {
+      schema: 1,
+      kind: 'delegation',
+      id: 'd-AAAAAAAA',
+      uid: newUid(),
+      formerly: [],
+      placement: [],
+      versions: [
+        {
+          n: 1,
+          vid: newVid(),
+          basis: null,
+          at: '2026-11-29T10:00:00Z',
+          by: agent,
+          content: { words: 'accept FR-004', scope: { type: 'ids', ids: ['FR-004'] }, uids: [cited.uid], actions: ['accept'], session: 's-test', standing: false, expiry: { until: 'day', at: '2026-11-29T23:59:59.999Z' } },
+          source: { decision: null, quote: null, note: null },
+        },
+      ],
+      rulings: [],
+    };
+    await createItem(root, granted);
+    const result = await renumber({ root, config: { ...config, idPattern: '{prefix}-{n:3}' }, id: 'FR-004', to: 'FR-042', ...writer });
+    expect(result.rewritten).toEqual([]);
+    expect((await readItem(root, 'delegation', 'd-AAAAAAAA'))?.item.versions).toEqual(granted.versions);
   });
 });
