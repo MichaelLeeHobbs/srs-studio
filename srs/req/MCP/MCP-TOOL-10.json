@@ -107,6 +107,29 @@
         "quote": null,
         "note": "packages/core/src/ops/agent-ops.node.ts (edit); first review pass 2026-11-30 Q1 a. Not met yet: basis is optional"
       }
+    },
+    {
+      "n": 5,
+      "vid": "zGHqK4vS",
+      "basis": "YsH7pheb",
+      "at": "2026-11-30T19:29:37.017Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content, the version id it was edited from, and optionally a source and a suggested Defer or its removal, and shall refuse the edit when that version id is not the item's newest.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit); packages/core/src/flows/write.node.ts; issue #22; first review pass 2026-11-30 Q1 a. Not met yet: basis is optional"
+      }
     }
   ],
   "rulings": []

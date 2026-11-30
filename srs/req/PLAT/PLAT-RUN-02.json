@@ -61,6 +61,29 @@
         "quote": null,
         "note": "issue #2 (CI on Linux and Windows); AGENTS.md \"Commands\""
       }
+    },
+    {
+      "n": 3,
+      "vid": "xft7CNBc",
+      "basis": "F2rIwvWn",
+      "at": "2026-11-30T19:29:26.163Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall run on Linux, macOS and Windows.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #2 (CI on Linux and Windows); first review pass 2026-11-30 Q5 a (owner's answer). Not met yet: CI has no macOS runner"
+      }
     }
   ],
   "rulings": []

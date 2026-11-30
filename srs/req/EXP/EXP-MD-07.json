@@ -85,6 +85,30 @@
         "note": "For later (owner to Defer): epic #1 \"Decided, don't reopen\" (a static read-only export is later)."
       },
       "suggest": "defer"
+    },
+    {
+      "n": 4,
+      "vid": "ZqxFaUNJ",
+      "basis": "EzADFKvo",
+      "at": "2026-11-30T19:29:33.372Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall export a static, read-only copy of the review client that opens without the local server.",
+        "priority": "P3",
+        "verify": "Demonstration",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-later-merge-driver-baselines-picker",
+        "quote": null,
+        "note": "For later (owner to Defer): epic #1 \"Decided, don't reopen\" (a static read-only export is later)."
+      },
+      "suggest": "defer"
     }
   ],
   "rulings": []
