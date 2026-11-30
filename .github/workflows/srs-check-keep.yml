@@ -1,0 +1,61 @@
+# Reusable merge-loss check for projects that keep an SRS with srs-studio.
+# A project calls it from a workflow that runs on pushes to its default branch:
+#
+#   on:
+#     push:
+#       branches: [main]
+#   jobs:
+#     srs-merge-loss:
+#       uses: MichaelLeeHobbs/srs-studio/.github/workflows/srs-check-keep.yml@main
+#
+# It runs `srs-studio check --keep` against every parent of the pushed commit, so nobody picks refs by hand.
+name: srs-studio check --keep
+
+on:
+  workflow_call:
+    inputs:
+      srs-studio-version:
+        description: npm version or dist-tag of srs-studio to run
+        type: string
+        default: latest
+      node-version:
+        description: Node.js version to run srs-studio with
+        type: string
+        default: '22'
+      working-directory:
+        description: Folder holding srs.config.json
+        type: string
+        default: .
+
+permissions:
+  contents: read
+
+jobs:
+  merge-loss:
+    # Skipped until the CLI ships `check --keep` (MichaelLeeHobbs/srs-studio#9).
+    if: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Check every item in the merge parents survived
+        env:
+          SRS_STUDIO_VERSION: ${{ inputs.srs-studio-version }}
+        run: |
+          read -r -a commits <<< "$(git rev-list --parents -n 1 HEAD)"
+          parents=("${commits[@]:1}")
+          if [ "${#parents[@]}" -eq 0 ]; then
+            echo "Root commit: nothing to keep."
+            exit 0
+          fi
+          npx --yes "srs-studio@${SRS_STUDIO_VERSION}" check --keep "${parents[@]}"
