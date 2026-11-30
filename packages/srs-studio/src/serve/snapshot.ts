@@ -80,6 +80,7 @@ export async function buildSnapshot(project: ProjectContext, run: string, only?:
       priority: priorityOf(latest),
       rounds: unique(item.versions.map((version) => version.source.round)),
       agents: unique([...item.versions, ...item.rulings].map((entry) => agentName(entry.by))),
+      suggested: status.pending.at(-1)?.source.suggest ?? null,
       changedAt: latestAt(item),
       verdict: item.kind === 'requirement' ? (verdicts.get(item.id) ?? null) : null,
     };

@@ -13,6 +13,8 @@ const GITATTRIBUTES_LINE = `${SRS_DIR}/** text eol=lf`;
 // The store's per-file lock and temp files (store/fs.node.ts) sit beside item files while a write runs.
 const GITIGNORE_LINES = [`${LOCAL_STATE_DIR}/`, `${SRS_DIR}/**/*.lock`, `${SRS_DIR}/**/*.tmp`];
 
+export const DEFAULT_AREA_CONTENT = { title: 'Requirements', description: 'Requirements not yet placed in an area of their own.' } as const;
+
 export interface InitResult {
   readonly root: string;
   readonly projectUid: string;

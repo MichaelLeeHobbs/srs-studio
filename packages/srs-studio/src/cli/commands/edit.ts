@@ -25,6 +25,7 @@ Options:
   --basis <vid>          the version you edited from; refused when the item has a newer one
   --decision, --quote, --note, --round   where the new wording came from; given alone, they
                          change only those parts of the source and keep the content
+  --suggest-defer        mark this version as meant for later; the owner sees "suggested Defer"
   --json                 print the result as JSON`,
   async run(args, io) {
     const { values, positionals } = parseCommandArgs(args, options, { min: 1, max: 1 });
@@ -54,7 +55,7 @@ Options:
         };
         basis ??= latest.vid;
         // New wording brings its own source; a source-only fix changes just the flags given.
-        if (sourceOnly) source = { decision: latest.source.decision, quote: latest.source.quote, note: latest.source.note, ...given };
+        if (sourceOnly) source = { ...latest.source, ...given };
       }
       return channel.call('edit', {
         kind,

@@ -25,6 +25,10 @@ function overview(commands: readonly CliCommand[]): string {
     'Run srs-studio <command> --help for a command\'s options. Accepting, rejecting and deferring happen',
     'only in the review client.',
     '',
+    'Environment:',
+    '  SRS_STUDIO_SESSION  a label that makes every call of one agent run the same session (cli-<label>)',
+    '  SRS_STUDIO_AGENT    the agent name recorded on its writes',
+    '',
   ].join('\n');
 }
 

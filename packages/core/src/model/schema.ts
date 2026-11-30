@@ -41,6 +41,8 @@ export const sourceSchema = z.strictObject({
   note: z.string().nullable(),
   round: z.string().min(1).nullable().optional(),
   pack: packRefSchema.optional(),
+  // The writer's hint that this version is meant for later. Only a hint: the owner still decides.
+  suggest: z.literal('defer').optional(),
 });
 
 export const applicabilitySchema = z.strictObject({

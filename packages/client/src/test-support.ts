@@ -30,6 +30,7 @@ export function summary(patch: Partial<ItemSummary> & { id: string }): ItemSumma
     priority: 'P2',
     rounds: [],
     agents: ['claude'],
+    suggested: null,
     changedAt: '2026-11-29T14:02:11Z',
     verdict: null,
     ...patch,

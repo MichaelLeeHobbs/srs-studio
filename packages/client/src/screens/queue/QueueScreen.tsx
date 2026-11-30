@@ -47,7 +47,8 @@ function decisionColumn(marks: StagedMarks): Column<ItemSummary> {
         );
       }
       if (problem !== undefined) return <span className="warn">Not written · look again</span>;
-      return isWaiting(item) ? <span className="muted">–</span> : <span className="muted">Decided</span>;
+      if (!isWaiting(item)) return <span className="muted">Decided</span>;
+      return item.suggested === 'defer' ? <span className="muted">Suggested Defer</span> : <span className="muted">–</span>;
     },
   };
 }
@@ -98,6 +99,9 @@ function QueueDetail({ marks }: { readonly marks: StagedMarks }) {
           {warning}
         </p>
       )}
+      {item?.suggested === 'defer' && item.pending.length > 0 ? (
+        <p className="queue-hint small">The agent that wrote this version suggests deferring it: it is meant for later. The decision is yours.</p>
+      ) : null}
       {createElement(detailFor(selection.kind), { key: itemKey(selection.kind, selection.id), kind: selection.kind, id: selection.id })}
     </>
   );
@@ -135,6 +139,7 @@ export function QueueScreen() {
     () => ({
       rounds: [...new Set(snapshot.items.filter(isWaiting).flatMap((item) => item.rounds))].sort(),
       agents: [...new Set(snapshot.items.filter(isWaiting).flatMap((item) => item.agents))].sort(),
+      suggested: snapshot.items.some((item) => isWaiting(item) && item.suggested !== null),
       requests: requests.filter((request) => request.state === 'open').map((request) => request.request),
     }),
     [snapshot.items, requests],
@@ -261,6 +266,9 @@ export function QueueScreen() {
     >
       {options.rounds.length > 0 ? <FilterSelect label="Debate round" param={QUEUE_PARAM.round} value={filters.round} any="Any round" options={sameOptions(options.rounds)} /> : null}
       {options.agents.length > 0 ? <FilterSelect label="Agent" param={QUEUE_PARAM.agent} value={filters.agent} any="Any agent" options={sameOptions(options.agents)} /> : null}
+      {options.suggested || filters.suggested !== null ? (
+        <FilterSelect label="Agent suggests" param={QUEUE_PARAM.suggested} value={filters.suggested} any="Any suggestion" options={[{ value: 'defer', label: 'Defer' }]} />
+      ) : null}
       {options.requests.length > 0 || filters.request !== null ? (
         <FilterSelect label="Request" param={QUEUE_PARAM.request} value={filters.request} any="Any request" options={sameOptions(options.requests)} />
       ) : null}

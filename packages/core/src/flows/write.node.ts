@@ -46,6 +46,7 @@ function fullSource(source: SourceInput | undefined): Source {
     note: source?.note ?? EMPTY_SOURCE.note,
     ...(source?.round === undefined ? {} : { round: source.round }),
     ...(source?.pack === undefined ? {} : { pack: source.pack }),
+    ...(source?.suggest === undefined ? {} : { suggest: source.suggest }),
   };
 }
 

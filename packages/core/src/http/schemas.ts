@@ -58,6 +58,8 @@ export const itemSummarySchema = z.strictObject({
   priority: z.string().nullable(),
   rounds: z.array(z.string()),
   agents: z.array(z.string()),
+  // The newest waiting version's writer suggests this ruling; the owner still decides.
+  suggested: z.literal('defer').nullable(),
   changedAt: timestampSchema,
   // The latest verdict on a requirement (verdict items share its ID); null without one.
   verdict: z.enum(VERDICT_RESULTS).nullable(),

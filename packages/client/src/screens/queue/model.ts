@@ -5,19 +5,26 @@ import { humanize } from '../../ui/format.js';
 import { summaryKey } from '../../ui/ItemList.js';
 
 // `request` is taken: it opens the requests drawer from any screen.
-export const QUEUE_PARAM = { round: 'round', agent: 'agent', request: 'qrequest', group: 'group' } as const;
+export const QUEUE_PARAM = { round: 'round', agent: 'agent', request: 'qrequest', suggested: 'suggested', group: 'group' } as const;
 
 export interface QueueFilters {
   readonly round: string | null;
   readonly agent: string | null;
   readonly request: string | null;
+  // "defer": only rows whose agent suggests deferring them.
+  readonly suggested: string | null;
 }
 
 export function readQueueFilters(params: URLSearchParams): QueueFilters {
-  return { round: params.get(QUEUE_PARAM.round), agent: params.get(QUEUE_PARAM.agent), request: params.get(QUEUE_PARAM.request) };
+  return {
+    round: params.get(QUEUE_PARAM.round),
+    agent: params.get(QUEUE_PARAM.agent),
+    request: params.get(QUEUE_PARAM.request),
+    suggested: params.get(QUEUE_PARAM.suggested),
+  };
 }
 
-export const filtersKey = (filters: QueueFilters): string => JSON.stringify([filters.round, filters.agent, filters.request]);
+export const filtersKey = (filters: QueueFilters): string => JSON.stringify([filters.round, filters.agent, filters.request, filters.suggested]);
 
 export const isWaiting = (item: ItemSummary): boolean => item.pending.length > 0;
 
@@ -40,6 +47,7 @@ export function groupOf(item: ItemSummary): GroupRef {
 export function matchesQueue(item: ItemSummary, filters: QueueFilters, requestUids: ReadonlySet<string> | null): boolean {
   if (filters.round !== null && !item.rounds.includes(filters.round)) return false;
   if (filters.agent !== null && !item.agents.includes(filters.agent)) return false;
+  if (filters.suggested !== null && item.suggested !== filters.suggested) return false;
   if (requestUids !== null && !requestUids.has(item.uid)) return false;
   return true;
 }

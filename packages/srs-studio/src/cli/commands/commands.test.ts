@@ -38,7 +38,10 @@ describe.each([
     expect(Object.values(config.modules).every((on) => !on)).toBe(true);
     expect(config.project.uid).not.toBe('');
     expect(config.idPattern).toBe('{AREA}-{SUB}-{n:2}');
-    expect(existsSync(join(temp.dir, 'srs'))).toBe(true);
+    expect(init).toContain('srs/area/REQ.json');
+    const area = JSON.parse(await readFile(join(temp.dir, 'srs', 'area', 'REQ.json'), 'utf8')) as { versions: { content: { title: string } }[]; rulings: unknown[] };
+    expect(area.versions[0]?.content.title).toBe('Requirements');
+    expect(area.rulings).toEqual([]);
     expect(await readFile(join(temp.dir, '.gitattributes'), 'utf8')).toBe('srs/** text eol=lf\n');
     expect((await readFile(join(temp.dir, '.gitignore'), 'utf8')).split('\n')).toEqual(['.srs-studio/', 'srs/**/*.lock', 'srs/**/*.tmp', '']);
 
@@ -47,7 +50,7 @@ describe.each([
 
     const checked = ok(await cli(temp.dir, ['check']));
     expect(checked).toContain('No findings.');
-    expect(checked).toContain('Nothing accepted yet on 1 of 1 checked items, so checks that judge accepted wording');
+    expect(checked).toContain('Nothing accepted yet on 2 of 2 checked items, so checks that judge accepted wording');
     expect(ok(await cli(temp.dir, ['export', 'md']))).toMatch(/Wrote \d+ markdown file\(s\)/);
     expect(existsSync(join(temp.dir, '.srs-studio', 'markdown'))).toBe(true);
 
@@ -104,6 +107,27 @@ describe('propose, edit and show', () => {
     const view = JSON.parse(ok(await cli(temp.dir, ['show', 'REQ-01', '--view', 'pending', '--json']))) as { pending: { content: { text: string }; source: Record<string, unknown> }[] };
     expect(view.pending.at(-1)?.content.text).toBe('The system shall name where each row came from.');
     expect(view.pending.at(-1)?.source).toMatchObject({ decision: '2026-11-01-sources', note: 'from the README' });
+  });
+
+  it('records one session and agent name across calls when SRS_STUDIO_SESSION and SRS_STUDIO_AGENT are set', async () => {
+    const env = { SRS_STUDIO_SESSION: 'bootstrap-1', SRS_STUDIO_AGENT: 'claude' };
+    ok(await cli(temp.dir, [...PROPOSE, '--text', 'The system shall group one run of an agent as one session.'], undefined, env));
+    ok(await cli(temp.dir, [...PROPOSE, '--text', 'The system shall record the name of the agent that wrote a version.'], undefined, env));
+    ok(await cli(temp.dir, [...PROPOSE, '--text', 'The system shall give each unlabelled process a session of its own.']));
+    const by = async (id: string) => (JSON.parse(ok(await cli(temp.dir, ['show', id, '--view', 'full', '--json']))) as { item: { versions: { by: Record<string, unknown> }[] } }).item.versions[0]?.by;
+    expect(await by('REQ-01')).toMatchObject({ role: 'agent', session: 'cli-bootstrap-1', name: 'claude' });
+    expect(await by('REQ-02')).toMatchObject({ session: 'cli-bootstrap-1', name: 'claude' });
+    expect(await by('REQ-03')).not.toMatchObject({ session: 'cli-bootstrap-1' });
+    const bad = await cli(temp.dir, [...PROPOSE, '--text', 'The system shall refuse a bad label.'], undefined, { SRS_STUDIO_SESSION: 'a b' });
+    expect(bad.code).toBe(EXIT_FAILED);
+    expect(bad.stderr).toContain('SRS_STUDIO_SESSION must be');
+  });
+
+  it('records --suggest-defer as a hint on the version and leaves it waiting for the owner', async () => {
+    ok(await cli(temp.dir, [...PROPOSE, '--suggest-defer', '--text', 'The system may export requirements as a spreadsheet.']));
+    const view = JSON.parse(ok(await cli(temp.dir, ['show', 'REQ-01', '--view', 'full', '--json']))) as { item: { versions: { source: Record<string, unknown> }[]; rulings: unknown[] } };
+    expect(view.item.versions[0]?.source.suggest).toBe('defer');
+    expect(view.item.rulings).toEqual([]);
   });
 
   it('refuses a stale --basis with the fix to read the item again', async () => {

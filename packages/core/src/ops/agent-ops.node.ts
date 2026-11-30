@@ -8,7 +8,7 @@ import { assertMarkdownDir, DEFAULT_MARKDOWN_DIR } from '../export/out-dir.js';
 import { exportMarkdown } from '../export/markdown.js';
 import { checkProject } from '../flows/check.node.js';
 import { createDelegation, revokeDelegation } from '../flows/delegation.node.js';
-import { initProject } from '../flows/init.node.js';
+import { DEFAULT_AREA_CONTENT, initProject } from '../flows/init.node.js';
 import { getItem, MAX_PAGE, search } from '../flows/read.node.js';
 import { applyAnswer, createRequest, listRequests, readRequest, requestStatus } from '../flows/requests.node.js';
 import { ruleUnderDelegation } from '../flows/rulings.node.js';
@@ -209,10 +209,16 @@ export const agentWriteOps = {
   }),
   init: writeOp('write', {
     name: 'init',
-    summary: 'Start an srs-studio project here: config, srs/, .gitattributes and ignores. No questions; works without git.',
+    summary:
+      'Start an srs-studio project here: config, srs/, .gitattributes and ignores, and a proposed area item for the default area. No questions; works without git.',
     args: [],
     input: z.strictObject({}),
-    run: (ctx) => initProject(ctx.root, ctx.env),
+    run: async (ctx) => {
+      const result = await initProject(ctx.root, ctx.env);
+      const project = await ctx.project();
+      const [area] = await propose(project, await actorFor(ctx), [{ kind: 'area', id: project.config.defaultArea, content: DEFAULT_AREA_CONTENT }], { keepId: false });
+      return { ...result, written: [...result.written, ...(area === undefined ? [] : [area.path])] };
+    },
   }),
   fmt: writeOp('write', {
     name: 'fmt',
