@@ -4,12 +4,14 @@ import { join } from 'node:path';
 import {
   API,
   decisionsResponseSchema,
+  delegationsResponseSchema,
   diffResponseSchema,
   findingsResponseSchema,
   itemViewSchema,
   jobStartedSchema,
   jobStateSchema,
   pathFor,
+  requestDetailSchema,
   saveResponseSchema,
   serverEventSchema,
   snapshotSchema,
@@ -197,6 +199,17 @@ describe('serve API', () => {
     expect((await h.api('GET', API.requests)).json()).toEqual({ requests: [] });
     expect((await h.api('GET', API.orphans)).json()).toEqual({ requests: [] });
     expect((await h.api('GET', API.replay)).json()).toEqual({ candidates: [] });
+  });
+
+  it('serves a request in the drawer shape and the delegations overview', async () => {
+    const created = await h.agent().call('request_accept', { items: [{ id: ids[2] ?? '' }] });
+    const detail = await h.api('GET', API.request(created.request));
+    expect(detail.status).toBe(200);
+    expect(requestDetailSchema.parse(detail.json()).items.map((item) => item.id)).toEqual([ids[2]]);
+    expect((await h.api('GET', API.request('q-missing0'))).status).toBe(404);
+    const delegations = await h.api('GET', API.delegations);
+    expect(delegations.status).toBe(200);
+    expect(delegationsResponseSchema.parse(delegations.json()).delegations.length).toBeGreaterThan(0);
   });
 
   it('reports a file with git conflict markers read-only in the snapshot', async () => {

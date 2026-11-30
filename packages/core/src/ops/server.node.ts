@@ -16,7 +16,8 @@ import {
   ruleAsOwner,
   saveAsOwner,
 } from '../flows/human.node.js';
-import { listRequests, requestStatus } from '../flows/requests.node.js';
+import { delegationsOverview } from '../flows/delegation.node.js';
+import { listRequests, readRequest, requestDetail, requestStatus } from '../flows/requests.node.js';
 import { DELEGATED_ACTIONS, delegationScopeSchema } from '../kinds/delegation/index.js';
 import { areaCodeSchema, kindSchema, ridSchema, rulingStatusSchema, uidSchema, vidSchema } from '../model/schema.js';
 import { SrsError } from '../shared/errors.js';
@@ -83,6 +84,23 @@ export const humanOps = {
       const statuses = await Promise.all((await listRequests(project)).map((request) => requestStatus(project, request)));
       return statuses.filter((status) => status.items.some((item) => item.state === 'answered'));
     },
+  }),
+  request_detail: humanOp({
+    name: 'request_detail',
+    summary: "What the requests drawer shows: each requested version beside what builders build to, read from the asking worktree, and the owner's answers so far.",
+    args: ['request'],
+    input: z.strictObject({ request: id }),
+    run: async (ctx, input) => {
+      const project = await ctx.project();
+      return requestDetail(project, await readRequest(project, input.request));
+    },
+  }),
+  delegations: humanOp({
+    name: 'delegations',
+    summary: 'Every delegation with its scope, state and the rulings made under it.',
+    args: [],
+    input: z.strictObject({}),
+    run: async (ctx) => delegationsOverview(await ctx.project()),
   }),
   apply_orphan_answer: humanOp({
     name: 'apply_orphan_answer',

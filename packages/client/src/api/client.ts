@@ -3,6 +3,7 @@ import {
   answerResponseSchema,
   decisionsResponseSchema,
   delegationResponseSchema,
+  delegationsResponseSchema,
   diffResponseSchema,
   errorBodySchema,
   findingsResponseSchema,
@@ -10,6 +11,7 @@ import {
   jobStartedSchema,
   jobStateSchema,
   replayPreviewSchema,
+  requestDetailSchema,
   requestsResponseSchema,
   revokeResponseSchema,
   rulingsResponseSchema,
@@ -150,6 +152,10 @@ export class ApiClient {
     return this.json('GET', API.requests, requestsResponseSchema, undefined, signal);
   }
 
+  request(request: string, signal?: AbortSignal) {
+    return this.json('GET', API.request(request), requestDetailSchema, undefined, signal);
+  }
+
   answer(request: string, input: AnswerRequest) {
     return this.json('POST', API.answer(request), answerResponseSchema, input);
   }
@@ -160,6 +166,10 @@ export class ApiClient {
 
   applyOrphan(request: string, answer: string) {
     return this.json('POST', API.applyOrphan, rulingsResponseSchema, { request, answer });
+  }
+
+  delegations(signal?: AbortSignal) {
+    return this.json('GET', API.delegations, delegationsResponseSchema, undefined, signal);
   }
 
   delegate(input: StandingDelegationRequest) {

@@ -233,6 +233,25 @@ export const answerRequestSchema = z.strictObject({ words: z.string(), items: z.
 
 export const answerResponseSchema = z.strictObject({ answer: id, hash: id, waiting: z.int().min(0) });
 
+export const requestDetailSchema = z.strictObject({
+  request: id,
+  readable: z.boolean(),
+  items: z.array(
+    z.strictObject({
+      uid: uidSchema,
+      vid: vidSchema,
+      id: id.nullable(),
+      n: z.int().min(1).nullable(),
+      text: z.string().nullable(),
+      contract: versionTextSchema.nullable(),
+      fields: z.array(fieldDiffSchema),
+      ruling: z.strictObject({ status: rulingStatusSchema, words: z.string(), at: timestampSchema, role: z.enum(['human', 'agent']) }).nullable(),
+      pendingCites: z.array(id),
+    }),
+  ),
+  answers: z.array(z.strictObject({ answer: id, at: timestampSchema, words: z.string(), items: z.array(answerItemSchema) })),
+});
+
 export const applyOrphanRequestSchema = z.strictObject({ request: id, answer: id });
 
 export const rulingsResponseSchema = z.strictObject({ ruled: z.array(humanRuledSchema) });
@@ -259,6 +278,31 @@ export const delegationResponseSchema = z.strictObject({
 });
 
 export const revokeResponseSchema = z.strictObject({ id });
+
+export const delegationOverviewSchema = delegationResponseSchema.omit({ path: true }).extend({
+  state: z.enum(['active', 'standing', 'expired', 'revoked']),
+  at: timestampSchema,
+  by: actorSchema,
+  revokedAt: timestampSchema.nullable(),
+  rulings: z.array(
+    z.strictObject({
+      kind: kindSchema,
+      id,
+      uid: uidSchema,
+      rid: ridSchema,
+      vid: vidSchema,
+      n: z.int().min(1),
+      status: rulingStatusSchema,
+      words: z.string(),
+      at: timestampSchema,
+      by: actorSchema,
+      standing: z.boolean(),
+      lastRid: ridSchema.nullable(),
+    }),
+  ),
+});
+
+export const delegationsResponseSchema = z.strictObject({ delegations: z.array(delegationOverviewSchema) });
 
 // Replay of journaled rulings the tree no longer holds.
 
@@ -312,6 +356,10 @@ export type RevertRequest = z.output<typeof revertRequestSchema>;
 export type SaveResponse = z.output<typeof saveResponseSchema>;
 export type RequestStatusResponse = z.output<typeof requestStatusSchema>;
 export type AnswerRequest = z.output<typeof answerRequestSchema>;
+export type RequestDetailResponse = z.output<typeof requestDetailSchema>;
+export type DelegationOverviewResponse = z.output<typeof delegationOverviewSchema>;
+export type ReplayCandidateResponse = z.output<typeof replayCandidateSchema>;
+export type FindingResponse = z.output<typeof findingSchema>;
 export type StandingDelegationRequest = z.output<typeof standingDelegationRequestSchema>;
 export type ReplayConfirmRequest = z.output<typeof replayConfirmRequestSchema>;
 export type FindingsResponse = z.output<typeof findingsResponseSchema>;
