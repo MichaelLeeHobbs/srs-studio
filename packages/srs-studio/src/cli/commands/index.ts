@@ -12,6 +12,7 @@ import { command as propose } from './propose.js';
 import { command as renumber } from './renumber.js';
 import { command as repair } from './repair.js';
 import { command as revert } from './revert.js';
+import { command as serve } from './serve.js';
 import { command as show } from './show.js';
 import { command as verdict } from './verdict.js';
 
@@ -32,5 +33,6 @@ export const commands: readonly CliCommand[] = [
   mergeItems,
   exportMd,
   verdict,
+  serve,
   mcp,
 ];

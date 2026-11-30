@@ -334,6 +334,9 @@ importers:
       '@modelcontextprotocol/client':
         specifier: 'catalog:'
         version: 2.4.0
+      '@srs-studio/client':
+        specifier: workspace:*
+        version: link:../client
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
