@@ -5,6 +5,7 @@ import { command as edit } from './edit.js';
 import { command as exportMd } from './export.js';
 import { command as fmt } from './fmt.js';
 import { command as init } from './init.js';
+import { command as mcp } from './mcp.js';
 import { command as mergeItems } from './merge-items.js';
 import { command as move } from './move.js';
 import { command as propose } from './propose.js';
@@ -31,4 +32,5 @@ export const commands: readonly CliCommand[] = [
   mergeItems,
   exportMd,
   verdict,
+  mcp,
 ];
