@@ -2,11 +2,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
 import { SrsError } from '../shared/errors.js';
+import { isNotFound } from '../shared/fs-errors.js';
 import { CONFIG_FILE, parseConfig, type SrsConfig } from './schema.js';
-
-function isNotFound(error: unknown): boolean {
-  return error instanceof Error && 'code' in error && (error.code === 'ENOENT' || error.code === 'ENOTDIR');
-}
 
 export async function loadConfig(projectDir: string): Promise<SrsConfig> {
   const file = join(projectDir, CONFIG_FILE);

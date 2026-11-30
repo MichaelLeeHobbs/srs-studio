@@ -1,5 +1,6 @@
 import { AREA_CODE_PATTERN } from '../model/identifiers.js';
 import { SrsError } from '../shared/errors.js';
+import { escapeRegex } from '../shared/text.js';
 
 export const DEFAULT_ID_PATTERN = '{AREA}-{SUB}-{n:2}';
 
@@ -42,10 +43,6 @@ function invalid(source: string, reason: string): SrsError {
     verb: 'describe',
     args: [],
   });
-}
-
-function escapeRegex(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function tokenize(source: string): IdToken[] {

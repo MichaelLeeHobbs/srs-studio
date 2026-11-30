@@ -54,13 +54,14 @@ function isMissingBinary(error: unknown): boolean {
   return error instanceof Error && 'code' in error && error.code === 'ENOENT';
 }
 
-async function run(git: string, cwd: string, args: readonly string[]): Promise<string> {
+async function run(git: string, cwd: string, args: readonly string[], env?: NodeJS.ProcessEnv): Promise<string> {
   const { stdout } = await execFileAsync(git, args, {
     cwd,
     encoding: 'utf8',
     timeout: COMMAND_TIMEOUT_MS,
     maxBuffer: MAX_OUTPUT_BYTES,
     windowsHide: true,
+    ...(env === undefined ? {} : { env: { ...process.env, ...env } }),
   });
   return stdout;
 }
@@ -227,6 +228,17 @@ export class GitReader {
     };
     await walk(top, dir);
     return files;
+  }
+
+  // One git command in the repository root, for the few callers that must change refs (renumber's fetch).
+  // Callers validate refs with assertRef and put `--` before any path.
+  async command(args: readonly string[], env?: NodeJS.ProcessEnv): Promise<string> {
+    return run(this.#git, this.root, args, env);
+  }
+
+  async remotes(): Promise<string[]> {
+    const out = await run(this.#git, this.root, ['remote']);
+    return out.split('\n').map((line) => line.trim()).filter((line) => line !== '');
   }
 
   async localBranches(): Promise<string[]> {
