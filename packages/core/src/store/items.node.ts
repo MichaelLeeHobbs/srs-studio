@@ -43,7 +43,7 @@ export class StaleWriteError extends SrsError {
   readonly currentHead: string | null;
 
   constructor(path: string, id: string, currentHead: string | null) {
-    super('stale-write', `${path} changed since you looked; read ${id} again and redo the change.`, { verb: 'show', args: [id] });
+    super('stale-write', `${path} changed since you looked; read ${id} again and redo the change.`, { verb: 'get', args: [id] });
     this.currentHead = currentHead;
   }
 }
@@ -61,7 +61,7 @@ export function itemFile(root: string, kind: Kind, key: string): string {
 }
 
 function itemExists(id: string, path: string): SrsError {
-  return new SrsError('item-exists', `${id} already exists at ${path}.`, { verb: 'show', args: [id] });
+  return new SrsError('item-exists', `${id} already exists at ${path}.`, { verb: 'get', args: [id] });
 }
 
 function problem(path: string, code: string, message: string, fix: ErrorShape['fix'] = null): LoadProblem {

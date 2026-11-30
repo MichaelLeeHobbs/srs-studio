@@ -16,6 +16,7 @@ const browserSafeRules = {
       paths: [
         ...builtinModules.map((name) => ({ name, message: browserSafeMessage })),
         { name: '@srs-studio/core/node', message: browserSafeMessage },
+        { name: '@srs-studio/core/server', message: browserSafeMessage },
       ],
       patterns: [
         { regex: '^node:', message: browserSafeMessage },
@@ -29,6 +30,19 @@ const browserSafeRules = {
       name,
       message: browserSafeMessage,
     })),
+  ],
+};
+
+const ownerChannelMessage =
+  "Only the local server (packages/srs-studio/src/serve) may record the owner's decisions; agents' surfaces use the agent op table from @srs-studio/core/node.";
+
+const ownerChannelRules = {
+  'no-restricted-imports': [
+    'error',
+    {
+      paths: [{ name: '@srs-studio/core/server', message: ownerChannelMessage }],
+      patterns: [{ regex: '(?:^|/)(?:server|human)\\.node(?:\\.[cm]?[jt]sx?)?$', message: ownerChannelMessage }],
+    },
   ],
 };
 
@@ -50,6 +64,16 @@ export default defineConfig(
     files: ['packages/core/src/**/*.ts'],
     ignores: ['packages/core/src/node.ts', 'packages/core/src/**/*.node.ts', 'packages/core/src/**/*.test.ts'],
     rules: browserSafeRules,
+  },
+  {
+    files: ['packages/core/src/node.ts', 'packages/core/src/**/*.node.ts'],
+    ignores: ['packages/core/src/ops/server.node.ts', 'packages/core/src/**/*.test.ts'],
+    rules: ownerChannelRules,
+  },
+  {
+    files: ['packages/srs-studio/**/*.ts'],
+    ignores: ['packages/srs-studio/src/serve/**'],
+    rules: ownerChannelRules,
   },
   {
     files: ['packages/client/src/**/*.{ts,tsx}'],

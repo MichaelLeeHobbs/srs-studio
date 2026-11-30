@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { ALPHANUMERIC } from '../../model/identifiers.js';
+import { ALPHANUMERIC, type RandomSource } from '../../model/identifiers.js';
 import { timestampSchema, uidSchema } from '../../model/schema.js';
 import { randomString } from '../../shared/random.js';
 import { clip, defineKind, keyPatterns } from '../common.js';
@@ -34,8 +34,8 @@ export type DelegationScope = z.output<typeof delegationScopeSchema>;
 
 const DELEGATION_ID = /^d-[A-Za-z0-9]{8}$/;
 
-export function newDelegationId(): string {
-  return `d-${randomString(8, ALPHANUMERIC)}`;
+export function newDelegationId(random: RandomSource = randomString): string {
+  return `d-${random(8, ALPHANUMERIC)}`;
 }
 
 function scopeLinks(scope: DelegationScope): Link[] {
