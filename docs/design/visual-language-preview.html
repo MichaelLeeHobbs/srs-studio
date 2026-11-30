@@ -6,7 +6,10 @@
 <meta name="color-scheme" content="light dark">
 <title>srs-studio visual language preview</title>
 <link rel="stylesheet" href="../../packages/client/src/styles/tokens.css">
+<link rel="stylesheet" href="../../packages/client/src/styles/base.css">
 <style>
+@layer base, preview;
+
 @layer preview {
   html { background: var(--surface-sunken); }
   body {
@@ -26,8 +29,6 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 38rem), 1fr));
   }
   .theme { padding: var(--space-6); color: var(--text); background: var(--surface-sunken); }
-  .theme-light { color-scheme: light; }
-  .theme-dark { color-scheme: dark; }
   .theme > h2 { font-size: var(--text-lg); margin: 0 0 var(--space-4); }
 
   section { margin-block-end: var(--space-8); }
@@ -103,7 +104,7 @@
   .badge[data-status="rejected"] { color: var(--status-rejected-fg); background: var(--status-rejected-bg); }
   .badge[data-status="superseded"] { color: var(--status-superseded-fg); background: var(--status-superseded-bg); }
 
-  :where(a, button, input, [tabindex]):is(:focus-visible, .is-focus) {
+  :where(.is-focus) {
     outline: var(--focus-ring-width) solid var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
   }
@@ -165,9 +166,9 @@
   .list tbody tr:is(:hover, .is-hover) { background: var(--row-hover); }
   .list tbody tr[aria-selected="true"] { background: var(--row-selected); }
   .list tbody tr[aria-selected="true"] > td:first-child {
-    border-inline-start: var(--row-selected-edge-width) solid var(--accent);
+    border-inline-start: var(--edge-bar-width) solid var(--accent);
   }
-  .list tbody tr > td:first-child { border-inline-start: var(--row-selected-edge-width) solid transparent; }
+  .list tbody tr > td:first-child { border-inline-start: var(--edge-bar-width) solid transparent; }
   .list tbody tr:is(:focus-visible, .is-focus) {
     outline: var(--focus-ring-width) solid var(--focus-ring);
     outline-offset: calc(-1 * var(--focus-ring-width));
@@ -235,7 +236,7 @@
     display: grid;
     grid-template-columns: 1fr auto;
     gap: var(--space-2);
-    border-inline-start: 4px solid var(--accent);
+    border-inline-start: var(--edge-bar-width) solid var(--accent);
   }
   .toast p { margin: 0; }
 
@@ -306,11 +307,11 @@
     <section>
       <h3>Status badge</h3>
       <div class="card row">
-        <span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;</span>Proposed</span>
-        <span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;</span>Accepted</span>
-        <span class="badge" data-status="deferred"><span class="badge-glyph" aria-hidden="true">&#8214;</span>Deferred</span>
-        <span class="badge" data-status="rejected"><span class="badge-glyph" aria-hidden="true">&#10005;</span>Rejected</span>
-        <span class="badge" data-status="superseded"><span class="badge-glyph" aria-hidden="true">&#8618;</span>Superseded</span>
+        <span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;&#xFE0E;</span>Proposed</span>
+        <span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;&#xFE0E;</span>Accepted</span>
+        <span class="badge" data-status="deferred"><span class="badge-glyph" aria-hidden="true">&#8214;&#xFE0E;</span>Deferred</span>
+        <span class="badge" data-status="rejected"><span class="badge-glyph" aria-hidden="true">&#10005;&#xFE0E;</span>Rejected</span>
+        <span class="badge" data-status="superseded"><span class="badge-glyph" aria-hidden="true">&#8618;&#xFE0E;</span>Superseded</span>
       </div>
     </section>
 
@@ -341,9 +342,9 @@
         <ol class="timeline">
           <li><span class="when mono">Nov 29 14:02</span><span class="what"><strong>Version 1</strong> proposed by agent claude <span class="mono token">debate-accounts</span></span></li>
           <li><span class="when mono">Nov 29 15:40</span><span class="what"><strong>Version 2</strong> edited by owner</span></li>
-          <li><span class="when mono">Nov 29 15:40</span><span class="what"><span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;</span>Accepted</span> Version 2 <span class="words">&ldquo;yes, avatar menu&rdquo;</span> <span class="contract-marker">what builders build to</span></span></li>
+          <li><span class="when mono">Nov 29 15:40</span><span class="what"><span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;&#xFE0E;</span>Accepted</span> Version 2 <span class="words">&ldquo;yes, avatar menu&rdquo;</span> <span class="contract-marker">what builders build to</span></span></li>
           <li><span class="when mono">Nov 30 09:12</span><span class="what"><strong>Moved</strong> from ACCT-PROF to ACCT-MSET</span></li>
-          <li><span class="when mono">Nov 30 10:05</span><span class="what"><strong>Version 3</strong> proposed, waiting <span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;</span>Proposed</span></span></li>
+          <li><span class="when mono">Nov 30 10:05</span><span class="what"><strong>Version 3</strong> proposed, waiting <span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;&#xFE0E;</span>Proposed</span></span></li>
         </ol>
       </div>
     </section>
@@ -354,11 +355,11 @@
         <colgroup><col class="col-id"><col class="col-status"><col class="col-pri"><col><col class="col-state"></colgroup>
         <thead><tr><th scope="col">ID</th><th scope="col">Status</th><th scope="col">Pri</th><th scope="col">Text</th><th scope="col"><span class="visually-hidden">State</span></th></tr></thead>
         <tbody>
-          <tr><td class="mono">ACCT-MSET-01</td><td><span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;</span>Accepted</span></td><td class="mono">P2</td><td class="text">The site shall have one Settings page for a signed-in member.</td><td class="state-label">rest</td></tr>
-          <tr class="is-hover"><td class="mono">ACCT-MSET-02</td><td><span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;</span>Proposed</span></td><td class="mono">P1</td><td class="text">The Settings page shall let a member change their display name.</td><td class="state-label">hover</td></tr>
-          <tr aria-selected="true"><td class="mono">ACCT-MSET-03</td><td><span class="badge" data-status="deferred"><span class="badge-glyph" aria-hidden="true">&#8214;</span>Deferred</span></td><td class="mono">P3</td><td class="text">The Settings page should show the date the account was created.</td><td class="state-label">selected</td></tr>
-          <tr aria-selected="true" class="is-focus" tabindex="-1"><td class="mono">ACCT-MSET-04</td><td><span class="badge" data-status="rejected"><span class="badge-glyph" aria-hidden="true">&#10005;</span>Rejected</span></td><td class="mono">P2</td><td class="text">The Settings page shall play a sound on save.</td><td class="state-label">selected + focus</td></tr>
-          <tr><td class="mono">ACCT-MSET-05</td><td><span class="badge" data-status="superseded"><span class="badge-glyph" aria-hidden="true">&#8618;</span>Superseded</span></td><td class="mono">P2</td><td class="text">Members may edit their profile from the navigation.</td><td class="state-label">rest</td></tr>
+          <tr><td class="mono">ACCT-MSET-01</td><td><span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;&#xFE0E;</span>Accepted</span></td><td class="mono">P2</td><td class="text">The site shall have one Settings page for a signed-in member.</td><td class="state-label">rest</td></tr>
+          <tr class="is-hover"><td class="mono">ACCT-MSET-02</td><td><span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;&#xFE0E;</span>Proposed</span></td><td class="mono">P1</td><td class="text">The Settings page shall let a member change their display name.</td><td class="state-label">hover</td></tr>
+          <tr aria-selected="true"><td class="mono">ACCT-MSET-03</td><td><span class="badge" data-status="deferred"><span class="badge-glyph" aria-hidden="true">&#8214;&#xFE0E;</span>Deferred</span></td><td class="mono">P3</td><td class="text">The Settings page should show the date the account was created.</td><td class="state-label">selected</td></tr>
+          <tr aria-selected="true" class="is-focus" tabindex="-1"><td class="mono">ACCT-MSET-04</td><td><span class="badge" data-status="rejected"><span class="badge-glyph" aria-hidden="true">&#10005;&#xFE0E;</span>Rejected</span></td><td class="mono">P2</td><td class="text">The Settings page shall play a sound on save.</td><td class="state-label">selected + focus</td></tr>
+          <tr><td class="mono">ACCT-MSET-05</td><td><span class="badge" data-status="superseded"><span class="badge-glyph" aria-hidden="true">&#8618;&#xFE0E;</span>Superseded</span></td><td class="mono">P2</td><td class="text">Members may edit their profile from the navigation.</td><td class="state-label">rest</td></tr>
         </tbody>
       </table>
       <p class="type-xs">Keys: <kbd>j</kbd> <kbd>k</kbd> move, <kbd>x</kbd> tick, <kbd>a</kbd> accept, <kbd>r</kbd> reject, <kbd>d</kbd> defer.</p>
@@ -414,8 +415,8 @@
     </section>
   </template>
 
-  <div class="theme theme-light" data-specimens><h2>Light</h2></div>
-  <div class="theme theme-dark" data-specimens><h2>Dark</h2></div>
+  <div class="theme" data-color-scheme="light" data-specimens><h2>Light</h2></div>
+  <div class="theme" data-color-scheme="dark" data-specimens><h2>Dark</h2></div>
 </main>
 <script>
   for (const host of document.querySelectorAll('[data-specimens]')) {

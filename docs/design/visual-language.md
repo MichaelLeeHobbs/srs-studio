@@ -11,16 +11,21 @@ and dark side by side (open it from a checkout; it needs no build).
 1. **Status is never colour alone.** A status always shows glyph + word + colour. A diff always shows
    underline or strike-through as well as colour.
 2. **The focus ring is always visible** on `:focus-visible`: a 2px `--focus-ring` outline, offset 2px
-   (inset 2px on list rows). Never remove it without a replacement.
+   (inset 2px on list rows). [`base.css`](../../packages/client/src/styles/base.css) gives every
+   focusable element this ring (in `@layer base`, at zero specificity, so a component can restyle it);
+   load it right after `tokens.css`. Never remove the ring without a replacement.
 3. **Weighty actions carry their count** in the label ("Accept 23", "Submit 57 answers", "Approve 2").
    A count of zero disables the action. Destructive ones (Reject, Revoke) use `--danger`.
 4. **Plain words on screen:** Accepted, "what builders build to", Version 3, Moved from, Old ID.
 5. **Light and dark come from the same tokens.** The client follows the system setting; a settings
-   control may pin it by setting `<meta name="color-scheme">` to `light` or `dark`. Windows High Contrast
-   (forced colours) maps the core tokens to system colours.
+   control may pin it by setting `<meta name="color-scheme">` to `light` or `dark`; `data-color-scheme="light"`
+   or `"dark"` pins one subtree that sets its own background (the preview's two halves). Both work with
+   and without `light-dark()` support. Windows High Contrast (forced colours) maps the core tokens to
+   system colours.
 6. **Contrast is tested, not claimed.** `tokens.test.ts` checks every text and glyph pair at 4.5:1 and
    every focus ring and control boundary at 3:1 (WCAG 2.2 AA) in both themes. A new colour token must
-   join a tested pair or the test fails.
+   join a tested pair or the test fails, must be 6-digit hex (only `--backdrop` and `--shadow-color` may
+   be translucent), and must appear under its own name in every light/dark mapping block.
 7. Components use the semantic tokens below, never the raw `-light`/`-dark` values or literal colours.
 
 ## Type
@@ -54,7 +59,7 @@ A 4px grid: `--space-1` 4px, `--space-2` 8px, `--space-3` 12px, `--space-4` 16px
 | `--border-width` | 1px | every border |
 | `--focus-ring-width`, `--focus-ring-offset` | 2px, 2px | focus outline |
 | `--row-height` | 1.75rem (28px) | list and table rows; above the 24px minimum target |
-| `--row-selected-edge-width` | 3px | accent bar on the inline-start edge of a selected row |
+| `--edge-bar-width` | 3px | accent bar on the inline-start edge of a selected row or a toast |
 | `--control-height` | 2rem (32px) | buttons and inputs |
 | `--dialog-width`, `--drawer-width`, `--toast-width` | min(30rem, 90vw), min(40rem, 90vw), min(24rem, 90vw) | overlay widths |
 | `--duration-fast`, `--duration-normal`, `--ease-out` | 120ms, 200ms, cubic-bezier(0.2, 0, 0, 1) | hover and overlay motion; none under `prefers-reduced-motion: reduce` |
@@ -93,13 +98,14 @@ The five status values are fixed in core. Each badge is glyph + word on its tint
 
 | Status | Glyph | Colour | Meaning on screen |
 | --- | --- | --- | --- |
-| Proposed | ○ (U+25CB) | violet | waiting for a ruling |
-| Accepted | ✓ (U+2713) | green | ruled accepted; the latest accepted version is "what builders build to" |
-| Deferred | ‖ (U+2016) | amber | parked |
-| Rejected | ✕ (U+2715) | red | ruled rejected |
-| Superseded | ↪ (U+21AA) | grey | replaced by another item's accepted version |
+| Proposed | ○︎ (U+25CB U+FE0E) | violet | waiting for a ruling |
+| Accepted | ✓︎ (U+2713 U+FE0E) | green | ruled accepted; the latest accepted version is "what builders build to" |
+| Deferred | ‖︎ (U+2016 U+FE0E) | amber | parked |
+| Rejected | ✕︎ (U+2715 U+FE0E) | red | ruled rejected |
+| Superseded | ↪︎ (U+21AA U+FE0E) | grey | replaced by another item's accepted version |
 
-Glyphs render with `font-variant-emoji: text` so no platform swaps in a colour emoji.
+Every glyph is followed by U+FE0E (text presentation selector) and also styled `font-variant-emoji: text`,
+so no platform swaps in a colour emoji; Safari ignores `font-variant-emoji`, so the selector is required.
 
 ## Components
 
@@ -113,7 +119,7 @@ Built on Radix primitives in later slices; these are the names and states every 
 | **Version timeline** | ordered list, newest last; monospace timestamp column, then the entry | version (Version n, who); ruling (status badge, version, the owner's words in quotes); contract marker "what builders build to" on the version builders build to; move (Moved from X to Y); pending version ("waiting" + Proposed badge) |
 | **List row** | dense table row, `--row-height`, single line, text truncates with an ellipsis | rest; hover (`--row-hover`); selected (`--row-selected` + accent edge bar); focus (ring inset 2px); selected + focus; ticked (checkbox in the first column) |
 | **Confirm dialog** | modal, `--surface-raised`, heading names the action and count, typed count for bulk actions | open (focus moves in, `--backdrop` behind, Esc cancels); confirm disabled until the typed count matches; confirming |
-| **Toast** | `--surface-raised`, 4px accent bar on the inline-start edge, message + one action + close | shown (announced politely, never steals focus); dismissed. Its action is also reachable elsewhere (the requests drawer, the delegations view) |
+| **Toast** | `--surface-raised`, `--edge-bar-width` accent bar on the inline-start edge, message + one action + close | shown (announced politely, never steals focus); dismissed. Its action is also reachable elsewhere (the requests drawer, the delegations view) |
 | **Drawer** | modal panel from the inline-end edge, `--drawer-width` | open (focus moves in, Esc closes); items start unticked; per-row warning for a cited item still pending; Approve shows the ticked count |
 | **Weighty action** | button, `--weight-strong`, label includes the count | primary (`--accent`); destructive (`--danger`); hover; focus; disabled at count zero (`--surface-sunken`, `--text-muted`) |
 

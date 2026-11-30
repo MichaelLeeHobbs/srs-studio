@@ -112,7 +112,7 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --row-height: 1.75rem;
-  --row-selected-edge-width: 3px;
+  --edge-bar-width: 3px;
   --control-height: 2rem;
   --drawer-width: min(40rem, 90vw);
   --dialog-width: min(30rem, 90vw);
@@ -237,13 +237,100 @@
   }
 }
 
-/* A settings control pins the theme by setting <meta name="color-scheme"> to "light" or "dark". */
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
+/*
+ * A settings control pins the whole page by setting <meta name="color-scheme"> to "light" or "dark";
+ * data-color-scheme pins one subtree (it must also set its own background). Inherited colour
+ * properties are set again because light-dark() resolves before it inherits.
+ */
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+[data-color-scheme="light"] {
   color-scheme: light;
+  accent-color: var(--accent);
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+[data-color-scheme="dark"] {
   color-scheme: dark;
+  accent-color: var(--accent);
+}
+
+/* Without light-dark() the tokens ignore color-scheme, so a pin has to pick the raw values itself. */
+@supports not (color: light-dark(white, black)) {
+  :root:has(> head > meta[name="color-scheme"][content="light"]),
+  [data-color-scheme="light"] {
+    --surface: var(--surface-light);
+    --surface-sunken: var(--surface-sunken-light);
+    --surface-raised: var(--surface-raised-light);
+    --row-hover: var(--row-hover-light);
+    --row-selected: var(--row-selected-light);
+    --text: var(--text-light);
+    --text-muted: var(--text-muted-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+    --accent: var(--accent-light);
+    --accent-hover: var(--accent-hover-light);
+    --on-accent: var(--on-accent-light);
+    --accent-text: var(--accent-text-light);
+    --focus-ring: var(--focus-ring-light);
+    --danger: var(--danger-light);
+    --danger-hover: var(--danger-hover-light);
+    --on-danger: var(--on-danger-light);
+    --status-proposed-fg: var(--status-proposed-fg-light);
+    --status-proposed-bg: var(--status-proposed-bg-light);
+    --status-accepted-fg: var(--status-accepted-fg-light);
+    --status-accepted-bg: var(--status-accepted-bg-light);
+    --status-deferred-fg: var(--status-deferred-fg-light);
+    --status-deferred-bg: var(--status-deferred-bg-light);
+    --status-rejected-fg: var(--status-rejected-fg-light);
+    --status-rejected-bg: var(--status-rejected-bg-light);
+    --status-superseded-fg: var(--status-superseded-fg-light);
+    --status-superseded-bg: var(--status-superseded-bg-light);
+    --diff-ins-fg: var(--diff-ins-fg-light);
+    --diff-ins-bg: var(--diff-ins-bg-light);
+    --diff-del-fg: var(--diff-del-fg-light);
+    --diff-del-bg: var(--diff-del-bg-light);
+    --backdrop: var(--backdrop-light);
+    --shadow-color: var(--shadow-color-light);
+    --shadow-raised: 0 1px 2px var(--shadow-color), 0 8px 24px var(--shadow-color);
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]),
+  [data-color-scheme="dark"] {
+    --surface: var(--surface-dark);
+    --surface-sunken: var(--surface-sunken-dark);
+    --surface-raised: var(--surface-raised-dark);
+    --row-hover: var(--row-hover-dark);
+    --row-selected: var(--row-selected-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --on-accent: var(--on-accent-dark);
+    --accent-text: var(--accent-text-dark);
+    --focus-ring: var(--focus-ring-dark);
+    --danger: var(--danger-dark);
+    --danger-hover: var(--danger-hover-dark);
+    --on-danger: var(--on-danger-dark);
+    --status-proposed-fg: var(--status-proposed-fg-dark);
+    --status-proposed-bg: var(--status-proposed-bg-dark);
+    --status-accepted-fg: var(--status-accepted-fg-dark);
+    --status-accepted-bg: var(--status-accepted-bg-dark);
+    --status-deferred-fg: var(--status-deferred-fg-dark);
+    --status-deferred-bg: var(--status-deferred-bg-dark);
+    --status-rejected-fg: var(--status-rejected-fg-dark);
+    --status-rejected-bg: var(--status-rejected-bg-dark);
+    --status-superseded-fg: var(--status-superseded-fg-dark);
+    --status-superseded-bg: var(--status-superseded-bg-dark);
+    --diff-ins-fg: var(--diff-ins-fg-dark);
+    --diff-ins-bg: var(--diff-ins-bg-dark);
+    --diff-del-fg: var(--diff-del-fg-dark);
+    --diff-del-bg: var(--diff-del-bg-dark);
+    --backdrop: var(--backdrop-dark);
+    --shadow-color: var(--shadow-color-dark);
+    --shadow-raised: 0 1px 2px var(--shadow-color), 0 8px 24px var(--shadow-color);
+  }
 }
 
 @media (forced-colors: active) {
