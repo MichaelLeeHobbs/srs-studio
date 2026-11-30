@@ -6,6 +6,8 @@ coverage/
 playwright-report/
 test-results/
 blob-report/
+# Copied from the root LICENSE by each published package's prepack.
+packages/*/LICENSE
 
 .claude/settings.local.json
 CLAUDE.local.md
