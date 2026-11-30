@@ -67,7 +67,7 @@ export default defineConfig(
   },
   {
     files: ['packages/core/src/node.ts', 'packages/core/src/**/*.node.ts'],
-    ignores: ['packages/core/src/ops/server.node.ts', 'packages/core/src/**/*.test.ts'],
+    ignores: ['packages/core/src/ops/server.node.ts', 'packages/core/src/**/*.test.ts', 'packages/core/src/**/test-support*.ts'],
     rules: ownerChannelRules,
   },
   {
