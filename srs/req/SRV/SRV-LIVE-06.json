@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #11 (per-item ok or stale); issue #15"
       }
+    },
+    {
+      "n": 2,
+      "vid": "LHQdumZJ",
+      "basis": "shbLBSl0",
+      "at": "2026-11-30T19:23:21.907Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When an item in a submitted decision was ruled on since the owner looked, changed while being written, or no longer exists, srs-studio shall report that item as stale and still write the other items in the submission.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11 (per-item ok or stale); issue #15; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #6 (verdict-evidence)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "pUy8JfpM",
+      "basis": "TlJjGFzN",
+      "at": "2026-11-30T19:22:16.902Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a Met, Partial or Regressed verdict that records no evidence, and a Cannot verify verdict that records neither evidence nor a reason.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (verdict-evidence); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

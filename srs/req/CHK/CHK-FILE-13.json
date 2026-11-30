@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-FILE-13",
+  "uid": "DJZM4FGW",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "FILE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "FzdxJGls",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio check shall report as an error any committed file under the markdown export's default folder.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-out-of-scope-committed-markdown",
+        "quote": null,
+        "note": "split from CHK-FILE-01 (first review pass 2026-11-30). Not met yet: packages/core/src/checks/generated.node.ts checkGeneratedCommitted is called only from tests"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-FPiL",
+      "after": null,
+      "vid": "FzdxJGls",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:13.659Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of CHK-FILE-11: the same proposal batch was run twice."
+    }
+  ]
+}

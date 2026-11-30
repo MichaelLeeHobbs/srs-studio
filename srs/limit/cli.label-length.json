@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "cli.label-length",
+  "uid": "WQXYV3DF",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "T4OmjkfR",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "characters in a command-line session label or agent name",
+        "default": 64,
+        "unit": "characters",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Long enough for a readable run name; short enough that a label stays one line in the queue's agent filter and in item files."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 12; packages/srs-studio/src/cli/channel.ts LABEL"
+      }
+    }
+  ],
+  "rulings": []
+}

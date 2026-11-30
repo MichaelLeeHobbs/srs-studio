@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-FILE-14",
+  "uid": "F7J658R4",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "FILE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "dqEiIh22",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report, as a warning, a request or answer file it cannot read.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 11; packages/core/src/flows/check.node.ts (request-invalid)"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-gwU6",
+      "after": null,
+      "vid": "dqEiIh22",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:14.100Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of CHK-FILE-12: the same proposal batch was run twice."
+    }
+  ]
+}

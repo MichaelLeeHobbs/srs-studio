@@ -61,6 +61,29 @@
         "quote": null,
         "note": "design comment on #1 \"Delegation\"; issue #16"
       }
+    },
+    {
+      "n": 3,
+      "vid": "PnbHZp7y",
+      "basis": "fT686SE7",
+      "at": "2026-11-30T19:23:19.522Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review client shall raise a toast for each new delegation, showing the owner's words and resolved scope, with one-click Revoke.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Delegation\"; issue #16; first review pass 2026-11-30: the owner's only live check on a delegation an agent records from chat"
+      }
     }
   ],
   "rulings": []

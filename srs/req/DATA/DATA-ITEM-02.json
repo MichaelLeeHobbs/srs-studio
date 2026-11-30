@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 \"Kinds\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "jGa1Nrxs",
+      "basis": "LJ5gmOLp",
+      "at": "2026-11-30T19:22:34.718Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall always provide the core kinds requirement, area, sub-area, decision, interface, delegation, verdict and request, whatever modules are on.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Kinds\"; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

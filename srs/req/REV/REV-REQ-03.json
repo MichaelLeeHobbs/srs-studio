@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 \"Requests\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "3VJLleyF",
+      "basis": "nUHYefrn",
+      "at": "2026-11-30T19:23:18.734Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The request drawer shall warn when a requested item cites an item that has no accepted version, and say when that item is asked in the same request.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Requests\"; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

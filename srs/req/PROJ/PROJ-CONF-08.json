@@ -39,6 +39,29 @@
         "quote": null,
         "note": "epic #1 \"Decided, don't reopen\" (never configurable)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "O5FTusVt",
+      "basis": "pLWEdGQZ",
+      "at": "2026-11-30T19:23:06.555Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs.config.json shall offer no setting that lets an agent rule without a delegation or an answered request, that drops or rewrites a version or ruling, or that lets an ID be reused.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Decided, don't reopen\" (never configurable); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-AUDIT-27",
+  "uid": "9T3MC3YS",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "AUDIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "vvkCnthJ",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a ruling made under a delegation whose grant was changed after it was written.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 1; packages/core/src/checks/authority.ts"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-xXX6",
+      "after": null,
+      "vid": "vvkCnthJ",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:17.912Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of OWN-AUDIT-19: the same proposal batch was run twice."
+    }
+  ]
+}

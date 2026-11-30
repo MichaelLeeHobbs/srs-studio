@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #6 (duplicate-text)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "9WBHLt6V",
+      "basis": "R5oRPvIB",
+      "at": "2026-11-30T19:22:20.970Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report two Proposed or Accepted requirements outside interfaces whose texts are the same once case and punctuation are ignored.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (duplicate-text); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

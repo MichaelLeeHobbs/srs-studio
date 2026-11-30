@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 \"Checks\" (Jaccard 0.6, 5 content words, across areas only); packages/core/src/checks/near-duplicate.ts"
       }
+    },
+    {
+      "n": 2,
+      "vid": "1DDmRwWe",
+      "basis": "NQcL89NP",
+      "at": "2026-11-30T19:22:21.837Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report two requirements in different areas as near duplicates when their word-set similarity is at least the near-duplicate threshold (limit near-duplicate.threshold), each has at least the minimum number of content words (limit near-duplicate.min-words), and they carry no distinct-from link between them; only Proposed or Accepted requirements outside interfaces are compared.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Checks\" (Jaccard 0.6, 5 content words, across areas only); packages/core/src/checks/near-duplicate.ts; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

@@ -61,6 +61,29 @@
         "quote": null,
         "note": "issue #6 (pack-unpinned, applicability-reason)"
       }
+    },
+    {
+      "n": 3,
+      "vid": "UVxBkPny",
+      "basis": "ZnRYQTEY",
+      "at": "2026-11-30T19:22:12.826Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report an item version that came from a pack name and version the project config does not pin.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (pack-unpinned, applicability-reason); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

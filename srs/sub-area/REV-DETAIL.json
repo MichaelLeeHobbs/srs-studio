@@ -25,6 +25,27 @@
         "quote": null,
         "note": "issue #14"
       }
+    },
+    {
+      "n": 2,
+      "vid": "rRUoKa4w",
+      "basis": "UuTEPSRE",
+      "at": "2026-11-30T19:22:06.704Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Requirement detail",
+        "description": "Timeline, compare, revert, accept an older version, edit with Save or Save and accept, citations and verdict state, and writing new items or editing other kinds."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #14; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

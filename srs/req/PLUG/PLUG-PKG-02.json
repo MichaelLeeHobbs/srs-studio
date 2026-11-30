@@ -61,6 +61,29 @@
         "quote": null,
         "note": "AGENTS.md \"Plugin\""
       }
+    },
+    {
+      "n": 3,
+      "vid": "WYGlXgwb",
+      "basis": "VX4b7YqW",
+      "at": "2026-11-30T19:23:04.322Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "Opening the srs-studio repository in Claude Code shall not start srs-studio's MCP server unless the plugin is installed.",
+        "priority": "P2",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "AGENTS.md \"Plugin\"; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

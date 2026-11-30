@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #14; design comment on #1 \"Human path\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "nCVVY4hH",
+      "basis": "FlKhkBaA",
+      "at": "2026-11-30T19:23:14.666Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The requirement detail shall let the owner edit a requirement's text, priority, Verify method and custom fields, keeping its other content unchanged, and choose Save, which writes a proposal, or Save and accept, which also accepts it with optional words.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #14; design comment on #1 \"Human path\"; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

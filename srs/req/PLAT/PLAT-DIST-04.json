@@ -85,6 +85,30 @@
         "note": "For later (owner to Defer): issue #20 \"Release script and first publish\"."
       },
       "suggest": "defer"
+    },
+    {
+      "n": 4,
+      "vid": "Tmm3cs9q",
+      "basis": "iKbzT3WE",
+      "at": "2026-11-30T19:23:02.853Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall be released by one script that publishes @srs-studio/core and srs-studio at the same version, and publishes neither if either cannot be published.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): issue #20 \"Release script and first publish\".; first review pass 2026-11-30"
+      },
+      "suggest": "defer"
     }
   ],
   "rulings": []

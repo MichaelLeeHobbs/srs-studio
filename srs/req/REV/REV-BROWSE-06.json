@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #12"
       }
+    },
+    {
+      "n": 2,
+      "vid": "uMRGKu5T",
+      "basis": "VdUm838i",
+      "at": "2026-11-30T19:23:10.592Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "On a change hint, the review client shall re-read only the items it names, without reloading the page; after a missed hint or a reconnect it shall re-read the whole snapshot.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #12; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

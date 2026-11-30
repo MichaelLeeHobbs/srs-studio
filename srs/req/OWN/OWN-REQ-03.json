@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 \"Requests\" and \"Decisions taken\" 6"
       }
+    },
+    {
+      "n": 2,
+      "vid": "GvxuSery",
+      "basis": "lAWtQeBJ",
+      "at": "2026-11-30T19:22:58.757Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall apply an answer only when the caller presents the request's nonce, from the worktree that asked, and the answer's hashes match what the owner was shown and what the journal recorded.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-answers-applied-by-agent",
+        "quote": null,
+        "note": "design comment on #1 \"Requests\" and \"Decisions taken\" 6; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

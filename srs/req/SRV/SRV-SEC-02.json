@@ -61,6 +61,29 @@
         "quote": null,
         "note": "design comment on #1 \"Human path\" (a speed bump, not proof); issue #11 (for example CLAUDECODE); packages/srs-studio/src/serve/agent-env.ts"
       }
+    },
+    {
+      "n": 3,
+      "vid": "wPWt3CBB",
+      "basis": "aNP5PXR0",
+      "at": "2026-11-30T19:23:22.666Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to start the local server, with an error telling the owner to run it in their own terminal, when the environment carries a variable that Claude Code, OpenAI Codex CLI, Gemini CLI or Cursor's agent sets in its shell.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Human path\" (a speed bump, not proof); issue #11 (for example CLAUDECODE); packages/srs-studio/src/serve/agent-env.ts; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

@@ -25,6 +25,27 @@
         "quote": null,
         "note": "design comment on #1"
       }
+    },
+    {
+      "n": 2,
+      "vid": "edHlvdM4",
+      "basis": "4K7TF59z",
+      "at": "2026-11-30T19:22:08.135Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "pending",
+        "definition": "A version with no ruling that comes after what builders build to, or, when nothing is accepted yet, any version with no ruling."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

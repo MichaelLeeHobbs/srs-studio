@@ -39,6 +39,29 @@
         "quote": null,
         "note": ".github/workflows/srs-check-keep.yml; issue #9 comment (fails on any check error)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "Ir6ONRoB",
+      "basis": "oScLXXuc",
+      "at": "2026-11-30T19:23:02.120Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall provide a reusable CI workflow that a project calls on pushes to its default branch, running the merge-loss check against the merge parents and failing on any check error.",
+        "priority": "P1",
+        "verify": "Demonstration",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": ".github/workflows/srs-check-keep.yml; issue #9 comment (fails on any check error); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

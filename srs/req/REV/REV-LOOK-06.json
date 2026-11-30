@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #3; issue #15"
       }
+    },
+    {
+      "n": 2,
+      "vid": "79AjUnCw",
+      "basis": "jlNepeKp",
+      "at": "2026-11-30T19:23:15.455Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review client shall label each action that writes decisions on more than one item (Submit, a bulk decision, Approve in the request drawer, applying an answer) with the number of items it affects, and disable it at zero.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #3; issue #15; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

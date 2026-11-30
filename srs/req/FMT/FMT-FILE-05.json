@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #5 (fmt)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "T6mpe6Xr",
+      "basis": "37Z92Wyp",
+      "at": "2026-11-30T19:22:38.683Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall rewrite item files that are not in canonical form into canonical form on request, and, when asked only to check, shall list them without changing any file.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #5 (fmt); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

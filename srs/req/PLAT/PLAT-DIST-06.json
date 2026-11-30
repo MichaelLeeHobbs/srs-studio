@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PLAT-DIST-06",
+  "uid": "BDMB57Z1",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PLAT",
+      "sub": "DIST",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "JEaEzLGA",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The reusable CI workflow shall default to the srs-studio version released from the same commit.",
+        "priority": "P2",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): split from PLAT-DIST-05 (first review pass 2026-11-30); issue #20 \"Release script and first publish\"."
+      },
+      "suggest": "defer"
+    }
+  ],
+  "rulings": []
+}

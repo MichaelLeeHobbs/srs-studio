@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #11"
       }
+    },
+    {
+      "n": 2,
+      "vid": "76L42rLJ",
+      "basis": "FFvAM6Gk",
+      "at": "2026-11-30T19:23:25.025Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's local server shall send on every response a content security policy that allows nothing by default, runs only the bootstrap page's own script and the scripts it loads as blobs, connects only to its own origin and sets frame-ancestors 'none', together with Referrer-Policy no-referrer.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

@@ -61,6 +61,29 @@
         "quote": null,
         "note": "issue #6 goal; design comment on #1 (one core library)"
       }
+    },
+    {
+      "n": 3,
+      "vid": "h2KfhDUy",
+      "basis": "kdRho3Nc",
+      "at": "2026-11-30T19:22:19.264Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "For the same project and scope, the check command, the check agent tool and the local server's findings endpoint shall return the same findings.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 goal; design comment on #1 (one core library); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

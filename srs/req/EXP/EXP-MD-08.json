@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #7 comment"
       }
+    },
+    {
+      "n": 2,
+      "vid": "u6arQL1B",
+      "basis": "Th0s3VqM",
+      "at": "2026-11-30T19:23:30.110Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to write the markdown export inside srs/, inside .git/, at the project root, or in a folder inside the repository that git does not ignore.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-out-of-scope-committed-markdown",
+        "quote": null,
+        "note": "issue #7 comment; first review pass 2026-11-30 Q7 a. Not met yet: packages/core/src/export/out-dir.ts allows an unignored folder"
+      }
     }
   ],
   "rulings": []

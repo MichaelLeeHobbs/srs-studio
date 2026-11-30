@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 \"With no git\"; issue #9 end-to-end test with and without git"
       }
+    },
+    {
+      "n": 2,
+      "vid": "9ZGCUmU2",
+      "basis": "uaef1zE3",
+      "at": "2026-11-30T19:23:07.301Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall start a project in a folder that is not a git repository, and every command shall work there except check --keep, which shall refuse; check --branch shall check the whole SRS.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"With no git\"; issue #9 end-to-end test with and without git; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

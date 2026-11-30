@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "owners-words",
+  "uid": "WVT6H11D",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "MMreGKqO",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "the owner's words",
+        "definition": "What the owner typed with a ruling, a delegation or an answer, stored exactly as typed."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 13; design comment on #1 \"Data model\""
+      }
+    }
+  ],
+  "rulings": []
+}

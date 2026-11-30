@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #11 tests (rebinding Host rejected, foreign Origin rejected)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "enZmCEL3",
+      "basis": "AD2x8iAR",
+      "at": "2026-11-30T19:23:24.246Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's local server shall reject a request whose Host is not 127.0.0.1 or localhost on its own port, whose Origin is present and is not that server's own origin, whose Sec-Fetch-Site is present and not same-origin on any route but the bootstrap page, or that writes without an Origin.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11 tests (rebinding Host rejected, foreign Origin rejected); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

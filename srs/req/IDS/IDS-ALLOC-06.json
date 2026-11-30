@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #5 two-process test"
       }
+    },
+    {
+      "n": 2,
+      "vid": "wonUZtgM",
+      "basis": "nLefs3cX",
+      "at": "2026-11-30T19:23:31.379Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "If two processes in one worktree allocate the same ID at once, srs-studio shall create the item file exclusively and allocate again for the loser, so neither item overwrites the other.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #5 two-process test; first review pass 2026-11-30 code bug 2. Not met yet on the agent propose path: packages/core/src/flows/write.node.ts creates without retrying allocation on item-exists"
+      }
     }
   ],
   "rulings": []

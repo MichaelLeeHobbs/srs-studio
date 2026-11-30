@@ -25,6 +25,27 @@
         "quote": null,
         "note": "issue #2"
       }
+    },
+    {
+      "n": 2,
+      "vid": "e64QtxgF",
+      "basis": "QYfkq8tL",
+      "at": "2026-11-30T19:22:06.170Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Runtime and operating systems",
+        "description": "Node versions and operating systems srs-studio supports, and the core entry point that runs in a browser."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #2; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

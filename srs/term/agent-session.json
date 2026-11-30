@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "agent-session",
+  "uid": "JYXATM7J",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "ylNxlr6k",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "agent session",
+        "definition": "One agent's run as srs-studio sees it: an MCP server process, or command-line calls sharing one session label. Delegations, withdrawals and requests belong to a session."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 13; packages/core/src/ops/caller.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

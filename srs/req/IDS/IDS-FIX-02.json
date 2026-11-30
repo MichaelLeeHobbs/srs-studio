@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #5"
       }
+    },
+    {
+      "n": 2,
+      "vid": "KvPwoVLg",
+      "basis": "Mm4lwrQu",
+      "at": "2026-11-30T19:22:45.095Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to renumber a requirement that has any human ruling, or that has an Accepted ruling on the default branch as fetched just before; when git is available and that fetch fails, it shall refuse rather than check a stale copy.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #5; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

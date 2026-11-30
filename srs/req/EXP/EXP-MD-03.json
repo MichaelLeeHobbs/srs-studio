@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #7"
       }
+    },
+    {
+      "n": 2,
+      "vid": "d45R9kJI",
+      "basis": "HgbWiIIp",
+      "at": "2026-11-30T19:22:36.276Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's markdown export shall show each row's contract, or its newest version when it has none; shall mark a row whose contract has later pending versions with their version numbers and list their text in the notes; and shall list the shown version's source as a note under each table.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #7; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

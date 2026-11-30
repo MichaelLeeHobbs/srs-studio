@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #6 (inverted index; comment: under 1 ms per query at 2,000 rows)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "fLcVj1KJ",
+      "basis": "Ptdvv8pc",
+      "at": "2026-11-30T19:22:23.425Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall answer a near-duplicate query for one new proposal in under 1 millisecond on average, measured in-process over at least 100 queries against an index of 2,000 requirements that is already built, on the CI runners.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (inverted index; comment: under 1 ms per query at 2,000 rows); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

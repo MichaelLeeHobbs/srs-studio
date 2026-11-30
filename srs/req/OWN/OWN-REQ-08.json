@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 \"Decisions taken\" 6"
       }
+    },
+    {
+      "n": 2,
+      "vid": "fnugo07d",
+      "basis": "dIhHC7QT",
+      "at": "2026-11-30T19:23:01.170Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's local server shall never write into a worktree other than its own when applying an answer.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-answers-applied-by-agent",
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 6; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

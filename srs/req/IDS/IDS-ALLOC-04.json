@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #5"
       }
+    },
+    {
+      "n": 2,
+      "vid": "B8HHs46d",
+      "basis": "h4x5XeBq",
+      "at": "2026-11-30T19:22:43.488Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall allocate the IDs for every requirement in one proposal batch within that one propose call, giving no two entries the same ID.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #5; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

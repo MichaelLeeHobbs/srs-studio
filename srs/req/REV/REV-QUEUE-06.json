@@ -61,6 +61,29 @@
         "quote": null,
         "note": "issue #15"
       }
+    },
+    {
+      "n": 3,
+      "vid": "FODrhnT1",
+      "basis": "OJBVCJzw",
+      "at": "2026-11-30T19:23:17.904Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "Submitting a group in the review queue shall list the exact items and versions to be written, leave out marks made before a newer version, and ask the owner to confirm the count before writing.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #15; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

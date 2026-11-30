@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #6 (verdict-independence)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "ipHkZ3au",
+      "basis": "MzLUL3Lv",
+      "at": "2026-11-30T19:22:17.686Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a verdict whose author (an agent's session, or a person's name) is the builder that verdict names.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (verdict-independence); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

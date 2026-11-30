@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #14"
       }
+    },
+    {
+      "n": 2,
+      "vid": "6gkBTz4x",
+      "basis": "85cKgqZZ",
+      "at": "2026-11-30T19:23:13.033Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The requirement detail shall show the item's timeline: each version with who wrote it, its source and its verdicts; each ruling with who made it, whether under a delegation, and the words given; and each move.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #14; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

@@ -25,6 +25,27 @@
         "quote": null,
         "note": "issue #6"
       }
+    },
+    {
+      "n": 2,
+      "vid": "SS0A4XE3",
+      "basis": "y7xzjI63",
+      "at": "2026-11-30T19:22:04.365Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Module and verdict checks",
+        "description": "Checks that only run for a module that is on, the verdict checks and the pack checks."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

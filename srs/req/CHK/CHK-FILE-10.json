@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #6 comment (ruling-target)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "gC2drSLN",
+      "basis": "Fb1VI8zS",
+      "at": "2026-11-30T19:22:12.026Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a ruling on a version id the item does not have, and a ruling whose recorded version number differs from that version's number.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 comment (ruling-target); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

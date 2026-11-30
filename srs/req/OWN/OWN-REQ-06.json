@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #8; issue #10 integration test"
       }
+    },
+    {
+      "n": 2,
+      "vid": "vJRUC2k0",
+      "basis": "OLis7RpH",
+      "at": "2026-11-30T19:22:59.507Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall derive a request's status (open, answered or applied, and each item's state) from the request and answer files alone, so it reads the same after the agent's tool server restarts.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8; issue #10 integration test; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

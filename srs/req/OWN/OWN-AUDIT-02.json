@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 (human-ruling-unjournaled)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "8loBXfWx",
+      "basis": "fmq3gwXJ",
+      "at": "2026-11-30T19:22:50.003Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a human ruling whose exact content neither the local journal nor the same item file on any remote ref holds.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 (human-ruling-unjournaled); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

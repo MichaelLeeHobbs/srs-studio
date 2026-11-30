@@ -88,6 +88,35 @@
         "quote": null,
         "note": "packages/core/src/checks/near-duplicate.ts BOILERPLATE_SHARE; issue #22"
       }
+    },
+    {
+      "n": 4,
+      "vid": "vMjIU6vJ",
+      "basis": "KXku8rti",
+      "at": "2026-11-30T19:22:08.588Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "share of requirements a word may appear in (never fewer than two requirements) before near-duplicate comparison ignores it",
+        "default": 25,
+        "unit": "percent",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Words every requirement uses (the product's name, shall) would otherwise make all rows look alike."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/checks/near-duplicate.ts BOILERPLATE_SHARE; issue #22; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

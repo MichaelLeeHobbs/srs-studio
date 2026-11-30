@@ -39,6 +39,29 @@
         "quote": null,
         "note": "design comment on #1 \"Surfaces\"; issue #8"
       }
+    },
+    {
+      "n": 2,
+      "vid": "ciZZl8h0",
+      "basis": "qwYx2V9M",
+      "at": "2026-11-30T19:22:57.198Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall define every write operation once, with its input schema, its policy and whether it is human-only, and shall run writes from every surface only through those definitions.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Surfaces\"; issue #8; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

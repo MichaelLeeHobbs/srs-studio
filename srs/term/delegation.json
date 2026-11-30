@@ -25,6 +25,27 @@
         "quote": null,
         "note": "design comment on #1"
       }
+    },
+    {
+      "n": 2,
+      "vid": "nQEDAkJU",
+      "basis": "2mcQaUNC",
+      "at": "2026-11-30T19:22:07.622Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "delegation",
+        "definition": "The owner's permission, in their own words, for an agent to accept, reject or defer within a frozen scope: given in chat for one agent session until the session or day ends, or created in the client as a standing delegation that lasts until revoked."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #4 (zod schemas with JSON Schema published from them)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "euP3wOm2",
+      "basis": "cmKuzuzh",
+      "at": "2026-11-30T19:22:40.302Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall generate a JSON Schema for each kind's item file and for the project config from the same definitions it validates with, and expose them from @srs-studio/core.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #4 (zod schemas with JSON Schema published from them); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

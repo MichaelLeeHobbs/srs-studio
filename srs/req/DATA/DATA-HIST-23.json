@@ -41,6 +41,29 @@
         "quote": null,
         "note": "issue #22; packages/core/src/model/status.ts (deriveStatus)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "L1HsAWtD",
+      "basis": "Y8ZD7oLs",
+      "at": "2026-11-30T19:22:33.925Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall ignore withdrawn versions when deriving an item's status, so withdrawing a newer version leaves a ruling on an older one standing.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-agent-withdraws-own-proposal",
+        "quote": null,
+        "note": "issue #22; packages/core/src/model/status.ts (deriveStatus); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

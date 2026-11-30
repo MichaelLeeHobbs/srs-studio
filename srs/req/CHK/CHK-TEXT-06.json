@@ -62,6 +62,29 @@
         "quote": null,
         "note": "issue #6 (cite-target judged against the cited item's contract); packages/core/src/kinds/requirement/checks.ts; issue #22"
       }
+    },
+    {
+      "n": 3,
+      "vid": "AfYgDFYX",
+      "basis": "7Argi8Oz",
+      "at": "2026-11-30T19:22:24.246Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report, in a requirement's contract or pending text, a citation of a requirement that does not exist, was rejected, was withdrawn or was superseded as an error, and a citation of a requirement with no accepted version as a warning.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (cite-target judged against the cited item's contract); packages/core/src/kinds/requirement/checks.ts; issue #22; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

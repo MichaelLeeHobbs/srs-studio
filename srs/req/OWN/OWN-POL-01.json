@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #8 policy; design comment on #1 \"Rules that never change\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "ld7fQ09y",
+      "basis": "4ccFHeml",
+      "at": "2026-11-30T19:22:55.639Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let agents write versions and placements of any kind but no ruling, except under a covering delegation, by applying the owner's answer to the agent's own request, or by withdrawing a version the same session wrote before anyone ruled on it.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8 policy; design comment on #1 \"Rules that never change\"; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

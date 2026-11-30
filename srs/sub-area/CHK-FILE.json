@@ -25,6 +25,27 @@
         "quote": null,
         "note": "issue #6"
       }
+    },
+    {
+      "n": 2,
+      "vid": "fGmExoDf",
+      "basis": "JHPCFuc8",
+      "at": "2026-11-30T19:22:03.933Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "File and ID checks",
+        "description": "Schema, canonical form, file names, case collisions, generated files, and the integrity of IDs, uids, version numbers and rulings."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6; first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

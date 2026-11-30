@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #6 (applicability-reason)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "qpdhy0l8",
+      "basis": "70cCxp10",
+      "at": "2026-11-30T19:22:15.195Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report an item that states whether it applies to the project but gives no reason.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (applicability-reason); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

@@ -66,5 +66,36 @@
       }
     }
   ],
-  "rulings": []
+  "rulings": [
+    {
+      "rid": "r-6kI5",
+      "after": null,
+      "vid": "mnWJQtH2",
+      "n": 2,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:30.509Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Duplicate of DATA-HIST-01, which already makes a change to source or suggested Defer alone a new version (first review pass 2026-11-30)."
+    },
+    {
+      "rid": "r-4LJ2",
+      "after": "r-6kI5",
+      "vid": "bcGxtSVn",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:31.095Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Duplicate of DATA-HIST-01, which already makes a change to source or suggested Defer alone a new version (first review pass 2026-11-30)."
+    }
+  ]
 }

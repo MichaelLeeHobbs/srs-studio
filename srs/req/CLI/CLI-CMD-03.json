@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #9 comment (errors print their fix as a CLI command)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "NMSkUsAO",
+      "basis": "WQ9ssnIH",
+      "at": "2026-11-30T19:22:27.738Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When a command fails with an error that names a fix, srs-studio shall print the fix as the srs-studio command line that applies it, or as the MCP tool and its arguments when no command applies it.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9 comment (errors print their fix as a CLI command); first review pass 2026-11-30"
+      }
     }
   ],
   "rulings": []

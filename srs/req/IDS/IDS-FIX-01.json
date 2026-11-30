@@ -61,6 +61,29 @@
         "quote": null,
         "note": "design comment on #1 \"Writes, IDs and git\" (renumber)"
       }
+    },
+    {
+      "n": 3,
+      "vid": "ftoSs5zJ",
+      "basis": "VYdCNJMw",
+      "at": "2026-11-30T19:23:27.443Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall give a requirement a new ID after two branches took the same one, recording the old ID on the item and writing a new version of each item whose latest version has no ruling and cites the old ID, leaving older versions unchanged.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Writes, IDs and git\" (renumber); first review pass 2026-11-30 Q2 a (renumber writes a new version, no exception). Not met yet: packages/core/src/ids/renumber.node.ts rewrites unruled versions in place"
+      }
     }
   ],
   "rulings": []
