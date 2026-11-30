@@ -273,4 +273,5 @@ describe('check on the fixture project', () => {
     expect(ran.code).toBe(EXIT_FAILED);
     expect((JSON.parse(ran.stderr) as { error: { code: string } }).error.code).toBe('git-unavailable');
   });
-});
+  // These start real git processes, which take seconds each on hosted Windows runners.
+}, 60_000);
