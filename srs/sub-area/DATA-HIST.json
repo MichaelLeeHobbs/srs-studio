@@ -25,6 +25,27 @@
         "quote": null,
         "note": "design comment on #1 \"Data model\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "tdDgohOh",
+      "basis": "2sM74CWX",
+      "at": "2026-11-30T18:55:48.346Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Versions, rulings and moves",
+        "description": "Every change to what an item says is a version, every decision a ruling, every move a placement; what builders build to is derived."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Data model\"; issue #22"
+      }
     }
   ],
   "rulings": []

@@ -41,6 +41,29 @@
         "quote": null,
         "note": "issue #22; packages/client/src/screens/queue/model.ts (suggested filter)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "Bq91DRP2",
+      "basis": "Mn7aGu0J",
+      "at": "2026-11-30T18:55:54.287Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review queue shall let the owner filter it to the items whose newest pending version carries a suggested Defer.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-suggested-defer-is-a-hint",
+        "quote": null,
+        "note": "issue #22; packages/client/src/screens/queue/model.ts (suggested filter); issue #22"
+      }
     }
   ],
   "rulings": []

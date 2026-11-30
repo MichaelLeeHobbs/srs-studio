@@ -46,6 +46,27 @@
         "quote": null,
         "note": "design comment on #1 \"Decisions taken\" 1; issue #22 \"Fix only a row's source\""
       }
+    },
+    {
+      "n": 3,
+      "vid": "bTqTUXaT",
+      "basis": "yX46ccqa",
+      "at": "2026-11-30T18:55:47.008Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Version numbers count changes to what an item says",
+        "text": "A version number counts changes to what an item says, where it came from or whether its writer suggests deferring it: its content, its source or its suggested Defer. Accepting, rejecting, deferring, withdrawing and moving an item are timeline entries, not versions, so \"v3 accepted, v4 waiting\" reads the same however many decisions and moves happened. Lost option: one number per event, which would renumber verdicts and citations on every ruling. Amended by issue #22: fixing only a source line, or adding or removing a suggested Defer, is a version, so neither needs a cosmetic rewording."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 1; issue #22 \"Fix only a row's source\""
+      }
     }
   ],
   "rulings": []
