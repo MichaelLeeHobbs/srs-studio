@@ -66,6 +66,8 @@ export const configSchema = z.strictObject({
   project: z.strictObject({
     uid: z.string().regex(PROJECT_UID_PATTERN, 'project uid must be 16 Crockford base32 characters'),
     name: z.string().min(1).optional(),
+    // One or two sentences on what the product is for; the export's Purpose section opens with it.
+    purpose: z.string().min(1).optional(),
   }),
   idPattern: z
     .string()

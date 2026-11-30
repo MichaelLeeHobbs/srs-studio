@@ -66,7 +66,8 @@ test('an agent proposes 23 rows in 3 sub-areas over MCP; the owner decides them 
 
   await openQueue(page, served.url);
   const count = page.locator('.queue-count');
-  await expect(count).toHaveText('0 of 23 answered');
+  // The 23 rows plus the REQ area item that init proposes.
+  await expect(count).toHaveText('0 of 24 answered');
 
   // ACCT-MSET: accept all eight, then the agent rewrites one before the owner submits.
   const words = {
@@ -78,7 +79,7 @@ test('an agent proposes 23 rows in 3 sub-areas over MCP; the owner decides them 
   await grid.focus();
   await page.keyboard.press('j');
   for (let row = 0; row < 8; row++) await page.keyboard.press('a');
-  await expect(count).toHaveText('8 of 23 answered');
+  await expect(count).toHaveText('8 of 24 answered');
   await call(agent, 'edit', { id: 'ACCT-MSET-03', content: req('The site shall support member settings case 3, saved per device.') });
   const staleRow = grid.getByRole('row').filter({ hasText: 'ACCT-MSET-03' });
   await expect(staleRow).toContainText('look again');
@@ -102,7 +103,7 @@ test('an agent proposes 23 rows in 3 sub-areas over MCP; the owner decides them 
   for (const key of ['x', 'j', 'x', 'j', 'x', 'r', 'j', 'a', 'a', 'a', 'a']) await page.keyboard.press(key);
   await page.getByLabel('Your words for POST-DEL, stored as you type them').fill(words.DEL);
   await submitGroup(page, 'POST-DEL', 7);
-  await expect(count).toHaveText('23 of 23 answered');
+  await expect(count).toHaveText('23 of 24 answered');
 
   const expected: Record<string, { status: string; words: string }> = {};
   for (const id of ids('ACCT-MSET', 8)) expected[id] = { status: 'Accepted', words: words.MSET };
@@ -139,7 +140,7 @@ test('a migrated set is bulk-decided over a filter with the owner words and a ty
   const [fresh] = await call<{ id: string }[]>(agent, 'propose', { items: [{ area: 'NEW', sub: 'FEED', content: req('The site shall show a feed of new posts.') }] });
 
   await openQueue(page, served.url);
-  await expect(page.locator('.queue-count')).toHaveText('0 of 13 answered');
+  await expect(page.locator('.queue-count')).toHaveText('0 of 14 answered');
   await page.getByLabel('Debate round').selectOption('r-migration');
   await expect(page.locator('.queue-count')).toHaveText('0 of 12 answered');
   await page.getByText('Decide everything the filters show at once').click();

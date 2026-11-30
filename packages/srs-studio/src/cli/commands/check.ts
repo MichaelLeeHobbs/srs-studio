@@ -20,7 +20,7 @@ Options:
   --only <id|path>  only these items (repeatable)
   --keep <ref>...   also confirm every item, version and ruling in each ref survives (merge-loss);
                     every argument after --keep is a ref
-  --json            print {findings, errors, warnings} as JSON
+  --json            print {findings, errors, warnings, ruled, unaccepted} as JSON
 
 Prints one line per finding: file: code: message, with the fix. Exit codes: 0 no errors (warnings
 allowed), 1 errors found, 2 bad usage.`,
@@ -39,7 +39,13 @@ allowed), 1 errors found, 2 bad usage.`,
       printJson(io.stdout, result);
     } else {
       const summary = result.findings.length === 0 ? 'No findings.' : `${plural(result.errors, 'error')}, ${plural(result.warnings, 'warning')}.`;
-      printLines(io, [...result.findings.map(formatFinding), summary]);
+      const unjudged =
+        result.unaccepted === 0
+          ? []
+          : [
+              `Nothing accepted yet on ${String(result.unaccepted)} of ${String(result.ruled)} checked items, so checks that judge accepted wording (decision-uncited, the verdict checks) could not judge them; run check again after the owner rules.`,
+            ];
+      printLines(io, [...result.findings.map(formatFinding), ...unjudged, summary]);
     }
     return result.errors > 0 ? EXIT_FAILED : EXIT_OK;
   },

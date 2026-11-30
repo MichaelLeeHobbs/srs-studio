@@ -18,7 +18,11 @@ export const keyPatterns = {
   slug: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
 } as const;
 
-export const applicability = applicabilitySchema.optional();
+// A writer's null means "not given", the same as leaving the field out; the stored file leaves it out.
+export const applicability = applicabilitySchema
+  .nullish()
+  .transform((value) => value ?? undefined)
+  .optional();
 
 const SUMMARY_LENGTH = 120;
 

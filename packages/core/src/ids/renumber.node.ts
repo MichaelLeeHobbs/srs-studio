@@ -98,7 +98,12 @@ async function rewriteCitations(root: string, from: string, to: string): Promise
     const ruled = new Set(loaded.item.rulings.map((ruling) => ruling.vid));
     const original = loaded.item.versions as Version[];
     const versions = original.map((version) => {
-      if (!citesId(JSON.stringify(version.content), from)) return version;
+      const texts: string[] = [];
+      mapStrings(version.content, (text) => {
+        texts.push(text);
+        return text;
+      });
+      if (!texts.some((text) => citesId(text, from))) return version;
       if (ruled.has(version.vid)) {
         kept.push({ path: loaded.path, vid: version.vid });
         return version;
@@ -113,7 +118,7 @@ async function rewriteCitations(root: string, from: string, to: string): Promise
 }
 
 function hitsInText(file: string, text: string, id: string): string[] {
-  return text.split('\n').flatMap((line, index) => (citesId(line, id) ? [`${file}:${String(index + 1)}`] : []));
+  return text.split('\n').flatMap((line, index) => (citesId(line, id, { codeSpans: 'count' }) ? [`${file}:${String(index + 1)}`] : []));
 }
 
 async function outsideHitsWithGit(git: GitReader, srsTreeDir: string, id: string): Promise<string[]> {
@@ -127,7 +132,7 @@ async function outsideHitsWithGit(git: GitReader, srsTreeDir: string, id: string
   }
   return out.split('\n').flatMap((line) => {
     const match = /^(.*?):(\d+):(.*)$/.exec(line);
-    return match !== null && citesId(match[3] ?? '', id) ? [`${match[1] ?? ''}:${match[2] ?? ''}`] : [];
+    return match !== null && citesId(match[3] ?? '', id, { codeSpans: 'count' }) ? [`${match[1] ?? ''}:${match[2] ?? ''}`] : [];
   });
 }
 

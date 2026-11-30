@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_ID_PATTERN, findIds, formatId, parseId, parseIdPattern } from './id-pattern.js';
+import { DEFAULT_ID_PATTERN, findCitations, findIds, formatId, parseId, parseIdPattern } from './id-pattern.js';
 
 describe('ID pattern', () => {
   const standard = parseIdPattern(DEFAULT_ID_PATTERN);
@@ -73,5 +73,11 @@ describe('ID pattern', () => {
   it('finds cited IDs in free text without matching inside longer tokens', () => {
     const text = 'See ACCT-MSET-01 and REQ-07. Not pre-ACCT-MSET-02, x_ACCT-MSET-04, ACCT-MSET-03-b or ACCT-MSET-01 again.';
     expect(findIds(standard, text)).toEqual(['ACCT-MSET-01', 'REQ-07']);
+  });
+
+  it('treats an ID inside backticks as an example, not a citation', () => {
+    const text = 'IDs look like `ACCT-MSET-01` or ``REQ-07``; this row builds on ACCT-MSET-02.';
+    expect(findIds(standard, text)).toEqual(['ACCT-MSET-02']);
+    expect(findCitations(standard, 'x `ACCT-MSET-01` ACCT-MSET-01')).toEqual([{ id: 'ACCT-MSET-01', index: 17 }]);
   });
 });

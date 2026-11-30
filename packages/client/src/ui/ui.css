@@ -99,6 +99,7 @@
   .badge[data-status="deferred"] { color: var(--status-deferred-fg); background: var(--status-deferred-bg); }
   .badge[data-status="rejected"] { color: var(--status-rejected-fg); background: var(--status-rejected-bg); }
   .badge[data-status="superseded"] { color: var(--status-superseded-fg); background: var(--status-superseded-bg); }
+  .badge[data-status="withdrawn"] { color: var(--status-superseded-fg); background: var(--status-superseded-bg); }
 
   .id-link {
     font-family: var(--font-mono);

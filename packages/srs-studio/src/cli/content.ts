@@ -17,6 +17,8 @@ export const sourceOptions = {
   round: { type: 'string' },
 } as const;
 
+export const suggestOption = { 'suggest-defer': { type: 'boolean' } } as const;
+
 export interface ContentFlags {
   readonly text?: string | undefined;
   readonly priority?: string | undefined;
@@ -51,7 +53,12 @@ export function contentJson(flags: ContentFlags): unknown {
   return parseJsonArg(flags.content, '--content');
 }
 
-export function sourceOf(flags: { decision?: string | undefined; quote?: string | undefined; note?: string | undefined; round?: string | undefined }) {
+export function sourceOf(flags: {
+  decision?: string | undefined;
+  quote?: string | undefined;
+  note?: string | undefined;
+  round?: string | undefined;
+}) {
   const source = {
     ...(flags.decision === undefined ? {} : { decision: flags.decision }),
     ...(flags.quote === undefined ? {} : { quote: flags.quote }),

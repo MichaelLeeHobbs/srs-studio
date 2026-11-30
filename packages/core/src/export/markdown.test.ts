@@ -8,7 +8,7 @@ import { exportMarkdown } from './markdown.js';
 // An invented lending library. Every name here is made up.
 const config = parseConfig({
   schema: 1,
-  project: { uid: '0123456789ABCDEF', name: 'Tidepool Library' },
+  project: { uid: '0123456789ABCDEF', name: 'Tidepool Library', purpose: 'Tidepool Library lends books and tools to its members.' },
   modules: { access: true, limits: true, settings: true, glossary: true, userClasses: true },
   customFields: [{ name: 'component', type: 'choice', label: 'Component', choices: ['web', 'kiosk'] }],
 });
@@ -199,6 +199,7 @@ function fixture(): AnyItem[] {
     make({ kind: 'grant', id: 'role.member--loan.renew', versions: [{ content: { holder: { type: 'role', role: 'member' }, permission: 'loan.renew', scope: 'own', explainedBy: ['LOAN-RNW-01'] }, at: T(1) }], rulings: [{ n: 1, status: 'Accepted', at: T(1, 11), words: 'yes' }] }),
     make({ kind: 'grant', id: 'group.branch-staff.lead--loan.waive-fee', versions: [{ content: { holder: { type: 'group-role', group: 'branch-staff', role: 'lead' }, permission: 'loan.waive-fee', scope: 'group', explainedBy: [] }, at: T(1) }] }),
     make({ kind: 'limit', id: 'loan.max-renewals', versions: [{ content: { caps: 'Renewals per loan', default: 3, unit: null, range: { min: 1, max: 5 }, changeableBy: ['admin'], reason: 'Keeps popular items moving' }, at: T(1) }] }),
+    make({ kind: 'limit', id: 'search.max-terms', versions: [{ content: { caps: 'Words in one catalog search', default: 12, unit: null, range: { min: null, max: null }, changeableBy: [], fixed: true, reason: 'The search index caps a query at 12 terms' }, at: T(1) }] }),
     make({ kind: 'setting', id: 'site.default-locale', versions: [{ content: { description: 'Language of the catalog', type: 'choice', default: 'en', choices: ['en', 'es'], changeableBy: ['admin'] }, at: T(1) }] }),
     make({ kind: 'term', id: 'hold', versions: [{ content: { term: 'Hold', definition: 'A reservation on an item that is out.' }, at: T(1) }] }),
   ];

@@ -5,18 +5,16 @@ import { isModuleOn } from '../config/schema.js';
 import { contentSchemaFor, keyRuleProblem, kindRegistry, type AnyItem } from '../kinds/registry.js';
 import type { Finding } from '../kinds/types.js';
 import { newUid, newVid } from '../model/identifiers.js';
-import type { Kind } from '../model/names.js';
-import type { AgentActor, Placement, Source } from '../model/schema.js';
-import { currentPlacement, latestVersion } from '../model/status.js';
+import { OWN_OP, type Kind } from '../model/names.js';
+import type { AgentActor, Placement, Source, Suggest } from '../model/schema.js';
+import { currentPlacement, latestVersion, withdrawRefusal } from '../model/status.js';
 import { canonicalJson } from '../shared/canonical.js';
 import { SrsError } from '../shared/errors.js';
 import { parseOrThrow } from '../shared/validate.js';
 import { createItem } from '../store/items.node.js';
-import { EMPTY_SOURCE, revertNote, revertTarget, updateItem, validItem, withVersion, type SourceInput } from './items.node.js';
+import { EMPTY_SOURCE, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type SourceInput } from './items.node.js';
 import type { ProjectContext } from './project.node.js';
 
-// Delegations, verdicts and requests each have their own op, with their own rules.
-const OWN_OP: Partial<Record<Kind, string>> = { delegation: 'delegate', verdict: 'record_verdict', request: 'request_accept' };
 
 export function assertNoOwnOp(kind: Kind, doing: string): void {
   const own = OWN_OP[kind];
@@ -57,6 +55,7 @@ export interface ProposeEntry {
   readonly sub?: string | null | undefined;
   readonly content: unknown;
   readonly source?: SourceInput | undefined;
+  readonly suggest?: Suggest | undefined;
 }
 
 export interface Proposed {
@@ -128,7 +127,7 @@ export async function propose(ctx: ProjectContext, by: AgentActor, entries: read
       uid: newUid(ctx.env.random),
       formerly: [],
       placement,
-      versions: [{ n: 1, vid: newVid(ctx.env.random), basis: null, at, by, content, source }],
+      versions: [{ n: 1, vid: newVid(ctx.env.random), basis: null, at, by, content, source, ...(entry.suggest === undefined ? {} : { suggest: entry.suggest }) }],
       rulings: [],
     } as AnyItem);
   });
@@ -162,6 +161,8 @@ export interface EditInput {
   readonly content: unknown;
   readonly basis?: string | undefined;
   readonly source?: SourceInput | undefined;
+  // null takes the hint away; left out, same content keeps the current hint and new content drops it.
+  readonly suggest?: Suggest | null | undefined;
 }
 
 export async function edit(ctx: ProjectContext, by: AgentActor, input: EditInput): Promise<{ readonly id: string; readonly vid: string; readonly n: number }> {
@@ -171,13 +172,18 @@ export async function edit(ctx: ProjectContext, by: AgentActor, input: EditInput
     if (input.basis !== undefined && input.basis !== latest.vid) {
       throw new SrsError('stale-basis', `${item.id} has a newer version than ${input.basis}; read it again and redo the edit.`, { verb: 'get', args: [item.id] });
     }
-    const source = fullSource(input.source);
     const content = parseOrThrow(contentSchemaFor(input.kind, ctx.config), input.content, 'input-invalid', `${input.kind} ${item.id} content`);
+    const sameContent = canonicalJson(content) === canonicalJson(latest.content);
+    // Same content keeps what was not given; new wording brings its own source and drops the hint.
+    const source = input.source === undefined && sameContent ? latest.source : fullSource(input.source);
+    const suggest = input.suggest === undefined ? (sameContent ? latest.suggest : undefined) : (input.suggest ?? undefined);
     assertPackSafe(input.kind, content, source);
-    if (canonicalJson(content) === canonicalJson(latest.content)) {
-      throw new SrsError('no-change', `That is what ${item.id} version ${String(latest.n)} already says.`);
+    // A new source or hint on the same content is a real version: it is how a row gets linked to the
+    // decision behind it, or marked for later.
+    if (sameContent && canonicalJson(source) === canonicalJson(latest.source) && suggest === latest.suggest) {
+      throw new SrsError('no-change', `That is what ${item.id} version ${String(latest.n)} already says, with the same source.`);
     }
-    return withVersion(item, { content, by, at: ctx.env.now().toISOString(), source }, ctx.env.random);
+    return withVersion(item, { content, by, at: ctx.env.now().toISOString(), source, suggest }, ctx.env.random);
   });
   const version = latestVersion<unknown>(written.item);
   return { id: input.id, vid: version.vid, n: version.n };
@@ -191,6 +197,25 @@ export async function revert(ctx: ProjectContext, by: AgentActor, input: { reado
   });
   const version = latestVersion<unknown>(written.item);
   return { id: input.id, vid: version.vid, n: version.n };
+}
+
+// The proposer takes back its own version before anyone ruled on it; the version and the reason stay in
+// the item's history, and the owner can still rule on it later.
+export async function withdraw(
+  ctx: ProjectContext,
+  by: AgentActor,
+  input: { readonly kind: Kind; readonly id: string; readonly vid?: string | undefined; readonly why: string },
+): Promise<{ readonly id: string; readonly vid: string; readonly n: number; readonly rid: string }> {
+  assertNoOwnOp(input.kind, 'withdrawn');
+  const written = await updateItem(ctx, input.kind, input.id, (item) => {
+    const vid = input.vid ?? latestVersion<unknown>(item).vid;
+    const refusal = withdrawRefusal(item, vid, by.session);
+    if (refusal !== null) throw new SrsError('withdraw-refused', `Cannot withdraw ${item.id}: ${refusal}.`, { verb: 'get', args: [item.id] });
+    return withRuling(item, { vid, status: 'Withdrawn', words: input.why, by, at: ctx.env.now().toISOString() }, ctx.env.random);
+  });
+  const ruling = written.item.rulings.at(-1);
+  if (ruling === undefined) throw new Error('a ruling was just appended');
+  return { id: input.id, vid: ruling.vid, n: ruling.n, rid: ruling.rid };
 }
 
 export async function move(

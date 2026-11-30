@@ -16,12 +16,12 @@ export interface Ran {
   readonly stderr: string;
 }
 
-export async function cli(cwd: string, argv: readonly string[], stdin?: string): Promise<Ran> {
+export async function cli(cwd: string, argv: readonly string[], stdin?: string, env: CliIo['env'] = {}): Promise<Ran> {
   let stdout = '';
   let stderr = '';
   const io: CliIo = {
     cwd,
-    env: {},
+    env,
     stdout: { write: (text: string) => (stdout += text) },
     stderr: { write: (text: string) => (stderr += text) },
     ...(stdin === undefined ? {} : { stdin: Readable.from([stdin]) }),

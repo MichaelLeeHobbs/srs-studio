@@ -15,6 +15,7 @@ import { command as revert } from './revert.js';
 import { command as serve } from './serve.js';
 import { command as show } from './show.js';
 import { command as verdict } from './verdict.js';
+import { command as withdraw } from './withdraw.js';
 
 // The one list of commands, in help order. There is deliberately no accept, reject or defer: those are
 // the owner's decisions and happen only in the client (`serve`).
@@ -24,6 +25,7 @@ export const commands: readonly CliCommand[] = [
   edit,
   move,
   revert,
+  withdraw,
   show,
   describe,
   check,

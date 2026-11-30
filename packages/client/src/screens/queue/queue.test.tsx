@@ -68,6 +68,19 @@ describe('review queue', () => {
     expect(within(grid).getAllByRole('checkbox').some((box) => (box as HTMLInputElement).checked)).toBe(false);
   });
 
+  it("shows an agent's suggested Defer on its row and in the detail, filters on it, and leaves the ruling to the owner", async () => {
+    const user = userEvent.setup();
+    open(project([summary({ id: 'ACCT-MSET-01', area: 'ACCT', sub: 'MSET', suggested: 'defer' }), summary({ id: 'ACCT-MSET-02', area: 'ACCT', sub: 'MSET' })]));
+    const grid = await screen.findByRole('grid', { name: 'Waiting in ACCT-MSET' });
+    expect(within(grid).getAllByText('Suggested Defer')).toHaveLength(1);
+    await user.selectOptions(screen.getByLabelText('Agent suggests'), 'defer');
+    expect(within(screen.getByRole('grid', { name: 'Waiting in ACCT-MSET' })).queryByText('ACCT-MSET-02')).toBeNull();
+    grid.focus();
+    await user.keyboard('j');
+    expect(await screen.findByText(/suggests deferring it/)).toBeInTheDocument();
+    expect(within(screen.getByRole('grid', { name: 'Waiting in ACCT-MSET' })).getByText('Suggested Defer')).toBeInTheDocument();
+  });
+
   it('marks the selected row with a, r or d and moves on; the same key again clears the mark', async () => {
     const user = userEvent.setup();
     open(project(items()));

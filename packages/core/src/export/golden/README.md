@@ -4,6 +4,8 @@
 
 ## Purpose
 
+Tidepool Library lends books and tools to its members.
+
 This SRS is the contract agents and people build toward: an accepted requirement is the definition of done for the work that meets it. It is allowed to change, and the owner decides what gets in. This copy was generated from the items in `srs/`, which stay the source of truth.
 
 ## Scope
@@ -20,9 +22,9 @@ This SRS is the contract agents and people build toward: an accepted requirement
 
 ## Reading this export
 
-- **Status** is Proposed, Accepted, Deferred, Rejected or Superseded by the IDs that replaced it. Only the owner moves an item out of Proposed.
+- **Status** is Proposed, Accepted, Deferred, Rejected, Withdrawn or Superseded by the IDs that replaced it. Only the owner accepts, defers or rejects; Withdrawn means the agent that proposed it took it back before anyone ruled.
 - An accepted item shows its contract, the version builders build to. "Accepted v2, v3 pending" means version 3 waits for a decision; its text is in the notes under the table.
-- Version numbers count wording changes only. Rulings and moves are listed in the change log and the client timeline.
+- Version numbers count changes to what an item says or where it came from. Rulings and moves are listed in the change log and the client timeline.
 
 ## Areas
 

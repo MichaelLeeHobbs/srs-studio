@@ -78,6 +78,7 @@ const EXPECTED: readonly (readonly [string, string])[] = [
   ['permission-ungranted', 'srs/permission/comment.pin.json'],
   ['superuser-reason', 'srs/role/root.json'],
   ['limit-reason', 'srs/limit/upload.max-count.json'],
+  ['limit-fixed', 'srs/limit/request.timeout.json'],
   ['pack-unpinned', 'srs/req/PAY/PAY-CARD-08.json'],
   ['applicability-reason', 'srs/req/NOTE/NOTE-MAIL-09.json'],
   ['module-off', 'srs/setting/site.default-locale.json'],
@@ -107,6 +108,16 @@ describe('fixture project', () => {
       expect(Object.keys(finding)).toEqual(expect.arrayContaining(['fix', 'file', 'id', 'kind']));
       if (finding.fix !== null) expect(finding.fix.verb).not.toBe('');
     }
+  });
+});
+
+describe('limit-fixed', () => {
+  it('is silent when a limit with roles that may change it says fixed: false', () => {
+    const files = edited(cleanFiles, 'srs/limit/upload.max-size.json', (value) => {
+      const versions = value.versions as { content: Record<string, unknown> }[];
+      for (const version of versions) version.content.fixed = false;
+    });
+    expect(check(files).filter((finding) => finding.code === 'limit-fixed')).toEqual([]);
   });
 });
 

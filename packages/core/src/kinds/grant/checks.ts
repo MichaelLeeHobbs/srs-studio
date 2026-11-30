@@ -37,7 +37,7 @@ const grantUnexplained: KindCheck<GrantContent> = {
         return [owner === undefined ? `${id} does not exist` : `${id} was renumbered to ${owner.item.id}`];
       }
       const { status } = project.statusOf(requirement.item);
-      return status === 'Rejected' || status === 'Superseded' ? [`${id} is ${status}`] : [];
+      return status === 'Rejected' || status === 'Withdrawn' || status === 'Superseded' ? [`${id} is ${status}`] : [];
     });
     if (broken.length === 0) return [];
     const message = `Grant ${item.id} is explained by ${broken.join('; ')}`;

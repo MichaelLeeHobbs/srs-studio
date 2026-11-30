@@ -1,6 +1,6 @@
 import { formatId, parseId, type IdPattern } from '../config/id-pattern.js';
 import { SrsError } from '../shared/errors.js';
-import { escapeRegex } from '../shared/text.js';
+import { blankCodeSpans, escapeRegex } from '../shared/text.js';
 
 // `area` fills {AREA} or {prefix} (null only for a pattern with neither); `sub` fills {SUB} and may be null.
 export interface IdRequest {
@@ -47,15 +47,20 @@ export function keepIdProblem(pattern: IdPattern, used: Iterable<string>, id: st
   return null;
 }
 
-// The same boundaries findIds uses, so a rewrite changes exactly the citations findIds would report.
+// The same boundaries and code-span rule findIds uses, so a rewrite changes exactly the citations findIds
+// would report and leaves an example ID in backticks alone.
 function citation(id: string): RegExp {
   return new RegExp(`(?<![A-Za-z0-9_-])${escapeRegex(id)}(?![A-Za-z0-9_]|-[A-Za-z0-9])`, 'g');
 }
 
-export function citesId(text: string, id: string): boolean {
-  return citation(id).test(text);
+// Files outside srs/ write IDs in backticks as a matter of style, so a scan for references there counts them.
+export function citesId(text: string, id: string, options: { readonly codeSpans?: 'skip' | 'count' } = {}): boolean {
+  return citation(id).test(options.codeSpans === 'count' ? text : blankCodeSpans(text));
 }
 
 export function replaceCitations(text: string, from: string, to: string): string {
-  return text.replace(citation(from), to);
+  const offsets = [...blankCodeSpans(text).matchAll(citation(from))].map((match) => match.index);
+  let result = text;
+  for (const offset of offsets.reverse()) result = `${result.slice(0, offset)}${to}${result.slice(offset + from.length)}`;
+  return result;
 }

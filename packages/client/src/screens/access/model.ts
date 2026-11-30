@@ -93,7 +93,7 @@ const ANYONE: readonly MatrixColumn[] = [
   { key: 'everyone', holder: { type: 'everyone' }, title: 'Everyone', section: 'anyone', superuser: null },
 ];
 
-const NOT_IN_FORCE: ReadonlySet<ItemStatus> = new Set(['Rejected', 'Superseded']);
+const NOT_IN_FORCE: ReadonlySet<ItemStatus> = new Set(['Rejected', 'Withdrawn', 'Superseded']);
 
 export function buildMatrix({ items, views, findings }: MatrixInput): Matrix {
   const viewsOf = (kind: string) =>

@@ -10,6 +10,8 @@ export const limitContent = z.strictObject({
   unit: z.string().min(1).nullable(),
   range: z.strictObject({ min: z.number().nullable(), max: z.number().nullable() }),
   changeableBy: z.array(roleName),
+  // Nobody can change it while the product runs: a constant that only a code change moves.
+  fixed: z.boolean().optional(),
   // Required by design; limit-reason flags an empty one rather than the schema refusing the file.
   reason: z.string(),
   applicability,

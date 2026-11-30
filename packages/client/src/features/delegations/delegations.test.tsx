@@ -40,7 +40,7 @@ function base(): FakeServer {
   server.respond('/api/orphans', { requests: [] });
   server.respond('/api/delegations', { delegations: [] });
   server.respond('/api/replay', { candidates: [] });
-  server.respond('/api/findings', { findings: [], errors: 0, warnings: 0 });
+  server.respond('/api/findings', { findings: [], errors: 0, warnings: 0, ruled: 0, unaccepted: 0 });
   return server;
 }
 
@@ -128,6 +128,8 @@ describe('delegations view', () => {
       findings: [{ code: 'agent-ruling-uncovered', severity: 'error', message: 'RLT-ROLL-03 was ruled by an agent with no delegation covering it.', fix: null, kind: 'requirement', id: 'RLT-ROLL-03', file: null }],
       errors: 1,
       warnings: 0,
+      ruled: 1,
+      unaccepted: 0,
     });
     server.respond('POST /api/decisions', { results: [{ outcome: 'ok', uid: 'ABCD0001', id: 'RLT-ROLL-01', vid: 'vid00001', n: 1, status: 'Rejected', rid: 'r-9Zz1' }] });
     await openView(server);

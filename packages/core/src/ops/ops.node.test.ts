@@ -105,6 +105,79 @@ describe('propose, edit and move', () => {
     await rejects(project.agent().call('edit', { id, basis: first, content: requirementContent('The site shall do three things.') }), 'stale-basis');
   });
 
+  it('writes a source-only change as a new version, and refuses an edit that changes neither content nor source', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall keep one source.');
+    const content = requirementContent('The site shall keep one source.');
+    const relinked = await project.agent().call('edit', { id, content, source: { decision: '2026-11-01-member-settings' } });
+    expect(relinked.n).toBe(2);
+    expect((await requirement(id)).versions[1]?.source.decision).toBe('2026-11-01-member-settings');
+    await rejects(project.agent().call('edit', { id, content, source: { decision: '2026-11-01-member-settings' } }), 'no-change');
+    await rejects(project.agent().call('edit', { id, content }), 'no-change');
+  });
+
+  it("withdraws a version only for the session that wrote it and only before anyone ruled, and the check accepts it", async () => {
+    project = await testProject();
+    const [mine = '', ruled = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be a duplicate row.', 'The site shall be ruled on first.');
+    await rejects(project.agent('s-other').call('withdraw', { id: mine, why: 'not mine' }), 'withdraw-refused');
+    const withdrawn = await project.agent().call('withdraw', { id: mine, why: 'duplicates ACCT-MSET-02' });
+    expect(withdrawn.n).toBe(1);
+    const item = await requirement(mine);
+    expect(item.rulings[0]).toMatchObject({ status: 'Withdrawn', words: 'duplicates ACCT-MSET-02', by: { role: 'agent', session: 's-agent1' } });
+    expect((await project.agent().call('get', { id: mine, view: 'full' })).status).toBe('Withdrawn');
+    await rejects(project.agent().call('withdraw', { id: mine, why: 'again' }), 'withdraw-refused');
+
+    const vid = (await requirement(ruled)).versions[0]?.vid ?? '';
+    await project.owner().call('rule', { items: [{ id: ruled, vid, status: 'Deferred', seen: null }], words: 'later' });
+    await rejects(project.agent().call('withdraw', { id: ruled, why: 'too late' }), 'withdraw-refused');
+
+    const findings = (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'agent-ruling-uncovered');
+    expect(findings).toEqual([]);
+  });
+
+  it('lets an owner ruling after a withdrawal take effect', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be withdrawn and then accepted.');
+    const withdrawn = await project.agent().call('withdraw', { id, why: 'looked like a duplicate' });
+    const seen = (await requirement(id)).rulings.at(-1)?.rid ?? null;
+    await project.owner().call('rule', { items: [{ id, vid: withdrawn.vid, status: 'Accepted', seen }], words: 'keep it after all' });
+    const view = await project.agent().call('get', { id, view: 'full' });
+    expect(view.status).toBe('Accepted');
+    expect(view.contract?.ruling).toMatchObject({ status: 'Accepted', words: 'keep it after all' });
+    expect((await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'agent-ruling-uncovered')).toEqual([]);
+  });
+
+  it("refuses the owner's rule op a Withdrawn status and flags a withdrawal written as a person or under a delegation", async () => {
+    project = await testProject();
+    const [asPerson = '', underCover = ''] = await proposeIn('ACCT', 'MSET', 'The site shall not be withdrawn by the owner.', 'The site shall not be withdrawn under cover.');
+    const vid = (await requirement(asPerson)).versions[0]?.vid ?? '';
+    await rejects(project.owner().call('rule', { items: [{ id: asPerson, vid, status: 'Withdrawn' as 'Accepted', seen: null }], words: 'gone' }), 'input-invalid');
+    const forge = async (id: string, extra: Record<string, unknown>) => {
+      const item = await requirement(id);
+      const version = item.versions[0];
+      if (version === undefined) throw new Error('no version');
+      const forged = { ...item, rulings: [{ rid: 'r-9Zz8', after: null, vid: version.vid, n: 1, status: 'Withdrawn' as const, at: '2026-11-29T10:00:00.000Z', words: 'gone', ...extra }] };
+      await writeFile(join(project.root, pathFor('requirement', id)), serializeItem(forged as typeof item));
+    };
+    await forge(asPerson, { by: { role: 'human', name: 'owner', channel: 'client', run: 'srv-test' } });
+    await forge(underCover, { by: { role: 'agent', session: 's-agent1', name: 'claude' }, delegation: 'd-0000000x' });
+    const findings = (await project.agent().call('check', { scope: 'all' })).findings;
+    expect(findings.filter((finding) => finding.code === 'withdrawal-not-agent').map((finding) => finding.id)).toEqual([asPerson]);
+    expect(findings.filter((finding) => finding.code === 'agent-ruling-uncovered').map((finding) => finding.id)).toEqual([underCover]);
+  });
+
+  it('flags a hand-written withdrawal of a version another session wrote', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall not be withdrawn by a stranger.');
+    const item = await requirement(id);
+    const version = item.versions[0];
+    if (version === undefined) throw new Error('no version');
+    const forged = { ...item, rulings: [{ rid: 'r-9Zz9', after: null, vid: version.vid, n: 1, status: 'Withdrawn' as const, at: '2026-11-29T10:00:00.000Z', by: { role: 'agent' as const, session: 's-stranger' }, words: 'mine now' }] };
+    await writeFile(join(project.root, pathFor('requirement', id)), serializeItem(forged));
+    const findings = (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'agent-ruling-uncovered');
+    expect(findings.map((finding) => finding.id)).toEqual([id]);
+  });
+
   it('records a move as a placement and leaves the file where it is', async () => {
     project = await testProject();
     const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall move.');

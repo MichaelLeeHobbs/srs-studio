@@ -76,4 +76,12 @@
     background: var(--status-deferred-bg);
     border-block-end: var(--border-width) solid var(--border);
   }
+
+  .queue-hint {
+    margin: 0;
+    padding: var(--space-2) var(--space-6);
+    background: var(--surface-sunken);
+    color: var(--text-muted);
+    border-block-end: var(--border-width) solid var(--border);
+  }
 }

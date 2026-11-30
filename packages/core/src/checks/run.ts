@@ -1,4 +1,5 @@
 import { kindRegistry } from '../kinds/registry.js';
+import { OWN_OP } from '../model/names.js';
 import type { CheckEntry, Finding, KindDef } from '../kinds/types.js';
 import { authorityChecks } from './authority.js';
 import { loadProject, type CheckInput } from './project.js';
@@ -17,7 +18,12 @@ export interface CheckResult {
   readonly findings: readonly Finding[];
   readonly errors: number;
   readonly warnings: number;
+  // Of the checked items the owner rules on, how many there were and how many have nothing accepted yet:
+  // checks that judge accepted wording (decision-uncited, the verdict checks) cannot fire on those.
+  readonly ruled: number;
+  readonly unaccepted: number;
 }
+
 
 const SEVERITY_ORDER = { error: 0, warning: 1 } as const;
 
@@ -63,5 +69,7 @@ export function runChecks(input: CheckInput, options: CheckOptions = {}): CheckR
 
   const kept = findings.filter(keep).sort(compareFindings);
   const errors = kept.filter((finding) => finding.severity === 'error').length;
-  return { findings: kept, errors, warnings: kept.length - errors };
+  const ruled = loaded.active.filter((entry) => isSelected(entry) && OWN_OP[entry.item.kind] === undefined);
+  const unaccepted = ruled.filter((entry) => loaded.project.statusOf(entry.item).contract === null).length;
+  return { findings: kept, errors, warnings: kept.length - errors, ruled: ruled.length, unaccepted };
 }

@@ -49,6 +49,19 @@ function ancestors(ruling: Ruling, byRid: ReadonlyMap<string, Ruling>): Set<stri
   return seen;
 }
 
+// Why `session` may not withdraw version `vid`, or null when it may: only the session that wrote a version,
+// and only while nobody has ruled on it. With `ruling` (a recorded withdrawal), only the rulings that ruling
+// saw count, so a later ruling on the same version does not make the withdrawal wrong after the fact.
+export function withdrawRefusal(item: Pick<Item, 'versions' | 'rulings'>, vid: string, session: string, ruling?: Ruling): string | null {
+  const version = item.versions.find((candidate) => candidate.vid === vid);
+  if (version === undefined) return `there is no version ${vid}`;
+  if (version.by.role !== 'agent' || version.by.session !== session) return `only the agent session that wrote version ${String(version.n)} can withdraw it`;
+  const seen = ruling === undefined ? new Set(item.rulings.map((candidate) => candidate.rid)) : ancestors(ruling, new Map(item.rulings.map((candidate) => [candidate.rid, candidate])));
+  const ruled = item.rulings.find((candidate) => candidate.vid === vid && seen.has(candidate.rid));
+  if (ruled !== undefined) return `version ${String(version.n)} already has a ruling (${ruled.status}); ask the owner instead`;
+  return null;
+}
+
 export function isConcurrent(a: Ruling, b: Ruling, rulings: readonly Ruling[]): boolean {
   const byRid = new Map(rulings.map((ruling) => [ruling.rid, ruling]));
   return !ancestors(a, byRid).has(b.rid) && !ancestors(b, byRid).has(a.rid);
@@ -139,11 +152,15 @@ export function deriveStatus<C>(
   supersededBy: readonly string[] = [],
 ): DerivedStatus<C> {
   const current = contract(item);
-  const latest = standingRulings(item).get(latestVersion(item).vid)?.status ?? null;
+  const standing = standingRulings(item);
+  // A withdrawn version is the proposer's draft taken back: the item reads as its newest version that is
+  // not withdrawn, so withdrawing v2 never hides the owner's ruling on v1.
+  const shown = [...item.versions].reverse().find((version) => standing.get(version.vid)?.status !== 'Withdrawn') ?? latestVersion(item);
+  const latest = standing.get(shown.vid)?.status ?? null;
   let status: ItemStatus;
   if (supersededBy.length > 0) status = 'Superseded';
   else if (current !== null) status = 'Accepted';
-  else if (latest === 'Rejected' || latest === 'Deferred') status = latest;
+  else if (latest === 'Rejected' || latest === 'Deferred' || latest === 'Withdrawn') status = latest;
   else status = 'Proposed';
   return { status, contract: current, pending: pending(item), supersededBy, latestRuling: latest };
 }

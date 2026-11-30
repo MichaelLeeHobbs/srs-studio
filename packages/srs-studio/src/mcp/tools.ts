@@ -11,6 +11,7 @@ export const MCP_TOOLS = [
   'propose',
   'edit',
   'move',
+  'withdraw',
   'check',
   'describe',
   'delegate',

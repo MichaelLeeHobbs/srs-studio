@@ -88,6 +88,16 @@ describe('derived status', () => {
     expect(deriveStatus(subject).status).toBe('Proposed');
   });
 
+  it("reads past a withdrawn newest version, so withdrawing v2 never hides the owner's ruling on v1", () => {
+    const withdrawn = (rid: string, after: string | null): Ruling => ({ ...ruling(rid, 2, 'Withdrawn', after, '2026-11-29T12:00:00Z'), by: agent });
+    expect(deriveStatus(item(2, [ruling('r-0001', 1, 'Deferred', null, '2026-11-29T11:00:00Z'), withdrawn('r-0002', 'r-0001')])).status).toBe('Deferred');
+    expect(deriveStatus(item(2, [ruling('r-0001', 1, 'Rejected', null, '2026-11-29T11:00:00Z'), withdrawn('r-0002', 'r-0001')])).status).toBe('Rejected');
+    const unruled = deriveStatus(item(2, [withdrawn('r-0002', null)]));
+    expect(unruled.status).toBe('Proposed');
+    expect(unruled.pending.map((v) => v.n)).toEqual([1]);
+    expect(deriveStatus(item(1, [{ ...withdrawn('r-0001', null), vid: 'vvvvvvv1', n: 1 }])).status).toBe('Withdrawn');
+  });
+
   it('is Rejected when the newest version is rejected and nothing is accepted', () => {
     const subject = item(1, [ruling('r-0001', 1, 'Rejected', null, '2026-11-29T11:00:00Z')]);
     expect(deriveStatus(subject).status).toBe('Rejected');

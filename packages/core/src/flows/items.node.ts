@@ -1,7 +1,7 @@
 import { itemSchema, type AnyItem } from '../kinds/registry.js';
 import { newRid, newVid, type RandomSource } from '../model/identifiers.js';
 import type { Kind, RulingStatus } from '../model/names.js';
-import type { Actor, Item, Ruling, Source, Version } from '../model/schema.js';
+import type { Actor, Item, Ruling, Source, Suggest, Version } from '../model/schema.js';
 import { latestVersion, orderRulings } from '../model/status.js';
 import { canonicalJson } from '../shared/canonical.js';
 import { SrsError } from '../shared/errors.js';
@@ -128,6 +128,7 @@ export interface VersionDraft {
   readonly source?: Source | undefined;
   // The version this one was edited from; defaults to the newest.
   readonly basis?: string | undefined;
+  readonly suggest?: Suggest | undefined;
 }
 
 export function buildVersion(item: Pick<Item, 'id' | 'versions'>, draft: VersionDraft, random: RandomSource): Version {
@@ -144,6 +145,7 @@ export function buildVersion(item: Pick<Item, 'id' | 'versions'>, draft: Version
     by: draft.by,
     content: draft.content,
     source: draft.source ?? EMPTY_SOURCE,
+    ...(draft.suggest === undefined ? {} : { suggest: draft.suggest }),
   };
 }
 

@@ -8,20 +8,20 @@ import { assertMarkdownDir, DEFAULT_MARKDOWN_DIR } from '../export/out-dir.js';
 import { exportMarkdown } from '../export/markdown.js';
 import { checkProject } from '../flows/check.node.js';
 import { createDelegation, revokeDelegation } from '../flows/delegation.node.js';
-import { initProject } from '../flows/init.node.js';
+import { DEFAULT_AREA_CONTENT, initProject } from '../flows/init.node.js';
 import { getItem, MAX_PAGE, search } from '../flows/read.node.js';
 import { applyAnswer, createRequest, listRequests, readRequest, requestStatus } from '../flows/requests.node.js';
 import { ruleUnderDelegation } from '../flows/rulings.node.js';
 import { recordVerdict } from '../flows/verdict.node.js';
-import { assertNoOwnOp, edit, move, propose, revert } from '../flows/write.node.js';
+import { assertNoOwnOp, edit, move, propose, revert, withdraw } from '../flows/write.node.js';
 import { renumber } from '../ids/renumber.node.js';
 import { DELEGATED_ACTIONS, delegationScopeSchema, type DelegatedAction } from '../kinds/delegation/index.js';
 import { enabledKinds } from '../kinds/registry.js';
 import { VERDICT_RESULTS } from '../kinds/verdict/index.js';
 import { ITEM_STATUSES } from '../model/names.js';
-import { areaCodeSchema, kindSchema, sourceSchema, vidSchema } from '../model/schema.js';
+import { areaCodeSchema, kindSchema, sourceSchema, suggestSchema, vidSchema } from '../model/schema.js';
 import { latestVersion } from '../model/status.js';
-import { fmt } from '../store/items.node.js';
+import { fmt, readItem } from '../store/items.node.js';
 import { mergeItems } from '../store/merge-items.node.js';
 import { repair } from '../store/repair.node.js';
 import { agentActor, type AgentCaller } from './caller.js';
@@ -125,6 +125,7 @@ export const agentWriteOps = {
             sub: areaCodeSchema.nullable().optional(),
             content,
             source: partialSource,
+            suggest: suggestSchema.optional(),
           }),
         )
         .min(1)
@@ -135,9 +136,10 @@ export const agentWriteOps = {
   }),
   edit: writeOp('write', {
     name: 'edit',
-    summary: 'Write a new version of an item (full content). basis: the version you edited from.',
+    summary:
+      'Write a new version of an item (full content). basis: the version you edited from. A new source or suggest alone on the same content also makes a version; suggest null takes the hint away.',
     args: ['id'],
-    input: z.strictObject({ kind: requirementKind, id, content, basis: vidSchema.optional(), source: partialSource }),
+    input: z.strictObject({ kind: requirementKind, id, content, basis: vidSchema.optional(), source: partialSource, suggest: suggestSchema.nullable().optional() }),
     run: async (ctx, input) => edit(await ctx.project(), await actorFor(ctx), input),
   }),
   move: writeOp('write', {
@@ -153,6 +155,14 @@ export const agentWriteOps = {
     args: ['id', 'to'],
     input: z.strictObject({ kind: requirementKind, id, to: vidSchema }),
     run: async (ctx, input) => revert(await ctx.project(), await actorFor(ctx), input),
+  }),
+  withdraw: writeOp('write', {
+    name: 'withdraw',
+    summary:
+      'Take back a version this session proposed, before anyone ruled on it (default: the newest version). why: the reason, kept in the history. Not a ruling on the SRS: the owner can still rule on it.',
+    args: ['id'],
+    input: z.strictObject({ kind: requirementKind, id, vid: vidSchema.optional(), why: z.string().min(1) }),
+    run: async (ctx, input) => withdraw(await ctx.project(), await actorFor(ctx), input),
   }),
   delegate: writeOp('write', {
     name: 'delegate',
@@ -209,10 +219,17 @@ export const agentWriteOps = {
   }),
   init: writeOp('write', {
     name: 'init',
-    summary: 'Start an srs-studio project here: config, srs/, .gitattributes and ignores. No questions; works without git.',
+    summary:
+      'Start an srs-studio project here: config, srs/, .gitattributes and ignores, and a proposed area item for the default area. No questions; works without git.',
     args: [],
     input: z.strictObject({}),
-    run: (ctx) => initProject(ctx.root, ctx.env),
+    run: async (ctx) => {
+      const result = await initProject(ctx.root, ctx.env);
+      const project = await ctx.project();
+      if ((await readItem(ctx.root, 'area', project.config.defaultArea)) !== null) return result;
+      const [area] = await propose(project, await actorFor(ctx), [{ kind: 'area', id: project.config.defaultArea, content: DEFAULT_AREA_CONTENT }], { keepId: false });
+      return { ...result, written: [...result.written, ...(area === undefined ? [] : [area.path])] };
+    },
   }),
   fmt: writeOp('write', {
     name: 'fmt',

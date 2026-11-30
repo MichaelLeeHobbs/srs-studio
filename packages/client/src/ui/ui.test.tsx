@@ -19,6 +19,13 @@ describe('StatusBadge', () => {
     expect(badge.dataset['status']).toBe('accepted');
     expect(badge.querySelector('[aria-hidden="true"]')?.textContent).toBe('✓︎');
   });
+
+  it('shows Withdrawn with its own glyph, as text, never a colour emoji', () => {
+    render(<StatusBadge status="Withdrawn" />);
+    const badge = screen.getByText('Withdrawn');
+    expect(badge.dataset['status']).toBe('withdrawn');
+    expect(badge.querySelector('[aria-hidden="true"]')?.textContent).toBe('⊘︎');
+  });
 });
 
 describe('WeightyButton', () => {
