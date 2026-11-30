@@ -1,0 +1,10 @@
+/*
+ * Global base rules, loaded after tokens.css. In a layer, and through :where(), so any component
+ * rule wins without !important (a list row insets its ring, for example).
+ */
+@layer base {
+  :where(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
