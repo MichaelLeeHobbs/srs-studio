@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>srs-studio visual language preview</title>
+<link rel="stylesheet" href="../../packages/client/src/styles/tokens.css">
+<style>
+@layer preview {
+  html { background: var(--surface-sunken); }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--text);
+    background: var(--surface-sunken);
+  }
+  .page-head { padding: var(--space-4) var(--space-6); }
+  .page-head h1 { font-size: var(--text-xl); margin: 0 0 var(--space-1); line-height: var(--leading-tight); }
+  .page-head p { margin: 0; color: var(--text-muted); max-inline-size: 70ch; }
+
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 38rem), 1fr));
+  }
+  .theme { padding: var(--space-6); color: var(--text); background: var(--surface-sunken); }
+  .theme-light { color-scheme: light; }
+  .theme-dark { color-scheme: dark; }
+  .theme > h2 { font-size: var(--text-lg); margin: 0 0 var(--space-4); }
+
+  section { margin-block-end: var(--space-8); }
+  h3 {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin: 0 0 var(--space-2);
+  }
+  .card {
+    background: var(--surface);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-2);
+    padding: var(--space-3) var(--space-4);
+  }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .stack > * + * { margin-block-start: var(--space-2); }
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    clip-path: inset(50%);
+    block-size: 1px;
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+  .token { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
+
+  .type-xl { font-size: var(--text-xl); font-weight: var(--weight-strong); line-height: var(--leading-tight); }
+  .type-lg { font-size: var(--text-lg); font-weight: var(--weight-strong); line-height: var(--leading-tight); }
+  .type-md { font-size: var(--text-md); }
+  .type-sm { font-size: var(--text-sm); }
+  .type-xs { font-size: var(--text-xs); color: var(--text-muted); }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  .space-bar { block-size: var(--space-2); background: var(--accent); border-radius: var(--radius-1); }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--space-2); }
+  .swatch {
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-2);
+    padding: var(--space-2);
+    min-block-size: 3rem;
+  }
+
+  kbd {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 0 var(--space-1);
+    border: var(--border-width) solid var(--border-strong);
+    border-block-end-width: 2px;
+    border-radius: var(--radius-1);
+    background: var(--surface-raised);
+    color: var(--text);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-1);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    line-height: 1.25rem;
+    white-space: nowrap;
+  }
+  .badge-glyph { font-size: 0.875rem; line-height: 1; font-variant-emoji: text; }
+  .badge[data-status="proposed"] { color: var(--status-proposed-fg); background: var(--status-proposed-bg); }
+  .badge[data-status="accepted"] { color: var(--status-accepted-fg); background: var(--status-accepted-bg); }
+  .badge[data-status="deferred"] { color: var(--status-deferred-fg); background: var(--status-deferred-bg); }
+  .badge[data-status="rejected"] { color: var(--status-rejected-fg); background: var(--status-rejected-bg); }
+  .badge[data-status="superseded"] { color: var(--status-superseded-fg); background: var(--status-superseded-bg); }
+
+  :where(a, button, input, [tabindex]):is(:focus-visible, .is-focus) {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .id-link {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    border-radius: var(--radius-1);
+  }
+  .id-link:is(:hover, .is-hover) { text-decoration-thickness: 2px; }
+  .pending-note { color: var(--text-muted); font-size: var(--text-xs); }
+
+  .diff { font-size: var(--text-md); line-height: 1.7; max-inline-size: 70ch; }
+  .diff ins, .diff del { border-radius: var(--radius-1); padding: 0 2px; }
+  .diff ins { color: var(--diff-ins-fg); background: var(--diff-ins-bg); text-decoration: underline; text-decoration-thickness: 2px; }
+  .diff del { color: var(--diff-del-fg); background: var(--diff-del-bg); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .diff ins::before { content: "+"; content: "+" / "inserted: "; font-weight: var(--weight-strong); }
+  .diff del::before { content: "\2212"; content: "\2212" / "deleted: "; font-weight: var(--weight-strong); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-block-start: var(--border-width) solid var(--border);
+  }
+  .timeline li:first-child { border-block-start: none; }
+  .timeline .when { color: var(--text-muted); font-size: var(--text-xs); white-space: nowrap; }
+  .timeline .what { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; }
+  .timeline .words { color: var(--text); font-style: italic; }
+  .timeline .contract-marker { font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--status-accepted-fg); }
+
+  .list { inline-size: 100%; table-layout: fixed; border-collapse: collapse; background: var(--surface); font-size: var(--text-sm); }
+  .list .col-id { inline-size: 8rem; }
+  .list .col-status { inline-size: 7.5rem; }
+  .list .col-pri { inline-size: 2.5rem; }
+  .list .col-state { inline-size: 6.5rem; }
+  .list th {
+    text-align: start;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    color: var(--text-muted);
+    padding: 0 var(--space-2);
+    block-size: var(--row-height);
+    border-block-end: var(--border-width) solid var(--border-strong);
+  }
+  .list td {
+    padding: 0 var(--space-2);
+    block-size: var(--row-height);
+    border-block-end: var(--border-width) solid var(--border);
+    white-space: nowrap;
+  }
+  .list td { overflow: hidden; text-overflow: ellipsis; }
+  .list tbody tr:is(:hover, .is-hover) { background: var(--row-hover); }
+  .list tbody tr[aria-selected="true"] { background: var(--row-selected); }
+  .list tbody tr[aria-selected="true"] > td:first-child {
+    border-inline-start: var(--row-selected-edge-width) solid var(--accent);
+  }
+  .list tbody tr > td:first-child { border-inline-start: var(--row-selected-edge-width) solid transparent; }
+  .list tbody tr:is(:focus-visible, .is-focus) {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  .state-label { font-size: var(--text-xs); color: var(--text-muted); }
+
+  button {
+    font: inherit;
+    min-block-size: var(--control-height);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-2);
+    border: var(--border-width) solid var(--border-strong);
+    background: var(--surface-raised);
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: var(--row-hover); }
+  button.weighty {
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  button.weighty:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  button.weighty.danger { border-color: var(--danger); background: var(--danger); color: var(--on-danger); }
+  button.weighty.danger:hover:not(:disabled) { background: var(--danger-hover); border-color: var(--danger-hover); }
+  button:disabled { cursor: not-allowed; opacity: 1; color: var(--text-muted); background: var(--surface-sunken); border-color: var(--border-strong); }
+  button.quiet { border-color: transparent; background: transparent; font-size: var(--text-lg); line-height: 1; }
+
+  input[type="text"] {
+    font: inherit;
+    min-block-size: var(--control-height);
+    padding: 0 var(--space-2);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-2);
+    background: var(--surface);
+    color: var(--text);
+    inline-size: 6rem;
+  }
+
+  .overlay-stage {
+    position: relative;
+    background: var(--backdrop);
+    border-radius: var(--radius-2);
+    padding: var(--space-6);
+    display: grid;
+    place-items: center;
+  }
+  .dialog, .drawer, .toast {
+    background: var(--surface-raised);
+    color: var(--text);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-3);
+    box-shadow: var(--shadow-raised);
+  }
+  .dialog { inline-size: var(--dialog-width); padding: var(--space-4); }
+  .dialog h4, .drawer h4 { margin: 0 0 var(--space-2); font-size: var(--text-lg); line-height: var(--leading-tight); }
+  .dialog p { margin: 0 0 var(--space-3); }
+  .actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-block-start: var(--space-4); }
+
+  .toast {
+    inline-size: var(--toast-width);
+    padding: var(--space-3);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2);
+    border-inline-start: 4px solid var(--accent);
+  }
+  .toast p { margin: 0; }
+
+  .drawer-stage { justify-items: end; padding: 0; overflow: hidden; }
+  .drawer {
+    inline-size: min(26rem, 100%);
+    border-radius: var(--radius-3) 0 0 var(--radius-3);
+    padding: var(--space-4);
+  }
+  .drawer ul { list-style: none; padding: 0; margin: 0; }
+  .drawer li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    border-block-start: var(--border-width) solid var(--border);
+  }
+  .drawer .warn { font-size: var(--text-xs); color: var(--status-deferred-fg); }
+}
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>srs-studio visual language</h1>
+  <p>Every specimen below uses only the tokens in <code>packages/client/src/styles/tokens.css</code>. Light and dark render side by side from the same tokens. Hover, selected and focus states are drawn in place so they can be judged without a pointer; Tab through the page to see the real focus ring.</p>
+</header>
+
+<main class="themes">
+  <template id="specimens">
+    <section>
+      <h3>Type scale</h3>
+      <div class="card stack">
+        <div class="type-xl">Page title <span class="token">--text-xl 22px</span></div>
+        <div class="type-lg">Pane heading <span class="token">--text-lg 18px</span></div>
+        <div class="type-md">The site shall have one Settings page for a signed-in member. <span class="token">--text-md 15px, requirement text</span></div>
+        <div class="type-sm">Table rows, controls and body text. <span class="token">--text-sm 13px</span></div>
+        <div class="type-xs">Labels, column heads, timestamps. <span class="token">--text-xs 12px</span></div>
+        <div class="mono">ACCT-MSET-01 &middot; Version 3 &middot; k3P9x2Qa <span class="token">--font-mono, IDs and versions</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Spacing (4px grid)</h3>
+      <div class="card stack">
+        <div class="row"><span class="token" style="inline-size:6rem">--space-1</span><div class="space-bar" style="inline-size:var(--space-1)"></div></div>
+        <div class="row"><span class="token" style="inline-size:6rem">--space-2</span><div class="space-bar" style="inline-size:var(--space-2)"></div></div>
+        <div class="row"><span class="token" style="inline-size:6rem">--space-3</span><div class="space-bar" style="inline-size:var(--space-3)"></div></div>
+        <div class="row"><span class="token" style="inline-size:6rem">--space-4</span><div class="space-bar" style="inline-size:var(--space-4)"></div></div>
+        <div class="row"><span class="token" style="inline-size:6rem">--space-6</span><div class="space-bar" style="inline-size:var(--space-6)"></div></div>
+        <div class="row"><span class="token" style="inline-size:6rem">--space-8</span><div class="space-bar" style="inline-size:var(--space-8)"></div></div>
+        <div class="row"><span class="token" style="inline-size:6rem">--space-12</span><div class="space-bar" style="inline-size:var(--space-12)"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Surfaces and accent</h3>
+      <div class="swatches">
+        <div class="swatch" style="background:var(--surface)"><span class="token">--surface</span></div>
+        <div class="swatch" style="background:var(--surface-sunken)"><span class="token">--surface-sunken</span></div>
+        <div class="swatch" style="background:var(--surface-raised)"><span class="token">--surface-raised</span></div>
+        <div class="swatch" style="background:var(--row-hover)"><span class="token">--row-hover</span></div>
+        <div class="swatch" style="background:var(--row-selected)"><span class="token">--row-selected</span></div>
+        <div class="swatch" style="background:var(--accent);color:var(--on-accent)">--accent</div>
+        <div class="swatch" style="background:var(--danger);color:var(--on-danger)">--danger</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Status badge</h3>
+      <div class="card row">
+        <span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;</span>Proposed</span>
+        <span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;</span>Accepted</span>
+        <span class="badge" data-status="deferred"><span class="badge-glyph" aria-hidden="true">&#8214;</span>Deferred</span>
+        <span class="badge" data-status="rejected"><span class="badge-glyph" aria-hidden="true">&#10005;</span>Rejected</span>
+        <span class="badge" data-status="superseded"><span class="badge-glyph" aria-hidden="true">&#8618;</span>Superseded</span>
+      </div>
+    </section>
+
+    <section>
+      <h3>ID link</h3>
+      <div class="card row">
+        <a class="id-link" href="#ACCT-MSET-01">ACCT-MSET-01</a>
+        <span class="state-label">rest</span>
+        <a class="id-link is-hover" href="#ACCT-MSET-02">ACCT-MSET-02</a>
+        <span class="state-label">hover</span>
+        <a class="id-link is-focus" href="#ACCT-MSET-03">ACCT-MSET-03</a>
+        <span class="state-label">focus</span>
+        <span><a class="id-link" href="#ACCT-MSET-04">ACCT-MSET-04</a> <span class="pending-note">(pending)</span></span>
+        <span class="state-label">cited item not yet accepted</span>
+      </div>
+    </section>
+
+    <section>
+      <h3>Diff view (Version 1 to Version 2)</h3>
+      <div class="card diff">
+        The site shall have one Settings page for a signed-in member, linked from the <del>navigation</del> <ins>avatar menu</ins> on every page they see.
+      </div>
+    </section>
+
+    <section>
+      <h3>Version timeline</h3>
+      <div class="card">
+        <ol class="timeline">
+          <li><span class="when mono">Nov 29 14:02</span><span class="what"><strong>Version 1</strong> proposed by agent claude <span class="mono token">debate-accounts</span></span></li>
+          <li><span class="when mono">Nov 29 15:40</span><span class="what"><strong>Version 2</strong> edited by owner</span></li>
+          <li><span class="when mono">Nov 29 15:40</span><span class="what"><span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;</span>Accepted</span> Version 2 <span class="words">&ldquo;yes, avatar menu&rdquo;</span> <span class="contract-marker">what builders build to</span></span></li>
+          <li><span class="when mono">Nov 30 09:12</span><span class="what"><strong>Moved</strong> from ACCT-PROF to ACCT-MSET</span></li>
+          <li><span class="when mono">Nov 30 10:05</span><span class="what"><strong>Version 3</strong> proposed, waiting <span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;</span>Proposed</span></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h3>List rows</h3>
+      <table class="list">
+        <colgroup><col class="col-id"><col class="col-status"><col class="col-pri"><col><col class="col-state"></colgroup>
+        <thead><tr><th scope="col">ID</th><th scope="col">Status</th><th scope="col">Pri</th><th scope="col">Text</th><th scope="col"><span class="visually-hidden">State</span></th></tr></thead>
+        <tbody>
+          <tr><td class="mono">ACCT-MSET-01</td><td><span class="badge" data-status="accepted"><span class="badge-glyph" aria-hidden="true">&#10003;</span>Accepted</span></td><td class="mono">P2</td><td class="text">The site shall have one Settings page for a signed-in member.</td><td class="state-label">rest</td></tr>
+          <tr class="is-hover"><td class="mono">ACCT-MSET-02</td><td><span class="badge" data-status="proposed"><span class="badge-glyph" aria-hidden="true">&#9675;</span>Proposed</span></td><td class="mono">P1</td><td class="text">The Settings page shall let a member change their display name.</td><td class="state-label">hover</td></tr>
+          <tr aria-selected="true"><td class="mono">ACCT-MSET-03</td><td><span class="badge" data-status="deferred"><span class="badge-glyph" aria-hidden="true">&#8214;</span>Deferred</span></td><td class="mono">P3</td><td class="text">The Settings page should show the date the account was created.</td><td class="state-label">selected</td></tr>
+          <tr aria-selected="true" class="is-focus" tabindex="-1"><td class="mono">ACCT-MSET-04</td><td><span class="badge" data-status="rejected"><span class="badge-glyph" aria-hidden="true">&#10005;</span>Rejected</span></td><td class="mono">P2</td><td class="text">The Settings page shall play a sound on save.</td><td class="state-label">selected + focus</td></tr>
+          <tr><td class="mono">ACCT-MSET-05</td><td><span class="badge" data-status="superseded"><span class="badge-glyph" aria-hidden="true">&#8618;</span>Superseded</span></td><td class="mono">P2</td><td class="text">Members may edit their profile from the navigation.</td><td class="state-label">rest</td></tr>
+        </tbody>
+      </table>
+      <p class="type-xs">Keys: <kbd>j</kbd> <kbd>k</kbd> move, <kbd>x</kbd> tick, <kbd>a</kbd> accept, <kbd>r</kbd> reject, <kbd>d</kbd> defer.</p>
+    </section>
+
+    <section>
+      <h3>Weighty actions (always labelled with their count)</h3>
+      <div class="card row">
+        <button class="weighty" type="button">Submit 57 answers</button>
+        <button class="weighty" type="button">Accept 23</button>
+        <button class="weighty danger" type="button">Reject 12</button>
+        <button class="weighty danger" type="button">Revoke delegation</button>
+        <button class="weighty" type="button" disabled>Approve 0</button>
+        <button class="weighty is-focus" type="button">Approve 5</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>Confirm dialog</h3>
+      <div class="overlay-stage">
+        <div class="dialog" role="dialog" aria-label="Confirm bulk reject">
+          <h4>Reject 12 requirements?</h4>
+          <p>Each gets a Rejected ruling on its current version, with your words. Type the count to confirm.</p>
+          <div class="row"><input type="text" value="12" aria-label="Type 12 to confirm"> <span class="type-xs">matches 12</span></div>
+          <div class="actions"><button type="button">Cancel</button><button class="weighty danger" type="button">Reject 12</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Toast</h3>
+      <div class="overlay-stage" style="background:var(--surface-sunken)">
+        <div class="toast" role="status">
+          <p><strong>Agent asks you to accept 6 rows</strong><br><span class="type-xs">RLT-ROLL on branch debate-roll</span></p>
+          <div class="row"><button type="button">Open</button><button class="quiet" type="button" aria-label="Close">&times;</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Drawer</h3>
+      <div class="overlay-stage drawer-stage">
+        <div class="drawer" role="dialog" aria-label="Accept request">
+          <h4>Accept request: 3 rows</h4>
+          <ul>
+            <li><input type="checkbox" checked aria-label="Approve RLT-ROLL-01"><span><span class="mono">RLT-ROLL-01</span> Version 1</span></li>
+            <li><input type="checkbox" checked aria-label="Approve RLT-ROLL-02"><span><span class="mono">RLT-ROLL-02</span> Version 2</span></li>
+            <li><input type="checkbox" aria-label="Approve RLT-ROLL-03"><span><span class="mono">RLT-ROLL-03</span> Version 1 <span class="warn">cites ACCT-MSET-04, still pending</span></span></li>
+          </ul>
+          <div class="actions"><button type="button">Cancel</button><button class="weighty" type="button">Approve 2</button></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <div class="theme theme-light" data-specimens><h2>Light</h2></div>
+  <div class="theme theme-dark" data-specimens><h2>Dark</h2></div>
+</main>
+<script>
+  for (const host of document.querySelectorAll('[data-specimens]')) {
+    host.append(document.getElementById('specimens').content.cloneNode(true));
+  }
+</script>
+</body>
+</html>
