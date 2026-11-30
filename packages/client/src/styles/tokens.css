@@ -1,0 +1,356 @@
+/*
+ * srs-studio design tokens. The reference is docs/design/visual-language.md;
+ * tokens.test.ts proves every colour pair it lists meets WCAG 2.2 AA in both themes.
+ *
+ * Each colour has a raw `-light` and `-dark` value. The semantic token picks one with
+ * light-dark() so it follows `color-scheme` on any element; the prefers-color-scheme block is
+ * the fallback for browsers without light-dark() (Baseline 2024).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw colour values: components use the semantic tokens further down, never these. */
+  --surface-light: #ffffff;
+  --surface-dark: #16191d;
+  --surface-sunken-light: #f3f4f6;
+  --surface-sunken-dark: #0f1114;
+  --surface-raised-light: #ffffff;
+  --surface-raised-dark: #20242a;
+  --row-hover-light: #eceff3;
+  --row-hover-dark: #262b32;
+  --row-selected-light: #dce6f6;
+  --row-selected-dark: #1c3253;
+
+  --text-light: #1b1f24;
+  --text-dark: #e6e8eb;
+  --text-muted-light: #555e68;
+  --text-muted-dark: #9da6b0;
+
+  --border-light: #d6dbe1;
+  --border-dark: #31363e;
+  --border-strong-light: #6c7580;
+  --border-strong-dark: #7f8893;
+
+  --accent-light: #0a58ca;
+  --accent-dark: #85b6ff;
+  --accent-hover-light: #0847a6;
+  --accent-hover-dark: #a9cbff;
+  --on-accent-light: #ffffff;
+  --on-accent-dark: #0d1a2e;
+  --accent-text-light: #0a58ca;
+  --accent-text-dark: #85b6ff;
+  --focus-ring-light: #0a58ca;
+  --focus-ring-dark: #85b6ff;
+
+  --danger-light: #b42318;
+  --danger-dark: #ff8f85;
+  --danger-hover-light: #921b12;
+  --danger-hover-dark: #ffaea6;
+  --on-danger-light: #ffffff;
+  --on-danger-dark: #2a0b08;
+
+  --status-proposed-fg-light: #5f35b0;
+  --status-proposed-fg-dark: #c7aaff;
+  --status-proposed-bg-light: #f1ecfb;
+  --status-proposed-bg-dark: #2a2142;
+  --status-accepted-fg-light: #116329;
+  --status-accepted-fg-dark: #72de8f;
+  --status-accepted-bg-light: #e3f4e7;
+  --status-accepted-bg-dark: #142e1c;
+  --status-deferred-fg-light: #844700;
+  --status-deferred-fg-dark: #eeb45c;
+  --status-deferred-bg-light: #fcf0d9;
+  --status-deferred-bg-dark: #33260f;
+  --status-rejected-fg-light: #a51d14;
+  --status-rejected-fg-dark: #ff9a90;
+  --status-rejected-bg-light: #fdebe9;
+  --status-rejected-bg-dark: #3b1a17;
+  --status-superseded-fg-light: #535b64;
+  --status-superseded-fg-dark: #a8b1bb;
+  --status-superseded-bg-light: #eceef1;
+  --status-superseded-bg-dark: #282d33;
+
+  --diff-ins-fg-light: #0e4f21;
+  --diff-ins-fg-dark: #aaf0bc;
+  --diff-ins-bg-light: #d8f7df;
+  --diff-ins-bg-dark: #14391f;
+  --diff-del-fg-light: #7d0a1d;
+  --diff-del-fg-dark: #ffb8b2;
+  --diff-del-bg-light: #ffe9e7;
+  --diff-del-bg-dark: #46191c;
+
+  --backdrop-light: rgb(15 17 20 / 0.45);
+  --backdrop-dark: rgb(0 0 0 / 0.6);
+  --shadow-color-light: rgb(15 17 20 / 0.16);
+  --shadow-color-dark: rgb(0 0 0 / 0.5);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --weight-regular: 400;
+  --weight-strong: 600;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 8px;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --row-height: 1.75rem;
+  --edge-bar-width: 3px;
+  --control-height: 2rem;
+  --drawer-width: min(40rem, 90vw);
+  --dialog-width: min(30rem, 90vw);
+  --toast-width: min(24rem, 90vw);
+
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Light values first so a browser with neither light-dark() nor a dark preference still works. */
+  --surface: var(--surface-light);
+  --surface-sunken: var(--surface-sunken-light);
+  --surface-raised: var(--surface-raised-light);
+  --row-hover: var(--row-hover-light);
+  --row-selected: var(--row-selected-light);
+  --text: var(--text-light);
+  --text-muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --on-accent: var(--on-accent-light);
+  --accent-text: var(--accent-text-light);
+  --focus-ring: var(--focus-ring-light);
+  --danger: var(--danger-light);
+  --danger-hover: var(--danger-hover-light);
+  --on-danger: var(--on-danger-light);
+  --status-proposed-fg: var(--status-proposed-fg-light);
+  --status-proposed-bg: var(--status-proposed-bg-light);
+  --status-accepted-fg: var(--status-accepted-fg-light);
+  --status-accepted-bg: var(--status-accepted-bg-light);
+  --status-deferred-fg: var(--status-deferred-fg-light);
+  --status-deferred-bg: var(--status-deferred-bg-light);
+  --status-rejected-fg: var(--status-rejected-fg-light);
+  --status-rejected-bg: var(--status-rejected-bg-light);
+  --status-superseded-fg: var(--status-superseded-fg-light);
+  --status-superseded-bg: var(--status-superseded-bg-light);
+  --diff-ins-fg: var(--diff-ins-fg-light);
+  --diff-ins-bg: var(--diff-ins-bg-light);
+  --diff-del-fg: var(--diff-del-fg-light);
+  --diff-del-bg: var(--diff-del-bg-light);
+  --backdrop: var(--backdrop-light);
+  --shadow-color: var(--shadow-color-light);
+  --shadow-raised: 0 1px 2px var(--shadow-color), 0 8px 24px var(--shadow-color);
+
+  accent-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: var(--surface-dark);
+    --surface-sunken: var(--surface-sunken-dark);
+    --surface-raised: var(--surface-raised-dark);
+    --row-hover: var(--row-hover-dark);
+    --row-selected: var(--row-selected-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --on-accent: var(--on-accent-dark);
+    --accent-text: var(--accent-text-dark);
+    --focus-ring: var(--focus-ring-dark);
+    --danger: var(--danger-dark);
+    --danger-hover: var(--danger-hover-dark);
+    --on-danger: var(--on-danger-dark);
+    --status-proposed-fg: var(--status-proposed-fg-dark);
+    --status-proposed-bg: var(--status-proposed-bg-dark);
+    --status-accepted-fg: var(--status-accepted-fg-dark);
+    --status-accepted-bg: var(--status-accepted-bg-dark);
+    --status-deferred-fg: var(--status-deferred-fg-dark);
+    --status-deferred-bg: var(--status-deferred-bg-dark);
+    --status-rejected-fg: var(--status-rejected-fg-dark);
+    --status-rejected-bg: var(--status-rejected-bg-dark);
+    --status-superseded-fg: var(--status-superseded-fg-dark);
+    --status-superseded-bg: var(--status-superseded-bg-dark);
+    --diff-ins-fg: var(--diff-ins-fg-dark);
+    --diff-ins-bg: var(--diff-ins-bg-dark);
+    --diff-del-fg: var(--diff-del-fg-dark);
+    --diff-del-bg: var(--diff-del-bg-dark);
+    --backdrop: var(--backdrop-dark);
+    --shadow-color: var(--shadow-color-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-sunken: light-dark(var(--surface-sunken-light), var(--surface-sunken-dark));
+    --surface-raised: light-dark(var(--surface-raised-light), var(--surface-raised-dark));
+    --row-hover: light-dark(var(--row-hover-light), var(--row-hover-dark));
+    --row-selected: light-dark(var(--row-selected-light), var(--row-selected-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
+    --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+    --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-hover: light-dark(var(--danger-hover-light), var(--danger-hover-dark));
+    --on-danger: light-dark(var(--on-danger-light), var(--on-danger-dark));
+    --status-proposed-fg: light-dark(var(--status-proposed-fg-light), var(--status-proposed-fg-dark));
+    --status-proposed-bg: light-dark(var(--status-proposed-bg-light), var(--status-proposed-bg-dark));
+    --status-accepted-fg: light-dark(var(--status-accepted-fg-light), var(--status-accepted-fg-dark));
+    --status-accepted-bg: light-dark(var(--status-accepted-bg-light), var(--status-accepted-bg-dark));
+    --status-deferred-fg: light-dark(var(--status-deferred-fg-light), var(--status-deferred-fg-dark));
+    --status-deferred-bg: light-dark(var(--status-deferred-bg-light), var(--status-deferred-bg-dark));
+    --status-rejected-fg: light-dark(var(--status-rejected-fg-light), var(--status-rejected-fg-dark));
+    --status-rejected-bg: light-dark(var(--status-rejected-bg-light), var(--status-rejected-bg-dark));
+    --status-superseded-fg: light-dark(var(--status-superseded-fg-light), var(--status-superseded-fg-dark));
+    --status-superseded-bg: light-dark(var(--status-superseded-bg-light), var(--status-superseded-bg-dark));
+    --diff-ins-fg: light-dark(var(--diff-ins-fg-light), var(--diff-ins-fg-dark));
+    --diff-ins-bg: light-dark(var(--diff-ins-bg-light), var(--diff-ins-bg-dark));
+    --diff-del-fg: light-dark(var(--diff-del-fg-light), var(--diff-del-fg-dark));
+    --diff-del-bg: light-dark(var(--diff-del-bg-light), var(--diff-del-bg-dark));
+    --backdrop: light-dark(var(--backdrop-light), var(--backdrop-dark));
+    --shadow-color: light-dark(var(--shadow-color-light), var(--shadow-color-dark));
+  }
+}
+
+/*
+ * A settings control pins the whole page by setting <meta name="color-scheme"> to "light" or "dark";
+ * data-color-scheme pins one subtree (it must also set its own background). Inherited colour
+ * properties are set again because light-dark() resolves before it inherits.
+ */
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+[data-color-scheme="light"] {
+  color-scheme: light;
+  accent-color: var(--accent);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+[data-color-scheme="dark"] {
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+
+/* Without light-dark() the tokens ignore color-scheme, so a pin has to pick the raw values itself. */
+@supports not (color: light-dark(white, black)) {
+  :root:has(> head > meta[name="color-scheme"][content="light"]),
+  [data-color-scheme="light"] {
+    --surface: var(--surface-light);
+    --surface-sunken: var(--surface-sunken-light);
+    --surface-raised: var(--surface-raised-light);
+    --row-hover: var(--row-hover-light);
+    --row-selected: var(--row-selected-light);
+    --text: var(--text-light);
+    --text-muted: var(--text-muted-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+    --accent: var(--accent-light);
+    --accent-hover: var(--accent-hover-light);
+    --on-accent: var(--on-accent-light);
+    --accent-text: var(--accent-text-light);
+    --focus-ring: var(--focus-ring-light);
+    --danger: var(--danger-light);
+    --danger-hover: var(--danger-hover-light);
+    --on-danger: var(--on-danger-light);
+    --status-proposed-fg: var(--status-proposed-fg-light);
+    --status-proposed-bg: var(--status-proposed-bg-light);
+    --status-accepted-fg: var(--status-accepted-fg-light);
+    --status-accepted-bg: var(--status-accepted-bg-light);
+    --status-deferred-fg: var(--status-deferred-fg-light);
+    --status-deferred-bg: var(--status-deferred-bg-light);
+    --status-rejected-fg: var(--status-rejected-fg-light);
+    --status-rejected-bg: var(--status-rejected-bg-light);
+    --status-superseded-fg: var(--status-superseded-fg-light);
+    --status-superseded-bg: var(--status-superseded-bg-light);
+    --diff-ins-fg: var(--diff-ins-fg-light);
+    --diff-ins-bg: var(--diff-ins-bg-light);
+    --diff-del-fg: var(--diff-del-fg-light);
+    --diff-del-bg: var(--diff-del-bg-light);
+    --backdrop: var(--backdrop-light);
+    --shadow-color: var(--shadow-color-light);
+    --shadow-raised: 0 1px 2px var(--shadow-color), 0 8px 24px var(--shadow-color);
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]),
+  [data-color-scheme="dark"] {
+    --surface: var(--surface-dark);
+    --surface-sunken: var(--surface-sunken-dark);
+    --surface-raised: var(--surface-raised-dark);
+    --row-hover: var(--row-hover-dark);
+    --row-selected: var(--row-selected-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --on-accent: var(--on-accent-dark);
+    --accent-text: var(--accent-text-dark);
+    --focus-ring: var(--focus-ring-dark);
+    --danger: var(--danger-dark);
+    --danger-hover: var(--danger-hover-dark);
+    --on-danger: var(--on-danger-dark);
+    --status-proposed-fg: var(--status-proposed-fg-dark);
+    --status-proposed-bg: var(--status-proposed-bg-dark);
+    --status-accepted-fg: var(--status-accepted-fg-dark);
+    --status-accepted-bg: var(--status-accepted-bg-dark);
+    --status-deferred-fg: var(--status-deferred-fg-dark);
+    --status-deferred-bg: var(--status-deferred-bg-dark);
+    --status-rejected-fg: var(--status-rejected-fg-dark);
+    --status-rejected-bg: var(--status-rejected-bg-dark);
+    --status-superseded-fg: var(--status-superseded-fg-dark);
+    --status-superseded-bg: var(--status-superseded-bg-dark);
+    --diff-ins-fg: var(--diff-ins-fg-dark);
+    --diff-ins-bg: var(--diff-ins-bg-dark);
+    --diff-del-fg: var(--diff-del-fg-dark);
+    --diff-del-bg: var(--diff-del-bg-dark);
+    --backdrop: var(--backdrop-dark);
+    --shadow-color: var(--shadow-color-dark);
+    --shadow-raised: 0 1px 2px var(--shadow-color), 0 8px 24px var(--shadow-color);
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --surface: Canvas;
+    --surface-sunken: Canvas;
+    --surface-raised: Canvas;
+    --row-hover: Canvas;
+    --row-selected: Canvas;
+    --text: CanvasText;
+    --text-muted: CanvasText;
+    --border: CanvasText;
+    --border-strong: CanvasText;
+    --accent: ButtonText;
+    --accent-hover: ButtonText;
+    --on-accent: ButtonFace;
+    --accent-text: LinkText;
+    --focus-ring: Highlight;
+    --danger: ButtonText;
+    --danger-hover: ButtonText;
+    --on-danger: ButtonFace;
+  }
+}
