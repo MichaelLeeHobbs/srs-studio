@@ -31,6 +31,10 @@ Inside the workspace, packages resolve `@srs-studio/core` to its TypeScript sour
 `@srs-studio/source` export condition (`customConditions` in `tsconfig.base.json`, `resolve.conditions` in
 each Vitest config), so nothing needs building before typecheck or tests. Published packages point at `dist/`.
 
+CLI: one file per command in `packages/srs-studio/src/cli/commands/`, exporting `command` (the
+`CliCommand` shape in `src/cli/command.ts`), listed once in `src/cli/commands/index.ts`. Commands run ops
+through core's `openAgentChannel` only; the bin (`bin/srs-studio.js`) runs the built `dist/`.
+
 Plugin: the repository root is also this project's Claude Code plugin (`.claude-plugin/plugin.json`); its
 skills will live in a root `skills/` folder. `claude plugin validate` warns about the root `CLAUDE.md`;
 that warning is accepted, because the file serves contributors working in this repo.
@@ -68,5 +72,4 @@ name states the behaviour it pins.
 
 CI (`.github/workflows/ci.yml`) runs install, typecheck, lint and test on Linux and Windows.
 `.github/workflows/srs-check-keep.yml` is a reusable workflow that projects using srs-studio call on
-pushes to their default branch; it runs `srs-studio check --keep` against the merge parents and stays
-skipped until the CLI ships that command.
+pushes to their default branch; it runs `srs-studio check --keep` against the merge parents.
