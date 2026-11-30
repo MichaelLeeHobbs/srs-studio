@@ -43,22 +43,31 @@ export function snapshotOf(items: readonly ItemSummary[], patch: Partial<Snapsho
 
 export interface FakeServer {
   readonly calls: string[];
+  // Every call with its method and parsed JSON body (null without one).
+  readonly sent: { readonly method: string; readonly path: string; readonly body: unknown }[];
+  // `path` may start with a method ("POST /api/delegations") to answer only that method.
   respond(path: string, body: unknown, status?: number): void;
   readonly fetch: (input: string, init?: RequestInit) => Promise<Response>;
 }
 
-// Answers by path prefix, longest match first; anything unknown is a 404 with the server's error shape.
+// Answers by path prefix, longest match first, a method-qualified route before a plain one; anything
+// unknown is a 404 with the server's error shape.
 export function fakeServer(): FakeServer {
   const routes = new Map<string, { body: unknown; status: number }>();
   const calls: string[] = [];
+  const sent: FakeServer['sent'] = [];
+  const find = (target: string) => [...routes.keys()].sort((a, b) => b.length - a.length).find((path) => target.startsWith(path));
   return {
     calls,
+    sent,
     respond(path, body, status = 200) {
       routes.set(path, { body, status });
     },
-    fetch: (input) => {
+    fetch: (input, init) => {
       calls.push(input);
-      const match = [...routes.keys()].sort((a, b) => b.length - a.length).find((path) => input.startsWith(path));
+      const method = init?.method ?? 'GET';
+      sent.push({ method, path: input, body: typeof init?.body === 'string' ? (JSON.parse(init.body) as unknown) : null });
+      const match = find(`${method} ${input}`) ?? find(input);
       const route = match === undefined ? undefined : routes.get(match);
       if (route === undefined) {
         return Promise.resolve(new Response(JSON.stringify({ error: { code: 'not-found', message: 'There is nothing here.', fix: null } }), { status: 404 }));

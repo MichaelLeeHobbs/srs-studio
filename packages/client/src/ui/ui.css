@@ -71,7 +71,16 @@
     background: var(--surface);
     color: var(--text);
   }
-  input[type="checkbox"] { accent-color: var(--accent); margin: 0; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); margin: 0; }
+  textarea {
+    font: inherit;
+    padding: var(--space-2);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-2);
+    background: var(--surface);
+    color: var(--text);
+    resize: vertical;
+  }
 
   .badge {
     display: inline-flex;
@@ -216,6 +225,25 @@
     border-inline-start: var(--edge-bar-width) solid var(--accent);
   }
   .toast p { margin: 0; }
+
+  /* A short table that needs no virtualising: dense list rows with a head rule. */
+  .data-table { inline-size: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .data-table th {
+    text-align: start;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    color: var(--text-muted);
+    padding: 0 var(--space-2) var(--space-1);
+    border-block-end: var(--border-width) solid var(--border-strong);
+  }
+  .data-table td { padding: var(--space-1) var(--space-2); border-block-end: var(--border-width) solid var(--border); vertical-align: baseline; }
+  .data-table .numeric { font-variant-numeric: tabular-nums; text-align: end; }
+  .plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+
+  /* A one-column screen of sections (requests, delegations) on the main surface. */
+  .feature-page { flex: 1; min-block-size: 0; overflow: auto; background: var(--surface); padding: var(--space-4) var(--space-6) var(--space-8); }
+  .feature-section { margin-block-end: var(--space-8); max-inline-size: 72rem; }
+  .feature-section > .pane-title { margin-block-end: var(--space-3); }
 
   .key-group { margin-block-end: var(--space-3); }
   .key-list { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); margin: 0; }
