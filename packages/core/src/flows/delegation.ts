@@ -6,7 +6,7 @@ import { canonicalJson } from '../shared/canonical.js';
 // A standing delegation is not tied to one agent session (the owner cannot know a future session's id).
 export const ANY_SESSION = '*';
 
-export const ACTION_STATUS: Readonly<Record<DelegatedAction, RulingStatus>> = {
+export const ACTION_STATUS: Readonly<Record<DelegatedAction, Exclude<RulingStatus, 'Withdrawn'>>> = {
   accept: 'Accepted',
   reject: 'Rejected',
   defer: 'Deferred',

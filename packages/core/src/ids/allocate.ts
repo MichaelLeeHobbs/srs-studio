@@ -53,8 +53,9 @@ function citation(id: string): RegExp {
   return new RegExp(`(?<![A-Za-z0-9_-])${escapeRegex(id)}(?![A-Za-z0-9_]|-[A-Za-z0-9])`, 'g');
 }
 
-export function citesId(text: string, id: string): boolean {
-  return citation(id).test(blankCodeSpans(text));
+// Files outside srs/ write IDs in backticks as a matter of style, so a scan for references there counts them.
+export function citesId(text: string, id: string, options: { readonly codeSpans?: 'skip' | 'count' } = {}): boolean {
+  return citation(id).test(options.codeSpans === 'count' ? text : blankCodeSpans(text));
 }
 
 export function replaceCitations(text: string, from: string, to: string): string {

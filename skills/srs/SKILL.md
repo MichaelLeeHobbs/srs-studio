@@ -55,7 +55,7 @@ Some jobs are CLI-only: `srs-studio init` (start a project: no questions, every 
 one agent per call and you cannot withdraw your own proposals in a later call.
 
 **Meant for later.** A proposal for later (a roadmap item, an idea the owner wants kept) carries
-`source.suggest: "defer"` (CLI: `--suggest-defer`). The owner sees "Suggested Defer" in the queue and
+`suggest: "defer"` on the entry (CLI: `--suggest-defer`). The owner sees "Suggested Defer" in the queue and
 defers it; the hint is not a ruling.
 
 **Your own mistakes.** A proposal of yours that nobody has ruled on yet and that turns out wrong (a

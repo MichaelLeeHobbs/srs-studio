@@ -67,6 +67,10 @@ describe('citations', () => {
     expect(citesId('ACCT-MSET-011', 'ACCT-MSET-01')).toBe(false);
   });
 
+  it('counts an ID in backticks when asked to, for references outside srs/', () => {
+    expect(citesId('see `ACCT-MSET-01` in the README', 'ACCT-MSET-01', { codeSpans: 'count' })).toBe(true);
+  });
+
   it('leaves an example ID in backticks alone when renumbering', () => {
     const quoted = 'IDs look like `ACCT-MSET-01`; this row builds on ACCT-MSET-01.';
     expect(citesId('only `ACCT-MSET-01` here', 'ACCT-MSET-01')).toBe(false);

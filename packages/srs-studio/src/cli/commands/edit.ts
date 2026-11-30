@@ -3,10 +3,10 @@ import { latestVersion, type Kind, type Source } from '@srs-studio/core';
 import { jsonOption, parseCommandArgs } from '../args.js';
 import { withAgentChannel } from '../channel.js';
 import { EXIT_OK, UsageError, type CliCommand } from '../command.js';
-import { contentJson, contentOptions, hasContentFlags, sourceOf, sourceOptions, typedFields } from '../content.js';
+import { contentJson, contentOptions, hasContentFlags, sourceOf, sourceOptions, suggestOption, typedFields } from '../content.js';
 import { printJson, printLines } from '../output.js';
 
-const options = { ...jsonOption, ...contentOptions, ...sourceOptions, kind: { type: 'string' }, basis: { type: 'string' } } as const;
+const options = { ...jsonOption, ...contentOptions, ...sourceOptions, ...suggestOption, kind: { type: 'string' }, basis: { type: 'string' } } as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -25,7 +25,8 @@ Options:
   --basis <vid>          the version you edited from; refused when the item has a newer one
   --decision, --quote, --note, --round   where the new wording came from; given alone, they
                          change only those parts of the source and keep the content
-  --suggest-defer        mark this version as meant for later; the owner sees "suggested Defer"
+  --suggest-defer        mark the new version as meant for later; the owner sees "Suggested Defer";
+                         given alone, it keeps the content and source
   --json                 print the result as JSON`,
   async run(args, io) {
     const { values, positionals } = parseCommandArgs(args, options, { min: 1, max: 1 });
@@ -33,9 +34,10 @@ Options:
     const kind = (values.kind ?? 'requirement') as Kind;
     let content = contentJson(values);
     const given = sourceOf(values);
+    const suggest = values['suggest-defer'] === true ? ('defer' as const) : undefined;
     const sourceOnly = content === undefined && !hasContentFlags(values);
-    if (sourceOnly && given === undefined) {
-      throw new UsageError('Nothing to change: give --text, --priority, --verify, --field, --content or a source flag (--decision, --quote, --note, --round).');
+    if (sourceOnly && given === undefined && suggest === undefined) {
+      throw new UsageError('Nothing to change: give --text, --priority, --verify, --field, --content, a source flag (--decision, --quote, --note, --round) or --suggest-defer.');
     }
     const result = await withAgentChannel(io, async (channel) => {
       let basis = values.basis;
@@ -55,7 +57,7 @@ Options:
         };
         basis ??= latest.vid;
         // New wording brings its own source; a source-only fix changes just the flags given.
-        if (sourceOnly) source = { ...latest.source, ...given };
+        if (sourceOnly && given !== undefined) source = { ...latest.source, ...given };
       }
       return channel.call('edit', {
         kind,
@@ -63,6 +65,7 @@ Options:
         content: content as Record<string, unknown>,
         ...(basis === undefined ? {} : { basis }),
         ...(source === undefined ? {} : { source }),
+        ...(suggest === undefined ? {} : { suggest }),
       });
     });
     if (values.json === true) printJson(io.stdout, result);

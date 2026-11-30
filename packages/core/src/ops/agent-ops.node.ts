@@ -19,9 +19,9 @@ import { DELEGATED_ACTIONS, delegationScopeSchema, type DelegatedAction } from '
 import { enabledKinds } from '../kinds/registry.js';
 import { VERDICT_RESULTS } from '../kinds/verdict/index.js';
 import { ITEM_STATUSES } from '../model/names.js';
-import { areaCodeSchema, kindSchema, sourceSchema, vidSchema } from '../model/schema.js';
+import { areaCodeSchema, kindSchema, sourceSchema, suggestSchema, vidSchema } from '../model/schema.js';
 import { latestVersion } from '../model/status.js';
-import { fmt } from '../store/items.node.js';
+import { fmt, readItem } from '../store/items.node.js';
 import { mergeItems } from '../store/merge-items.node.js';
 import { repair } from '../store/repair.node.js';
 import { agentActor, type AgentCaller } from './caller.js';
@@ -125,6 +125,7 @@ export const agentWriteOps = {
             sub: areaCodeSchema.nullable().optional(),
             content,
             source: partialSource,
+            suggest: suggestSchema.optional(),
           }),
         )
         .min(1)
@@ -135,9 +136,10 @@ export const agentWriteOps = {
   }),
   edit: writeOp('write', {
     name: 'edit',
-    summary: 'Write a new version of an item (full content). basis: the version you edited from.',
+    summary:
+      'Write a new version of an item (full content). basis: the version you edited from. A new source or suggest alone on the same content also makes a version; suggest null takes the hint away.',
     args: ['id'],
-    input: z.strictObject({ kind: requirementKind, id, content, basis: vidSchema.optional(), source: partialSource }),
+    input: z.strictObject({ kind: requirementKind, id, content, basis: vidSchema.optional(), source: partialSource, suggest: suggestSchema.nullable().optional() }),
     run: async (ctx, input) => edit(await ctx.project(), await actorFor(ctx), input),
   }),
   move: writeOp('write', {
@@ -224,6 +226,7 @@ export const agentWriteOps = {
     run: async (ctx) => {
       const result = await initProject(ctx.root, ctx.env);
       const project = await ctx.project();
+      if ((await readItem(ctx.root, 'area', project.config.defaultArea)) !== null) return result;
       const [area] = await propose(project, await actorFor(ctx), [{ kind: 'area', id: project.config.defaultArea, content: DEFAULT_AREA_CONTENT }], { keepId: false });
       return { ...result, written: [...result.written, ...(area === undefined ? [] : [area.path])] };
     },

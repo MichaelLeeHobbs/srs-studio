@@ -54,8 +54,8 @@ const citeTarget: KindCheck<RequirementContent> = {
         findings.push(
           error('cite-target', targetOf(context), `${item.id} cites ${id}, which ${status.supersededBy.join(', ')} superseded; cite the replacement.`, fix('edit', item.id)),
         );
-      } else if (status.status === 'Rejected') {
-        findings.push(error('cite-target', targetOf(context), `${item.id} cites ${id}, which was rejected.`, fix('edit', item.id)));
+      } else if (status.status === 'Rejected' || status.status === 'Withdrawn') {
+        findings.push(error('cite-target', targetOf(context), `${item.id} cites ${id}, which was ${status.status.toLowerCase()}.`, fix('edit', item.id)));
       } else if (status.contract === null) {
         findings.push(
           warning(

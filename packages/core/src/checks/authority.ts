@@ -102,7 +102,27 @@ const delegationExpiredUse: ProjectCheck = {
     }),
 };
 
-export const authorityChecks: readonly ProjectCheck[] = [agentRulingUncovered, delegationScope, delegationExpiredUse];
+// Only the agent that proposed a version takes it back; a withdrawal recorded as anyone else's is forged.
+const withdrawalNotAgent: ProjectCheck = {
+  code: 'withdrawal-not-agent',
+  run: (context) =>
+    context.active
+      .filter((entry) => context.isSelected(entry))
+      .flatMap((entry) =>
+        entry.item.rulings
+          .filter((ruling) => ruling.status === 'Withdrawn' && ruling.by.role !== 'agent')
+          .map((ruling) =>
+            error(
+              'withdrawal-not-agent',
+              targetOf(entry),
+              `${entry.item.id}: ruling ${ruling.rid} withdraws version ${String(ruling.n)} as a person; only the agent session that proposed a version withdraws it, so this was written by hand.`,
+              ownerFix(entry),
+            ),
+          ),
+      ),
+};
+
+export const authorityChecks: readonly ProjectCheck[] = [agentRulingUncovered, delegationScope, delegationExpiredUse, withdrawalNotAgent];
 
 export interface AnswerEvidence {
   // Recomputed from the answer file as it is now.

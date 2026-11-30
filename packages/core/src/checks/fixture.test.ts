@@ -111,6 +111,16 @@ describe('fixture project', () => {
   });
 });
 
+describe('limit-fixed', () => {
+  it('is silent when a limit with roles that may change it says fixed: false', () => {
+    const files = edited(cleanFiles, 'srs/limit/upload.max-size.json', (value) => {
+      const versions = value.versions as { content: Record<string, unknown> }[];
+      for (const version of versions) version.content.fixed = false;
+    });
+    expect(check(files).filter((finding) => finding.code === 'limit-fixed')).toEqual([]);
+  });
+});
+
 describe('checks that a committed fixture cannot hold', () => {
   it('id-case-collision flags two files that differ only by letter case', () => {
     const files = added(cleanFiles, 'srs/term/signed-in-member.json', 'srs/term/Signed-In-Member.json', (value) => {

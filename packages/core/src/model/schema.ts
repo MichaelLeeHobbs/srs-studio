@@ -12,6 +12,7 @@ export const ridSchema = z.string().regex(RID_PATTERN, 'rid must look like r-4Hd
 export const areaCodeSchema = z.string().regex(AREA_CODE_PATTERN, 'area codes are capitals and digits, starting with a capital');
 export const kindSchema = z.enum(KIND_NAMES);
 export const rulingStatusSchema = z.enum(RULING_STATUSES);
+export const ownerRulingStatusSchema = rulingStatusSchema.exclude(['Withdrawn']);
 
 export const agentActorSchema = z.strictObject({
   role: z.literal('agent'),
@@ -41,9 +42,11 @@ export const sourceSchema = z.strictObject({
   note: z.string().nullable(),
   round: z.string().min(1).nullable().optional(),
   pack: packRefSchema.optional(),
-  // The writer's hint that this version is meant for later. Only a hint: the owner still decides.
-  suggest: z.literal('defer').optional(),
 });
+
+// The writer's hint that a version is meant for later. A hint only: the owner still rules. It sits beside
+// source, not in it, because it is not provenance.
+export const suggestSchema = z.literal('defer');
 
 export const applicabilitySchema = z.strictObject({
   applies: z.boolean(),
@@ -82,6 +85,7 @@ export function versionSchemaFor<C extends z.ZodType>(content: C) {
     by: actorSchema,
     content,
     source: sourceSchema,
+    suggest: suggestSchema.optional(),
   });
 }
 
@@ -107,6 +111,7 @@ export type Source = z.infer<typeof sourceSchema>;
 export type Applicability = z.infer<typeof applicabilitySchema>;
 export type Placement = z.infer<typeof placementSchema>;
 export type Ruling = z.infer<typeof rulingSchema>;
+export type Suggest = z.infer<typeof suggestSchema>;
 
 export interface Version<C = unknown> {
   n: number;
@@ -116,6 +121,7 @@ export interface Version<C = unknown> {
   by: Actor;
   content: C;
   source: Source;
+  suggest?: Suggest | undefined;
 }
 
 export interface Item<C = unknown, K extends Kind = Kind> {

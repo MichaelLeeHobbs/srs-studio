@@ -15,8 +15,9 @@ export const sourceOptions = {
   quote: { type: 'string' },
   note: { type: 'string' },
   round: { type: 'string' },
-  'suggest-defer': { type: 'boolean' },
 } as const;
+
+export const suggestOption = { 'suggest-defer': { type: 'boolean' } } as const;
 
 export interface ContentFlags {
   readonly text?: string | undefined;
@@ -57,14 +58,12 @@ export function sourceOf(flags: {
   quote?: string | undefined;
   note?: string | undefined;
   round?: string | undefined;
-  'suggest-defer'?: boolean | undefined;
 }) {
   const source = {
     ...(flags.decision === undefined ? {} : { decision: flags.decision }),
     ...(flags.quote === undefined ? {} : { quote: flags.quote }),
     ...(flags.note === undefined ? {} : { note: flags.note }),
     ...(flags.round === undefined ? {} : { round: flags.round }),
-    ...(flags['suggest-defer'] === true ? { suggest: 'defer' as const } : {}),
   };
   return Object.keys(source).length === 0 ? undefined : source;
 }

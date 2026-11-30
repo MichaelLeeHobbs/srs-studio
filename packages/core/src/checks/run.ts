@@ -1,5 +1,5 @@
 import { kindRegistry } from '../kinds/registry.js';
-import type { Kind } from '../model/names.js';
+import { OWN_OP } from '../model/names.js';
 import type { CheckEntry, Finding, KindDef } from '../kinds/types.js';
 import { authorityChecks } from './authority.js';
 import { loadProject, type CheckInput } from './project.js';
@@ -24,8 +24,6 @@ export interface CheckResult {
   readonly unaccepted: number;
 }
 
-// Kinds written by their own ops, never ruled on, so "not accepted yet" means nothing for them.
-const UNRULED_KINDS: ReadonlySet<Kind> = new Set(['delegation', 'verdict', 'request']);
 
 const SEVERITY_ORDER = { error: 0, warning: 1 } as const;
 
@@ -71,7 +69,7 @@ export function runChecks(input: CheckInput, options: CheckOptions = {}): CheckR
 
   const kept = findings.filter(keep).sort(compareFindings);
   const errors = kept.filter((finding) => finding.severity === 'error').length;
-  const ruled = loaded.active.filter((entry) => isSelected(entry) && !UNRULED_KINDS.has(entry.item.kind));
-  const unaccepted = ruled.filter((entry) => loaded.project.statusOf(entry.item).status === 'Proposed').length;
+  const ruled = loaded.active.filter((entry) => isSelected(entry) && OWN_OP[entry.item.kind] === undefined);
+  const unaccepted = ruled.filter((entry) => loaded.project.statusOf(entry.item).contract === null).length;
   return { findings: kept, errors, warnings: kept.length - errors, ruled: ruled.length, unaccepted };
 }

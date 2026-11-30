@@ -20,7 +20,7 @@ import {
 import { delegationsOverview } from '../flows/delegation.node.js';
 import { listRequests, readRequest, requestDetail, requestStatus } from '../flows/requests.node.js';
 import { DELEGATED_ACTIONS, delegationScopeSchema } from '../kinds/delegation/index.js';
-import { areaCodeSchema, kindSchema, ridSchema, rulingStatusSchema, uidSchema, vidSchema } from '../model/schema.js';
+import { areaCodeSchema, kindSchema, ownerRulingStatusSchema, ridSchema, uidSchema, vidSchema } from '../model/schema.js';
 import { SrsError } from '../shared/errors.js';
 import { readOps } from './agent-ops.node.js';
 import type { HumanCaller } from './caller.js';
@@ -37,7 +37,7 @@ export const humanOps = {
     args: [],
     input: z.strictObject({
       items: z
-        .array(z.strictObject({ kind: kindSchema.default('requirement'), id, vid: vidSchema, status: rulingStatusSchema, seen: ridSchema.nullable().optional() }))
+        .array(z.strictObject({ kind: kindSchema.default('requirement'), id, vid: vidSchema, status: ownerRulingStatusSchema, seen: ridSchema.nullable().optional() }))
         .min(1),
       words: z.string(),
       bulk: z.union([z.boolean(), z.string().regex(BULK_ID_PATTERN)]).default(false),

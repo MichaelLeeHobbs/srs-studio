@@ -152,7 +152,11 @@ export function deriveStatus<C>(
   supersededBy: readonly string[] = [],
 ): DerivedStatus<C> {
   const current = contract(item);
-  const latest = standingRulings(item).get(latestVersion(item).vid)?.status ?? null;
+  const standing = standingRulings(item);
+  // A withdrawn version is the proposer's draft taken back: the item reads as its newest version that is
+  // not withdrawn, so withdrawing v2 never hides the owner's ruling on v1.
+  const shown = [...item.versions].reverse().find((version) => standing.get(version.vid)?.status !== 'Withdrawn') ?? latestVersion(item);
+  const latest = standing.get(shown.vid)?.status ?? null;
   let status: ItemStatus;
   if (supersededBy.length > 0) status = 'Superseded';
   else if (current !== null) status = 'Accepted';

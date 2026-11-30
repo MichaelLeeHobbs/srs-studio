@@ -1,7 +1,8 @@
 import type { RandomSource } from '../model/identifiers.js';
 import type { AgentActor, HumanActor } from '../model/schema.js';
 
-// The surface supplies the session; no op input ever carries one, so an agent cannot pick another session.
+// The surface supplies the session and no op input carries one. MCP mints it per process, so an MCP agent
+// cannot pick one; the CLI takes a label from its caller (srs-studio's cli/channel.ts says why that is safe).
 export interface AgentCaller {
   readonly role: 'agent';
   readonly surface: 'cli' | 'mcp';

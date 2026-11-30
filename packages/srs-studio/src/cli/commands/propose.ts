@@ -3,7 +3,7 @@ import type { OpInput, OpOutput } from '@srs-studio/core/node';
 import { jsonOption, parseCommandArgs, readJsonFile } from '../args.js';
 import { withAgentChannel, type AgentChannel } from '../channel.js';
 import { EXIT_OK, UsageError, type CliCommand } from '../command.js';
-import { contentJson, contentOptions, hasContentFlags, sourceOf, sourceOptions, typedFields } from '../content.js';
+import { contentJson, contentOptions, hasContentFlags, sourceOf, sourceOptions, suggestOption, typedFields } from '../content.js';
 import { formatFinding, printJson, printLines } from '../output.js';
 
 type ProposeInput = OpInput<AgentChannel['ops']['propose']>;
@@ -13,6 +13,7 @@ const options = {
   ...jsonOption,
   ...contentOptions,
   ...sourceOptions,
+  ...suggestOption,
   kind: { type: 'string' },
   id: { type: 'string' },
   area: { type: 'string' },
@@ -46,7 +47,7 @@ Options:
   --area, --sub                  where a requirement goes (default: the project's default area)
   --kind, --id, --content        any other kind: its natural key and its content as JSON
   --decision, --quote, --note, --round   where the wording came from
-  --suggest-defer                meant for later: the owner sees "suggested Defer" (in a batch, source.suggest: "defer")
+  --suggest-defer                meant for later: the owner sees "suggested Defer" (in a batch, suggest: "defer")
   --file <path | ->              a batch: a JSON list of entries, or {"items": [...]}; "$p" refs work across entries
   --keep-id                      migration mode: keep each entry's existing ID (give id on every entry)
   --json                         print the result as JSON
@@ -78,6 +79,7 @@ Prints each new ID with near-duplicate and cite-target hits.`,
         ...(values.area === undefined ? {} : { area: values.area }),
         ...(values.sub === undefined ? {} : { sub: values.sub }),
         ...(source === undefined ? {} : { source }),
+        ...(values['suggest-defer'] === true ? { suggest: 'defer' } : {}),
       } as ProposeEntry;
       return channel.call('propose', { items: [entry], keepId });
     });

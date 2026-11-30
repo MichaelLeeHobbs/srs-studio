@@ -18,15 +18,17 @@ function envLabel(env: CliIo['env'], name: string): string | undefined {
 
 // Without SRS_STUDIO_SESSION each CLI process is its own session. With it, one agent's run (several
 // processes) is one session, so its delegations and withdrawals carry across calls. The label lands under
-// "cli-", so a CLI caller can never take an MCP server's session; any CLI caller can name any CLI session,
-// which gains nothing a quoted delegation does not already allow, and a request's answer still needs its nonce.
+// "cli-run-", which neither an MCP session ("s-") nor an unlabelled one ("cli-" and 8 characters, no dash)
+// can ever be, so a label can only name a labelled session. Any CLI caller can name any labelled session:
+// the threat model leaves out a hostile agent with a shell, and the real gates are elsewhere (applying an
+// answer needs its request's nonce; a delegation needs the owner's words, quoted).
 export function cliCaller(env: CliIo['env'] = {}): AgentCaller {
   const label = envLabel(env, SESSION_ENV);
   const name = envLabel(env, AGENT_ENV);
   return {
     role: 'agent',
     surface: 'cli',
-    session: `cli-${label ?? randomString(8, ALPHANUMERIC)}`,
+    session: label === undefined ? `cli-${randomString(8, ALPHANUMERIC)}` : `cli-run-${label}`,
     ...(name === undefined ? {} : { name }),
   };
 }

@@ -52,7 +52,7 @@ batch, each limit with its reason. Config and limits (source 7 above) feed it.
 
 Roadmap items, "later" notes and open tickets the owner wants kept are requirements meant for later, not
 dropped and not mixed in with the work to accept now. Only the owner defers, so propose each one with
-`source.suggest: "defer"` (see [rules that cross areas](cross-cutting.md)) and tell the owner how many
+`suggest: "defer"` on the entry (see [rules that cross areas](cross-cutting.md)) and tell the owner how many
 are waiting to be deferred: the queue's "Agent suggests" filter shows them together. A capability with no area yet gets its own area. Chores go to the issue tracker.
 
 ## Putting it in front of the owner

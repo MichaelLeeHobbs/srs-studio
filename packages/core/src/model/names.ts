@@ -30,6 +30,9 @@ export type RulingStatus = (typeof RULING_STATUSES)[number];
 export const ITEM_STATUSES = ['Proposed', 'Accepted', 'Rejected', 'Deferred', 'Withdrawn', 'Superseded'] as const;
 export type ItemStatus = (typeof ITEM_STATUSES)[number];
 
+// Delegations, verdicts and requests are written by their own ops, with their own rules, and never ruled on.
+export const OWN_OP: Readonly<Partial<Record<Kind, string>>> = { delegation: 'delegate', verdict: 'record_verdict', request: 'request_accept' };
+
 export function isKind(value: string): value is Kind {
   return (KIND_NAMES as readonly string[]).includes(value);
 }

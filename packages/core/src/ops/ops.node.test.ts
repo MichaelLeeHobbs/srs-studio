@@ -135,6 +135,37 @@ describe('propose, edit and move', () => {
     expect(findings).toEqual([]);
   });
 
+  it('lets an owner ruling after a withdrawal take effect', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be withdrawn and then accepted.');
+    const withdrawn = await project.agent().call('withdraw', { id, why: 'looked like a duplicate' });
+    const seen = (await requirement(id)).rulings.at(-1)?.rid ?? null;
+    await project.owner().call('rule', { items: [{ id, vid: withdrawn.vid, status: 'Accepted', seen }], words: 'keep it after all' });
+    const view = await project.agent().call('get', { id, view: 'full' });
+    expect(view.status).toBe('Accepted');
+    expect(view.contract?.ruling).toMatchObject({ status: 'Accepted', words: 'keep it after all' });
+    expect((await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'agent-ruling-uncovered')).toEqual([]);
+  });
+
+  it("refuses the owner's rule op a Withdrawn status and flags a withdrawal written as a person or under a delegation", async () => {
+    project = await testProject();
+    const [asPerson = '', underCover = ''] = await proposeIn('ACCT', 'MSET', 'The site shall not be withdrawn by the owner.', 'The site shall not be withdrawn under cover.');
+    const vid = (await requirement(asPerson)).versions[0]?.vid ?? '';
+    await rejects(project.owner().call('rule', { items: [{ id: asPerson, vid, status: 'Withdrawn' as 'Accepted', seen: null }], words: 'gone' }), 'input-invalid');
+    const forge = async (id: string, extra: Record<string, unknown>) => {
+      const item = await requirement(id);
+      const version = item.versions[0];
+      if (version === undefined) throw new Error('no version');
+      const forged = { ...item, rulings: [{ rid: 'r-9Zz8', after: null, vid: version.vid, n: 1, status: 'Withdrawn' as const, at: '2026-11-29T10:00:00.000Z', words: 'gone', ...extra }] };
+      await writeFile(join(project.root, pathFor('requirement', id)), serializeItem(forged as typeof item));
+    };
+    await forge(asPerson, { by: { role: 'human', name: 'owner', channel: 'client', run: 'srv-test' } });
+    await forge(underCover, { by: { role: 'agent', session: 's-agent1', name: 'claude' }, delegation: 'd-0000000x' });
+    const findings = (await project.agent().call('check', { scope: 'all' })).findings;
+    expect(findings.filter((finding) => finding.code === 'withdrawal-not-agent').map((finding) => finding.id)).toEqual([asPerson]);
+    expect(findings.filter((finding) => finding.code === 'agent-ruling-uncovered').map((finding) => finding.id)).toEqual([underCover]);
+  });
+
   it('flags a hand-written withdrawal of a version another session wrote', async () => {
     project = await testProject();
     const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall not be withdrawn by a stranger.');
