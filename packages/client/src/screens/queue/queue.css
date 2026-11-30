@@ -1,0 +1,74 @@
+/* The review queue. Tokens only. */
+@layer screens {
+  .queue .pane-list { overflow: auto; }
+  .queue .vlist { flex: 1 0 calc(var(--row-height) * 8); }
+
+  .queue-groups .tree-item { color: var(--text); text-decoration: none; }
+  .queue-groups .tree-item[aria-current="true"] { background: var(--row-selected); border-inline-start-color: var(--accent); }
+  .queue-groups .tree-item:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+
+  .queue-count { margin: 0 0 0 auto; align-self: center; font-variant-numeric: tabular-nums; }
+
+  .queue-new {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    border-block-end: var(--border-width) solid var(--border);
+    background: var(--status-proposed-bg);
+  }
+
+  .queue-elsewhere, .queue-bulk {
+    padding: var(--space-2) var(--space-4);
+    border-block-end: var(--border-width) solid var(--border);
+  }
+  .queue-bulk { border-block-start: var(--border-width) solid var(--border); border-block-end: none; }
+  .queue-elsewhere ul { margin: var(--space-2) 0; padding-inline-start: var(--space-4); }
+  .queue-elsewhere li { margin-block-end: var(--space-1); }
+  .queue-elsewhere summary, .queue-bulk summary { cursor: default; }
+
+  .queue-head .row { margin-block-start: var(--space-2); }
+  .queue-ticked { margin-inline-start: var(--space-2); color: var(--text); }
+
+  .queue-submit {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border-block-start: var(--border-width) solid var(--border);
+  }
+  .queue-submit label { font-size: var(--text-xs); color: var(--text-muted); }
+
+  .words-input {
+    font: inherit;
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-2);
+    background: var(--surface);
+    color: var(--text);
+    resize: vertical;
+    field-sizing: content;
+    min-block-size: calc(var(--control-height) * 1.5);
+    inline-size: 100%;
+    box-sizing: border-box;
+  }
+
+  .words-quote {
+    margin: var(--space-2) 0;
+    padding-inline-start: var(--space-3);
+    border-inline-start: var(--edge-bar-width) solid var(--border-strong);
+    font-style: italic;
+    white-space: pre-wrap;
+  }
+
+  .queue-confirm-list { max-block-size: 40vh; overflow: auto; margin: var(--space-2) 0; padding-inline-start: var(--space-4); }
+
+  .queue-warning {
+    margin: 0;
+    padding: var(--space-2) var(--space-6);
+    background: var(--status-deferred-bg);
+    border-block-end: var(--border-width) solid var(--border);
+  }
+}

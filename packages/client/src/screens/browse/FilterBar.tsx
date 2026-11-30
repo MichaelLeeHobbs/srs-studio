@@ -2,41 +2,9 @@ import { kindDef, type Kind } from '@srs-studio/core';
 import { useId, type Ref } from 'react';
 
 import { navigate } from '../../app/router.js';
+import { FilterSelect, sameOptions as same } from '../../ui/FilterSelect.js';
 import { humanize } from '../../ui/format.js';
 import { ALL_KINDS, clearFiltersPatch, NO_VERDICT, type BrowseFilters, type FilterOptions } from './filters.js';
-
-interface SelectProps {
-  readonly label: string;
-  readonly param: string;
-  readonly value: string | null;
-  readonly any: string;
-  readonly options: readonly { readonly value: string; readonly label: string }[];
-}
-
-function FilterSelect({ label, param, value, any, options }: SelectProps) {
-  const id = useId();
-  return (
-    <span className="filter">
-      <label htmlFor={id}>{label}</label>
-      <select
-        id={id}
-        value={value ?? ''}
-        onChange={(event) => {
-          navigate({ [param]: event.currentTarget.value }, { replace: true });
-        }}
-      >
-        <option value="">{any}</option>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </span>
-  );
-}
-
-const same = (values: readonly string[]) => values.map((value) => ({ value, label: value }));
 
 export interface FilterBarProps {
   readonly filters: BrowseFilters;
