@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { idPatternOf, isModuleOn, type SrsConfig } from '../config/schema.js';
 import { parseId } from '../config/id-pattern.js';
 import { KIND_NAMES, isKind, type Kind } from '../model/names.js';
-import { itemSchemaFor, type Item } from '../model/schema.js';
+import { itemSchemaFor, type Item, type Version } from '../model/schema.js';
 import { serialize } from '../model/serialize.js';
 import { contract, latestVersion } from '../model/status.js';
 import { SrsError } from '../shared/errors.js';
@@ -91,9 +91,13 @@ function erased(kind: Kind): KindDef {
   return kindRegistry[kind];
 }
 
-// What the item says now: the contract's content, or the latest version's while nothing is accepted.
+// What the item says now: the contract, or the latest version while nothing is accepted.
+export function currentVersion<K extends Kind>(item: ItemOf<K>): Version<ContentOf<K>> {
+  return contract(item)?.version ?? latestVersion(item);
+}
+
 export function currentContent<K extends Kind>(item: ItemOf<K>): ContentOf<K> {
-  return (contract(item)?.version ?? latestVersion(item)).content;
+  return currentVersion(item).content;
 }
 
 export function summary(item: AnyItem): string {
