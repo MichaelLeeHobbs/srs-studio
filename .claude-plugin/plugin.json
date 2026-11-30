@@ -6,5 +6,11 @@
   "homepage": "https://github.com/MichaelLeeHobbs/srs-studio",
   "repository": "https://github.com/MichaelLeeHobbs/srs-studio",
   "license": "MIT",
-  "keywords": ["requirements", "srs", "specification"]
+  "keywords": ["requirements", "srs", "specification"],
+  "mcpServers": {
+    "srs-studio": {
+      "command": "npx",
+      "args": ["-y", "srs-studio", "mcp"]
+    }
+  }
 }

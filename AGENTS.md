@@ -36,8 +36,11 @@ CLI: one file per command in `packages/srs-studio/src/cli/commands/`, exporting 
 through core's `openAgentChannel` only; the bin (`bin/srs-studio.js`) runs the built `dist/`.
 
 Plugin: the repository root is also this project's Claude Code plugin (`.claude-plugin/plugin.json`); its
-skills will live in a root `skills/` folder. `claude plugin validate` warns about the root `CLAUDE.md`;
-that warning is accepted, because the file serves contributors working in this repo.
+skills live in the root `skills/` folder and its MCP server is declared in the manifest's `mcpServers`
+(not a root `.mcp.json`, which would also start it for contributors working in this repo). Skills name
+MCP tools and CLI commands exactly; `packages/srs-studio/src/plugin-skills.test.ts` pins that.
+`claude plugin validate` warns about the root `CLAUDE.md`; that warning is accepted, because the file
+serves contributors working in this repo.
 
 ## Reuse before you write
 
