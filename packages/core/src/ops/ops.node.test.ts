@@ -284,7 +284,8 @@ describe('requests', () => {
     const answered = await project.owner().call('answer', { request: created.request, words: 'yes', items: [{ uid: item?.uid ?? '', vid: item?.vid ?? '', action: 'accept' }] });
     const orphans = await project.owner().call('orphan_answers', {});
     expect(orphans.map((orphan) => orphan.request)).toEqual([created.request]);
-    await project.owner().call('apply_orphan_answer', { request: created.request, answer: answered.answer });
+    expect(orphans[0]?.items.map((row) => row.answer)).toEqual([answered.answer]);
+    await project.owner().call('apply_orphan_answer', { request: created.request, answer: orphans[0]?.items[0]?.answer ?? '' });
     expect((await requirement(ids[0] ?? '')).rulings[0]?.by).toMatchObject({ role: 'human', channel: 'client' });
   });
 });

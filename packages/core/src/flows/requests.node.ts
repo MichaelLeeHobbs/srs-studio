@@ -157,6 +157,8 @@ export interface RequestStatus {
     readonly state: RequestItemState;
     readonly action: AnswerItem['action'] | null;
     readonly words: string | null;
+    // The answer that covers this item, so the owner can apply it when its agent is gone.
+    readonly answer: string | null;
   }[];
 }
 
@@ -171,7 +173,7 @@ export async function requestStatus(ctx: ProjectContext, request: RequestItem): 
     const item = items.get(uid);
     const applied = found !== undefined && (item?.rulings.some((ruling) => ruling.answerHash === found.hash) ?? false);
     const state: RequestItemState = applied ? 'applied' : found === undefined ? 'waiting' : 'answered';
-    return { uid, id: item?.id ?? null, vid, state, action, words: found?.answer.words ?? null };
+    return { uid, id: item?.id ?? null, vid, state, action, words: found?.answer.words ?? null, answer: found?.answer.id ?? null };
   });
   const by = latestVersion(request).by;
   return {

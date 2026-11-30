@@ -223,6 +223,7 @@ export const requestStatusSchema = z.strictObject({
       state: z.enum(['waiting', 'answered', 'applied']),
       action: z.enum(DELEGATED_ACTIONS).nullable(),
       words: z.string().nullable(),
+      answer: id.nullable(),
     }),
   ),
 });
