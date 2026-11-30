@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "SRV-SEC-02",
+  "uid": "3HQJN6BG",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "SRV",
+      "sub": "SEC",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "2mCS0VPV",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to start the local server when an agent environment variable such as CLAUDECODE is set.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Human path\" (a speed bump, not proof); packages/srs-studio/src/serve/agent-env.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

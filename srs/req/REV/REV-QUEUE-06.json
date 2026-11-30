@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-QUEUE-06",
+  "uid": "X053KZAV",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "QUEUE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "s5tvNowO",
+      "basis": null,
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "Submitting the review queue shall name the exact items and versions decided, confirm the counts, flag stale items, and write the rest.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #15"
+      }
+    }
+  ],
+  "rulings": []
+}

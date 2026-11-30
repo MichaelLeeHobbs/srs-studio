@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "near-duplicate.min-words",
+  "uid": "Q7VQ9DDB",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Ir6Ukw0t",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "content words a requirement needs before it is compared for near duplicates",
+        "default": 5,
+        "unit": "words",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "Short texts share most of their words by chance; below five content words the similarity score is noise."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/checks/near-duplicate.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

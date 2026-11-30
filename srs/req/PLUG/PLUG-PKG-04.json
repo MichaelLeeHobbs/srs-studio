@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PLUG-PKG-04",
+  "uid": "03ZN8F2W",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:39.223Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-bXnH9Os6",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PLUG",
+      "sub": "PKG",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "D265Ac5X",
+      "basis": null,
+      "at": "2026-11-30T16:05:39.223Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-bXnH9Os6",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The plugin's MCP server shall start on Windows, macOS and Linux from the same manifest entry.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): issue #20 \"npx on Windows\" (Claude Code on Windows can't spawn npx directly)."
+      }
+    }
+  ],
+  "rulings": []
+}

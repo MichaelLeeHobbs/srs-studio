@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PROJ-INIT-06",
+  "uid": "ZJRJBGPA",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PROJ",
+      "sub": "INIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "a6g2MASO",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to start a project in a folder that already has a project config, leaving the existing config unchanged.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/flows/init.node.ts (already-initialized)"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "MCP-TOOL-01",
+  "uid": "DK9MVCD4",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "MCP",
+      "sub": "TOOL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "NnakWBeh",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall serve agent tools over MCP on standard input and output, offering exactly search, get, propose, edit, move, check, describe, delegate, accept_under_delegation, reject_under_delegation, defer_under_delegation, request_accept, request_status, apply_answer and record_verdict.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Surfaces\"; issue #10"
+      }
+    }
+  ],
+  "rulings": []
+}

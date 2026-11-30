@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-MOD-04",
+  "uid": "GRJET1ZV",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "MOD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "sqIdANxf",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report an item from a pack the project has not pinned, and an item marked as not applying without a reason.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (pack-unpinned, applicability-reason)"
+      }
+    }
+  ],
+  "rulings": []
+}

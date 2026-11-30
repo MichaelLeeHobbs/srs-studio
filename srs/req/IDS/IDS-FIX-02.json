@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "IDS-FIX-02",
+  "uid": "W7F627B6",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "IDS",
+      "sub": "FIX",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Mm4lwrQu",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to renumber a requirement that has any human ruling, or an Accepted ruling on the default branch, after fetching the default branch.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #5"
+      }
+    }
+  ],
+  "rulings": []
+}

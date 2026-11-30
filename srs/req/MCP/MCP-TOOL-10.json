@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "MCP-TOOL-10",
+  "uid": "3462NJ2S",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "MCP",
+      "sub": "TOOL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "WtUReJi1",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content and the version id it was edited from, and shall refuse the edit when a newer version exists.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit); skills/srs/SKILL.md \"Mode 2\""
+      }
+    }
+  ],
+  "rulings": []
+}

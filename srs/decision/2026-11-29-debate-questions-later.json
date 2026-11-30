@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-debate-questions-later",
+  "uid": "SMJYM67A",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "ukI4wIEx",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Answering debate questions in the client is later; proposals carry a round id",
+        "text": "Answering a debate's numbered questions in the client is later; for now they are answered in chat. Proposals from a debate carry the debate round, so the client can filter by it."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 4"
+      }
+    }
+  ],
+  "rulings": []
+}

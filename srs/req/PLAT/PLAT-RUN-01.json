@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PLAT-RUN-01",
+  "uid": "PQ6HEYGD",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PLAT",
+      "sub": "RUN",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "M1RcTAZb",
+      "basis": null,
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall run on Node.js 22.12 or later.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "package.json engines; issue #2"
+      }
+    }
+  ],
+  "rulings": []
+}

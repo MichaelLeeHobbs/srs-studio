@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "pending",
+  "uid": "423EYR7Y",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "4K7TF59z",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "pending",
+        "definition": "A version written after what builders build to that has no ruling yet."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1"
+      }
+    }
+  ],
+  "rulings": []
+}

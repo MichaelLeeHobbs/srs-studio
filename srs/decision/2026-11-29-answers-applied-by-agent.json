@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-answers-applied-by-agent",
+  "uid": "ASWZGS45",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "u172oAKx",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Request answers are applied by the agent in its own tree",
+        "text": "The owner's answer to an accept request is applied by the requesting agent's own tools in its own worktree. The local server never writes into another worktree. Lost option: the server applying answers across worktrees, which would let one process write into trees it does not own."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 6"
+      }
+    }
+  ],
+  "rulings": []
+}

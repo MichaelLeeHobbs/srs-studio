@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "user-class",
+  "id": "agent",
+  "uid": "J2T53751",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "u1mw0OT2",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Agent",
+        "description": "An AI coding agent working through the MCP tools or the command line. Proposes, edits, moves and checks; rules only under a delegation or an answered request."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Threat model\""
+      }
+    }
+  ],
+  "rulings": []
+}

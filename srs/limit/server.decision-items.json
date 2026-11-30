@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "server.decision-items",
+  "uid": "KFM3V85D",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "FDmqQTxv",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "items in one decision submit or bulk decision",
+        "default": 10000,
+        "unit": "items",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "Five times the largest real SRS seen (about 1,900 rows), so a whole-project bulk decision fits while a runaway client cannot queue unbounded work."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/http/constants.ts MAX_DECISION_ITEMS"
+      }
+    }
+  ],
+  "rulings": []
+}

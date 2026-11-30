@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "user-class",
+  "id": "verifier",
+  "uid": "JPXBY0X6",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "llU9nY2H",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Verifier",
+        "description": "An agent or person who records whether the code meets a requirement's accepted version, and who did not build it."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8 (verdict op); skills/srs-verify"
+      }
+    }
+  ],
+  "rulings": []
+}

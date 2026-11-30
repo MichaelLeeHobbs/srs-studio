@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-version-numbers-count-wording",
+  "uid": "JGKH6NX0",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "tGmfCXxB",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Version numbers count wording changes only",
+        "text": "A version number counts wording changes only. Accepting, rejecting, deferring and moving an item are timeline entries, not versions, so \"v3 accepted, v4 waiting\" reads the same however many decisions and moves happened. Lost option: one number per event, which would renumber verdicts and citations on every ruling."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 1"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "git.command-timeout",
+  "uid": "C4KV94V1",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "yLeyn8BO",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "time one git command may run before it is stopped",
+        "default": 30,
+        "unit": "seconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "A hung git process (a credential prompt, a network fetch) must not hang an agent's tool call."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/git/reader.node.ts COMMAND_TIMEOUT_MS"
+      }
+    }
+  ],
+  "rulings": []
+}

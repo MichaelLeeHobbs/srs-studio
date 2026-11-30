@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "area",
+  "id": "PLAT",
+  "uid": "26CPQF5B",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "QsnYjb4g",
+      "basis": null,
+      "at": "2026-11-30T16:05:27.965Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-TCNDg81t",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Platform and distribution",
+        "description": "Where srs-studio runs, how it is packaged and released, and the CI template projects call."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #2; issue #20"
+      }
+    }
+  ],
+  "rulings": []
+}

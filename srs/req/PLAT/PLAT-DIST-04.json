@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PLAT-DIST-04",
+  "uid": "85JBZA0A",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:39.223Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-bXnH9Os6",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PLAT",
+      "sub": "DIST",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "3GWlzGQs",
+      "basis": null,
+      "at": "2026-11-30T16:05:39.223Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-bXnH9Os6",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall be released by a script that publishes @srs-studio/core and srs-studio, and the plugin manifest and the reusable CI workflow shall pin the released version.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): issue #20 \"Release script and first publish\"."
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "IDS-MIGR-02",
+  "uid": "73ESQYTN",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "IDS",
+      "sub": "MIGR",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "N0TUHAlE",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall bring an old markdown SRS in only through proposals that the owner then rules on in the review client, with no importer that writes rulings.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-rulings-only-in-client",
+        "quote": null,
+        "note": "epic #1 \"Decided, don't reopen\" (no importer); design comment \"Decisions taken\" 2"
+      }
+    }
+  ],
+  "rulings": []
+}

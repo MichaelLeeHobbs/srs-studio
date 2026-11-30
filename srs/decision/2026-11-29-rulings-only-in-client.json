@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-rulings-only-in-client",
+  "uid": "VGGZV8Z9",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "nfpnutZK",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Accept, reject and defer only in the review client",
+        "text": "Owner decisions are made only in the review client. Migrating an old SRS therefore waits for the owner's bulk decisions in the client instead of an importer writing rulings. Lost options: a CLI accept, an importer that marks rows Accepted."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 2"
+      }
+    }
+  ],
+  "rulings": []
+}

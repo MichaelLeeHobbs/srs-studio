@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-out-of-scope-importer",
+  "uid": "1J1DR02X",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "QGHzKeCq",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Out of scope: an importer from the old markdown format",
+        "text": "srs-studio will not ship an importer that reads a markdown SRS and writes items. An old SRS migrates once, by an agent proposing its rows with their existing IDs, and the owner rules on them in bulk in the review client. An importer would either write rulings no human made or duplicate the propose path.\nSRS: none"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Out of scope\" and \"Decided, don't reopen\"; design comment \"Decisions taken\" 2"
+      }
+    }
+  ],
+  "rulings": []
+}

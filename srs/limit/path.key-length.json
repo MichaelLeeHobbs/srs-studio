@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "path.key-length",
+  "uid": "Z8K7BEB7",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "r6mj7iCz",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "characters in an item key that maps to a file name",
+        "default": 200,
+        "unit": "characters",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "Keeps the full path under Windows' 260-character limit in a typical checkout."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/kinds/paths.ts MAX_KEY_LENGTH"
+      }
+    }
+  ],
+  "rulings": []
+}

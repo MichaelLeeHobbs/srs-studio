@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-out-of-scope-cli-accept",
+  "uid": "137061NQ",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "LlHPQ4Tc",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Out of scope: accepting, rejecting or deferring from the command line",
+        "text": "srs-studio will not offer accept, reject or defer as commands. Owner decisions happen only in the review client, so no agent shell can reach them through a supported surface. Lost options: a CLI accept guarded by a prompt (an agent can answer prompts).\nSRS: none"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Decided, don't reopen\"; issue #9 \"Stop and ask\""
+      }
+    }
+  ],
+  "rulings": []
+}

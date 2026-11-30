@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "store.lock-stale",
+  "uid": "6PNBJAR9",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "RrWcpD8n",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "age after which a file lock is treated as left behind by a dead writer",
+        "default": 30,
+        "unit": "seconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "A crashed process must not block writes forever; three times the lock wait leaves a live writer ample time."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/store/fs.node.ts LOCK_STALE_MS"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "near-duplicate.threshold",
+  "uid": "ASV45GNH",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "9KacZQ8n",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "word-set similarity at which two requirements are near duplicates",
+        "default": 0.6,
+        "unit": null,
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "Carried from the markdown lint, where 0.6 caught real duplicates in a 1,900-row SRS without flooding reviewers."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/checks/near-duplicate.ts; design comment on #1 \"Checks\""
+      }
+    }
+  ],
+  "rulings": []
+}

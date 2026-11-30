@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "sub-area",
+  "id": "IDS-MIGR",
+  "uid": "4MWXNWP8",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "MnorXBGM",
+      "basis": null,
+      "at": "2026-11-30T16:05:27.965Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-TCNDg81t",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Migrating an old SRS",
+        "description": "Bringing a markdown SRS in once with its existing IDs."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #5; skills/srs/references/migration.md"
+      }
+    }
+  ],
+  "rulings": []
+}

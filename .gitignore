@@ -17,3 +17,5 @@ CLAUDE.local.md
 
 # Playwright MCP output
 .playwright-mcp/
+srs/**/*.lock
+srs/**/*.tmp

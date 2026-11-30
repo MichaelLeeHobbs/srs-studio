@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "sub-area",
+  "id": "PLUG-PKG",
+  "uid": "PB0KBNHA",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "njlzouHG",
+      "basis": null,
+      "at": "2026-11-30T16:05:27.965Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-TCNDg81t",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Plugin package",
+        "description": "The manifest, its MCP server declaration and the test that keeps skills honest."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #13; AGENTS.md \"Plugin\""
+      }
+    }
+  ],
+  "rulings": []
+}
