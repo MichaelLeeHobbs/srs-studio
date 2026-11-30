@@ -40,4 +40,4 @@ disagreement is itself a question for the owner.
 
 For each of the 3 to 5 areas: its purpose in one line, how many requirements are waiting, and any
 conflicts between sources as numbered questions with your recommended answer. They review the
-requirements in the client's queue. Keep a running list of areas not yet proposed so nothing is skipped.
+requirements in the client's queue, which they open by running `srs-studio serve` in their own terminal. Keep a running list of areas not yet proposed so nothing is skipped.

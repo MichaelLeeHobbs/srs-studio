@@ -46,8 +46,9 @@ are never handed out again, and the owner may want the history.
 
 ## Hand-off to the owner
 
-The owner rules on everything in the client's review queue, in bulk. Give them, per area, counts by old
-status and the IDs, so they can rule fast:
+The owner rules on everything in the review queue of the client, in bulk: tell them to run
+`srs-studio serve` in their own terminal (it won't start in an agent's shell) and open the queue. Give
+them, per area, counts by old status and the IDs, so they can rule fast:
 
 ```
 AUTH: 12 requirements. Old status: Accepted 9 (AUTH-USR-01, 03, 04 ...), Superseded 1 (AUTH-USR-02,

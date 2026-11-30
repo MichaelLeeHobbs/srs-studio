@@ -37,7 +37,8 @@ propose the rule again.
 3. In the same batch where you can (or right after), propose the new requirements and `edit` the
    changed ones, each with `source.decision` set to the decision's ID and `source.quote` to the owner's
    words. Each default the decision fixes gets its own requirement.
-4. Tell the owner the decision and its requirements are waiting in the client. The decision settles the
+4. Tell the owner the decision and its requirements are waiting in the client (`srs-studio serve`, run
+   in their own terminal). The decision settles the
    behaviour, not the wording you drafted; they accept both there. If they want it done now, use
    `request_accept` for the exact versions.
 
