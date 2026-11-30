@@ -1,5 +1,7 @@
 /* The review queue. Tokens only. */
 @layer screens {
+  /* The list carries two more columns than browsing, so it takes the larger share. */
+  .queue.panes { grid-template-columns: minmax(10rem, 13rem) minmax(36rem, 1.6fr) minmax(20rem, 1fr); }
   .queue .pane-list { overflow: auto; }
   .queue .vlist { flex: 1 0 calc(var(--row-height) * 8); }
 

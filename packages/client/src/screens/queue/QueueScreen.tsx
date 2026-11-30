@@ -27,7 +27,7 @@ function decisionColumn(marks: StagedMarks): Column<ItemSummary> {
   return {
     key: 'decision',
     header: 'Your decision',
-    width: '11rem',
+    width: '9rem',
     render: (item) => {
       const mark = marks.byUid.get(item.uid);
       const problem = marks.problems.get(item.uid);
@@ -48,7 +48,7 @@ function decisionColumn(marks: StagedMarks): Column<ItemSummary> {
   };
 }
 
-const AGENT_COLUMN: Column<ItemSummary> = { key: 'agent', header: 'Agent', width: '7rem', className: 'truncate', render: (item) => item.agents.join(', ') };
+const AGENT_COLUMN: Column<ItemSummary> = { key: 'agent', header: 'Agent', width: '6rem', className: 'truncate', render: (item) => item.agents.join(', ') };
 
 function GroupNav({ groups, current }: { readonly groups: readonly QueueGroup[]; readonly current: string | null }) {
   const go = (event: MouseEvent<HTMLAnchorElement>, key: string) => {
