@@ -1,57 +1,12 @@
-import { DELEGATED_ACTIONS, type DecisionResult, type DelegatedAction, type ItemSummary } from '@srs-studio/core';
+import type { DecisionResult, DelegatedAction, ItemSummary, StagedMark } from '@srs-studio/core';
 
-// A decision the owner has staged but not submitted: one exact version of one item. Marks live in
-// localStorage so a reload or a crash keeps a half-done review; they are keyed by tree (the project uid)
-// and by uid + vid, so a mark never moves to another version on its own.
-export interface StagedMark {
-  readonly uid: string;
-  readonly vid: string;
-  readonly id: string;
-  readonly action: DelegatedAction;
-  // The item's lastRid when marked; a ruling written since makes the mark stale.
-  readonly seen: string | null;
-  // The item's newest version when marked; a newer one written since makes the mark stale.
-  readonly latestVid: string;
-  readonly at: string;
-}
+// Marks are stored by the server per project (api/owner-state.ts), keyed by uid + vid, so a mark never
+// moves to another version on its own.
+export type { StagedMark };
 
 export type MarkState = 'fresh' | 'gone' | 'ruled' | 'newer';
 
 export const markKey = (uid: string, vid: string): string => `${uid}/${vid}`;
-
-export const marksStorageKey = (tree: string): string => `srs-studio.marks.${tree}`;
-
-function isMark(value: unknown): value is StagedMark {
-  if (typeof value !== 'object' || value === null) return false;
-  const mark = value as Record<string, unknown>;
-  return (
-    typeof mark['uid'] === 'string' &&
-    typeof mark['vid'] === 'string' &&
-    typeof mark['id'] === 'string' &&
-    typeof mark['latestVid'] === 'string' &&
-    typeof mark['at'] === 'string' &&
-    (mark['seen'] === null || typeof mark['seen'] === 'string') &&
-    DELEGATED_ACTIONS.some((action) => action === mark['action'])
-  );
-}
-
-export function readMarks(storage: Storage, tree: string): StagedMark[] {
-  try {
-    const parsed: unknown = JSON.parse(storage.getItem(marksStorageKey(tree)) ?? '[]');
-    return Array.isArray(parsed) ? parsed.filter(isMark) : [];
-  } catch {
-    return [];
-  }
-}
-
-export function writeMarks(storage: Storage, tree: string, marks: readonly StagedMark[]): void {
-  try {
-    if (marks.length === 0) storage.removeItem(marksStorageKey(tree));
-    else storage.setItem(marksStorageKey(tree), JSON.stringify(marks));
-  } catch {
-    // Storage full or blocked: marks stay in memory for this tab.
-  }
-}
 
 // Whether a mark still describes what the owner saw: compared with the item's current summary.
 export function markState(mark: StagedMark, item: ItemSummary | undefined): MarkState {

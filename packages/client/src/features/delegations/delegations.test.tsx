@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { DelegationOverviewResponse, ItemSummary } from '@srs-studio/core';
-import { act, render, screen, within } from '@testing-library/react';
+import { CLIENT_STATE_API, type ClientState, type DelegationOverviewResponse, type ItemSummary } from '@srs-studio/core';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
@@ -44,6 +44,15 @@ function base(): FakeServer {
   return server;
 }
 
+function withDelegation(stored: ClientState, patch: Partial<DelegationOverviewResponse> = {}): FakeServer {
+  const server = base();
+  server.respond('/api/snapshot', snapshotOf([...requirements(), summary({ kind: 'delegation', id: 'd-7Hq2Lm9x', area: null })]));
+  server.respond('/api/delegations', { delegations: [delegation(patch)] });
+  server.respond(`GET ${CLIENT_STATE_API.state}`, stored);
+  server.respond(CLIENT_STATE_API.seenDelegations, { ...stored, seenDelegations: ['d-7Hq2Lm9x'] });
+  return server;
+}
+
 describe('delegation toast', () => {
   it('announces a new delegation with the owner words and resolved scope, and revokes it in one click', async () => {
     const server = base();
@@ -63,6 +72,35 @@ describe('delegation toast', () => {
     await userEvent.setup().click(screen.getByRole('button', { name: 'Revoke', hidden: true }));
     expect(await screen.findByText('Revoked delegation d-7Hq2Lm9x')).toBeInTheDocument();
     expect(server.sent.filter((call) => call.method === 'POST').map((call) => call.path)).toEqual(['/api/delegations/d-7Hq2Lm9x/revoke']);
+  });
+
+  it('announces and badges an agent delegation recorded between runs when no seen set is stored', async () => {
+    render(<App store={storeWith(withDelegation({ marks: [], seenDelegations: null }))} />);
+    expect(await screen.findByText('Agent session s-7f2c may now accept sub-area RLT-ROLL')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Delegations (1 new)' })).toBeInTheDocument();
+  });
+
+  it('neither announces nor badges a delegation the owner opened in an earlier run', async () => {
+    const server = withDelegation({ marks: [], seenDelegations: ['d-7Hq2Lm9x'] });
+    render(<App store={storeWith(server)} />);
+    await screen.findByRole('navigation', { name: 'Screens' });
+    await waitFor(() => {
+      expect(server.calls).toEqual(expect.arrayContaining(['/api/delegations', CLIENT_STATE_API.state]));
+    });
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(screen.getByRole('link', { name: 'Delegations' })).toBeInTheDocument();
+    expect(screen.queryByText('Agent session s-7f2c may now accept sub-area RLT-ROLL')).toBeNull();
+  });
+
+  it('never badges a revoked delegation, even with no seen set stored', async () => {
+    const server = withDelegation({ marks: [], seenDelegations: null }, { state: 'revoked', revokedAt: '2026-11-29T15:00:00Z' });
+    render(<App store={storeWith(server)} />);
+    await screen.findByRole('navigation', { name: 'Screens' });
+    await waitFor(() => {
+      expect(server.calls).toEqual(expect.arrayContaining(['/api/delegations', CLIENT_STATE_API.state]));
+    });
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(screen.getByRole('link', { name: 'Delegations' })).toBeInTheDocument();
   });
 });
 
@@ -111,7 +149,19 @@ describe('delegations view', () => {
     await user.type(within(dialog).getByRole('textbox', { name: 'Your words' }), 'not this one');
     await user.click(within(dialog).getByRole('button', { name: 'Record my decision' }));
     expect(await screen.findByText('RLT-ROLL-01 Version 1: Rejected')).toBeInTheDocument();
-    expect(server.sent.find((call) => call.method === 'POST')?.body).toEqual({ words: 'not this one', items: [{ uid: 'ABCD0001', vid: 'vid00001', action: 'reject', seen: 'r-4Hd2' }] });
+    expect(server.sent.find((call) => call.method === 'POST' && call.path === '/api/decisions')?.body).toEqual({
+      words: 'not this one',
+      items: [{ uid: 'ABCD0001', vid: 'vid00001', action: 'reject', seen: 'r-4Hd2' }],
+    });
+  });
+
+  it('stores the delegation the owner opens with the server, so the next run does not count it as new', async () => {
+    const server = withDelegation({ marks: [], seenDelegations: null });
+    await openView(server);
+    await waitFor(() => {
+      expect(server.sent.filter((call) => call.path === CLIENT_STATE_API.seenDelegations).map((call) => call.body)).toEqual([{ ids: ['d-7Hq2Lm9x'] }]);
+    });
+    expect(screen.getByRole('link', { name: 'Delegations' })).toBeInTheDocument();
   });
 
   it('creates a standing delegation from the scope, actions and words the owner gives', async () => {

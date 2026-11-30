@@ -7,7 +7,6 @@ if (typeof window !== 'undefined') {
   afterEach(() => {
     cleanup();
     sessionStorage.clear();
-    localStorage.clear();
     history.replaceState(null, '', '/');
   });
 

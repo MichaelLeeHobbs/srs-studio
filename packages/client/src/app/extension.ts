@@ -1,9 +1,12 @@
 import type { Kind, Snapshot } from '@srs-studio/core';
 import type { ComponentType } from 'react';
 
+import type { OwnerState } from '../api/owner-state.js';
+
 export interface ScreenContext {
   readonly snapshot: Snapshot;
   readonly requestsRevision: number;
+  readonly owner: OwnerState;
 }
 
 // One top-level screen. `id` is its `view` query value; a screen whose `visible` is false has no tab and

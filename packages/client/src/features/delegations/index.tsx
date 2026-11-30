@@ -1,14 +1,13 @@
-import type { Snapshot } from '@srs-studio/core';
 import { useEffect, useRef } from 'react';
 
-import { useApiClient, useApiQuery, useSnapshot } from '../../api/react.js';
+import { unseenDelegations, type OwnerState } from '../../api/owner-state.js';
+import { useApiClient, useProject, useStore } from '../../api/react.js';
 import type { GlobalFeature, Screen } from '../../app/extension.js';
 import { plural } from '../../ui/format.js';
 import { useToast } from '../../ui/Toast.js';
 import { ReplayNotice } from '../replay/index.js';
-import { DelegationsScreen, revokeDelegation } from './DelegationsScreen.js';
-import { actionsLabel, delegationIds, grantee, scopeLabel, type Delegation } from './model.js';
-import { unseenCount } from './seen.js';
+import { DelegationsScreen, revokeDelegation, useDelegations } from './DelegationsScreen.js';
+import { actionsLabel, grantee, isLive, scopeLabel, type Delegation } from './model.js';
 
 import './delegations.css';
 
@@ -20,27 +19,27 @@ function resolvedScope(delegation: Delegation): string {
   return delegation.ids.length === 0 ? 'no items yet' : `${plural(delegation.ids.length, 'item')}: ${shown}${more}`;
 }
 
-// Mounted once at the app root: a toast with one-click Revoke for every delegation an agent records while
-// the client is open, and the replay notice.
+// Mounted once at the app root: a toast with one-click Revoke for every live delegation an agent recorded
+// that the owner has not opened, including ones recorded while no client was open, and the replay notice.
 export const DelegationsFeature: GlobalFeature = function DelegationsFeature() {
-  const snapshot = useSnapshot();
+  const store = useStore();
+  const { owner } = useProject();
   const client = useApiClient();
   const toast = useToast();
-  const ids = delegationIds(snapshot);
-  const delegations = useApiQuery(`delegation-ids:${ids.join(',')}`, async (api, signal) => (await api.delegations(signal)).delegations);
-  const announced = useRef<Set<string> | null>(null);
+  const delegations = useDelegations();
+  const announced = useRef(new Set<string>());
+
+  useEffect(() => {
+    if (delegations.data !== null) store.owner.setLiveDelegations(delegations.data.filter(isLive).map((delegation) => delegation.id));
+  }, [delegations.data, store]);
 
   useEffect(() => {
     if (delegations.data === null) return;
-    if (announced.current === null) {
-      announced.current = new Set(delegations.data.map((delegation) => delegation.id));
-      return;
-    }
+    const unseen = new Set(unseenDelegations(owner));
     for (const delegation of delegations.data) {
-      if (announced.current.has(delegation.id)) continue;
-      announced.current.add(delegation.id);
       // The owner's own standing delegations are announced by the form that made them.
-      if (delegation.by.role === 'human' || delegation.state === 'revoked') continue;
+      if (!unseen.has(delegation.id) || announced.current.has(delegation.id) || delegation.by.role === 'human') continue;
+      announced.current.add(delegation.id);
       toast.show({
         id: `delegation-${delegation.id}`,
         title: `${grantee(delegation)} may now ${actionsLabel(delegation.actions)} ${scopeLabel(delegation.scope)}`,
@@ -53,29 +52,25 @@ export const DelegationsFeature: GlobalFeature = function DelegationsFeature() {
         },
       });
     }
-  }, [delegations.data, client, toast]);
+  }, [delegations.data, owner, client, toast]);
 
   return <ReplayNotice screen={delegationsScreen.id} />;
 };
 
-// The screen's `visible` sees each new snapshot just before the tab title is read, so it keeps the
-// delegation ids for the title's "new" count; the shell gives `title` no other input.
-let latest: { readonly project: string; readonly ids: readonly string[] } | null = null;
-
-function remember(snapshot: Snapshot): void {
-  latest = { project: snapshot.config.project.uid, ids: delegationIds(snapshot) };
-}
+// The screen's `visible` sees each new context just before the tab title is read, so it keeps the owner
+// state for the title's "new" count; the shell gives `title` no other input.
+let latest: OwnerState | null = null;
 
 export const delegationsScreen: Screen = {
   id: 'delegations',
   get title() {
-    const unseen = latest === null ? 0 : unseenCount(latest.project, latest.ids);
+    const unseen = latest === null ? 0 : unseenDelegations(latest).length;
     return unseen === 0 ? 'Delegations' : `Delegations (${String(unseen)} new)`;
   },
   key: 'd',
   // Shown with the first requirement too, so the owner can create a standing delegation before any agent asks.
-  visible: ({ snapshot }) => {
-    remember(snapshot);
+  visible: ({ snapshot, owner }) => {
+    latest = owner;
     return snapshot.items.some((item) => item.kind === 'delegation' || item.kind === 'requirement');
   },
   Component: DelegationsScreen,

@@ -18,7 +18,10 @@ import {
   type Version,
 } from '@srs-studio/core';
 
+import { marksPatchSchema, seenDelegationsPatchSchema } from '@srs-studio/core';
+
 import { BOOT_PAGE, type ClientAssets } from './boot.js';
+import { markDelegationsSeen, patchMarks, readClientState } from './client-state.js';
 import { decide, newBulkId, type DecisionContext, type Jobs } from './decisions.js';
 import type { EventHub } from './events.js';
 import { HttpError, readJsonBody } from './security.js';
@@ -313,7 +316,34 @@ const routes: readonly Route[] = [
       sendJson(call.response, 200, await ctx.channel.call('check', { scope }));
     },
   },
+  ...clientStateRoutes(),
 ];
+
+function clientStateRoutes(): Route[] {
+  return [
+    {
+      method: 'GET',
+      pattern: /^\/api\/client-state$/,
+      handle: async (ctx, { response }) => {
+        sendJson(response, 200, await readClientState(ctx.project.paths));
+      },
+    },
+    {
+      method: 'POST',
+      pattern: /^\/api\/client-state\/marks$/,
+      handle: async (ctx, call) => {
+        sendJson(call.response, 200, await patchMarks(ctx.project.paths, await body(call, marksPatchSchema)));
+      },
+    },
+    {
+      method: 'POST',
+      pattern: /^\/api\/client-state\/seen-delegations$/,
+      handle: async (ctx, call) => {
+        sendJson(call.response, 200, await markDelegationsSeen(ctx.project.paths, await body(call, seenDelegationsPatchSchema)));
+      },
+    },
+  ];
+}
 
 export interface Matched {
   readonly route: Route;

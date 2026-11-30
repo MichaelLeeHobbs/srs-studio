@@ -19,13 +19,14 @@ Check a shared piece here before you write a helper or component; extend it with
 | `features/delegations/index.tsx` | `delegationsScreen: Screen`, `DelegationsFeature: GlobalFeature` | same |
 | `screens/item/index.tsx` | `RequirementDetail(props: DetailProps)`, `NewRequirement()` | browse detail pane (`app/details.ts`); `?item=new` shows `NewRequirement` |
 
-`Screen` (`app/extension.ts`): `{ id, title, key?, visible({ snapshot, requestsRevision }), Component }`. A
+`Screen` (`app/extension.ts`): `{ id, title, key?, visible({ snapshot, requestsRevision, owner }), Component }`. A
 screen whose `visible` is false has no tab and its address falls back to browsing.
 
 ## Data (`src/api`)
 
-- `ApiClient` (`client.ts`): one method per server route (`snapshot`, `snapshotOf`, `item`, `diff`, `save`, `revert`, `decisions`, `startBulkJob`, `job`, `requests`, `answer`, `orphans`, `applyOrphan`, `delegate`, `revokeDelegation`, `replayPreview`, `replayConfirm`, `findings`); sends the token, checks every answer against core's http schemas, throws `ApiError {status, code, message, fix}` (`status` 0 = server unreachable).
-- `ProjectStore` (`store.ts`): the snapshot plus the event channel; a `changed` event re-reads only the named items (`/api/snapshot?only=`) and keeps every other summary's object identity; `rescan` or a gap in `seq` re-reads everything.
+- `ApiClient` (`client.ts`): one method per server route (`snapshot`, `snapshotOf`, `item`, `diff`, `save`, `revert`, `decisions`, `startBulkJob`, `job`, `requests`, `answer`, `orphans`, `applyOrphan`, `delegate`, `revokeDelegation`, `replayPreview`, `replayConfirm`, `findings`, `clientState`, `patchMarks`, `markDelegationsSeen`); sends the token, checks every answer against core's http schemas, throws `ApiError {status, code, message, fix}` (`status` 0 = server unreachable).
+- `ProjectStore` (`store.ts`): the snapshot plus the event channel; a `changed` event re-reads only the named items (`/api/snapshot?only=`) and keeps every other summary's object identity; `rescan`, a gap in `seq` or the channel's first `hello` re-reads everything; a changed verdict also re-reads its requirement.
+- Owner state (`owner-state.ts`, `ProjectStore.owner`, `useProject().owner`): staged marks and the delegations the owner has opened, stored by the server (`/api/client-state`) because localStorage does not survive serve's random port. `unseenDelegations(owner)`: live delegations not opened yet; with no stored seen set, every live one. `src/no-local-storage.test.ts` refuses `localStorage` in client code.
 - Hooks (`react.tsx`): `useProject()` → `{status, snapshot, connection, revision, changed, requestsRevision}`; `useSnapshot()`; `useItemSummary(kind, id)`; `useItemView(kind, id)` → `{data, error, loading}`, re-read when that item changes; `useCanAct()`; `useServerEvents(listener)` for `job` and `requests` events; `useApiClient()`.
 - `connection`: `live`, `stopped` (server gone: screen stays readable, actions off, banner shown), `ended` (token from an earlier run).
 
@@ -35,7 +36,7 @@ Query parameters only (the server serves the client at `/`). `useSearch()`, `nav
 
 ## Decide primitives (`src/app/decide`)
 
-- `useStagedMarks()` → `{marks, byUid, states, problems, stage(item, vid, action), unstage(uids), submit(words, marks?)}`. Marks live in localStorage per tree (project uid) and per uid + vid, one per item; `states` says `fresh`, `ruled` (someone ruled since), `newer` (a newer version since) or `gone`; `submit` sends fresh marks with the owner's words as typed, drops the applied ones and keeps the server's reason for each stale or failed one in `problems`.
+- `useStagedMarks()` → `{marks, byUid, states, problems, stage(item, vid, action), unstage(uids), submit(words, marks?)}`, used by the review queue (the requirement detail and the requests drawer decide directly, without staging). The server keeps marks per project next to the journal (`ProjectStore.owner`), per uid + vid, one per item, so a restart on a new port keeps them; `states` says `fresh`, `ruled` (someone ruled since), `newer` (a newer version since) or `gone`; `submit` sends fresh marks with the owner's words as typed, drops the applied ones and keeps the server's reason for each stale or failed one in `problems`.
 - `MARK_STATE_TEXT[state]`: the plain-words warning to show beside a stale mark. `toDecisionItems(marks)` builds the body for `ApiClient.startBulkJob`.
 
 ## Shared UI (`src/ui`, named as the visual language names them)
@@ -53,7 +54,7 @@ Query parameters only (the server serves the client at `/`). `useSearch()`, `nav
 - `Drawer({open, title, onClose, footer?})`: modal panel from the inline-end edge.
 - `ToastProvider` + `useToast()` → `{show({id?, title, detail?, action?, timeoutMs?}), dismiss(id)}`: polite, never takes focus.
 - `ActionButton({tone?})`, `WeightyButton({count, label, tone?})` ("Accept 23", disabled at 0); both are disabled while `ActionsGate` says actions are off (server stopped).
-- `useKeyBindings([{keys, label, group, run?}])`: registers keys ("x" or "g x") while mounted; `?` lists them all. `Kbd`.
+- `useKeyBindings([{keys, label, group, run?}])`: registers keys ("x" or "g x") while mounted; `?` lists them all. `Kbd`. `useSequencePending()`: a component with its own keys skips them while a two-key sequence is part-typed (VirtualList does).
 - `formatWhen(iso)`, `humanize(name)`, `plural(count, one, many?)`.
 - `KindView({kind, id})`, `FieldList({kind, content})` (`screens/kind`): the generic read-only view of any item.
 

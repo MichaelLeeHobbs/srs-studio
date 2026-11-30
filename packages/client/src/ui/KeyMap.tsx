@@ -12,10 +12,20 @@ export interface KeyBinding {
   readonly run?: () => void;
 }
 
+const SEQUENCE_MS = 1200;
+
 class KeyRegistry {
   private readonly bindings = new Map<symbol, KeyBinding>();
   private readonly listeners = new Set<() => void>();
   private list: readonly KeyBinding[] = [];
+  private prefix: { key: string; at: number } | null = null;
+
+  // The first key of a two-key sequence typed within the last SEQUENCE_MS, or null.
+  pendingPrefix = (now: number = Date.now()): string | null => (this.prefix !== null && now - this.prefix.at < SEQUENCE_MS ? this.prefix.key : null);
+
+  setPrefix(key: string | null, now: number = Date.now()): void {
+    this.prefix = key === null ? null : { key, at: now };
+  }
 
   add(binding: KeyBinding): () => void {
     const token = Symbol(binding.keys);
@@ -47,13 +57,10 @@ function typingIn(target: EventTarget | null): boolean {
   return target.isContentEditable || target.matches('input, textarea, select');
 }
 
-const SEQUENCE_MS = 1200;
-
 // Keys work anywhere except while typing in a field or while a dialog is open; "?" lists them all.
 export function KeyMapProvider({ children }: { readonly children: ReactNode }) {
   const registry = useMemo(() => new KeyRegistry(), []);
   const [helpOpen, setHelpOpen] = useState(false);
-  const prefix = useRef<{ key: string; at: number } | null>(null);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -65,8 +72,8 @@ export function KeyMapProvider({ children }: { readonly children: ReactNode }) {
         return;
       }
       const now = Date.now();
-      const pending = prefix.current !== null && now - prefix.current.at < SEQUENCE_MS ? prefix.current.key : null;
-      prefix.current = null;
+      const pending = registry.pendingPrefix(now);
+      registry.setPrefix(null);
       const bindings = registry.all().filter((binding) => binding.run !== undefined);
       const typed = pending === null ? event.key : `${pending} ${event.key}`;
       const match = bindings.find((binding) => binding.keys === typed);
@@ -76,7 +83,7 @@ export function KeyMapProvider({ children }: { readonly children: ReactNode }) {
         return;
       }
       if (pending === null && bindings.some((binding) => binding.keys.startsWith(`${event.key} `))) {
-        prefix.current = { key: event.key, at: now };
+        registry.setPrefix(event.key, now);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -96,6 +103,13 @@ export function KeyMapProvider({ children }: { readonly children: ReactNode }) {
       />
     </KeyContext>
   );
+}
+
+// For a component with its own key handling (a list's j, k, a, r): true while the owner is part-way
+// through a two-key sequence such as "g r", whose second key belongs to the key map, not the component.
+export function useSequencePending(): () => boolean {
+  const registry = useContext(KeyContext);
+  return useCallback(() => (registry?.pendingPrefix() ?? null) !== null, [registry]);
 }
 
 function useRegistry(): KeyRegistry {

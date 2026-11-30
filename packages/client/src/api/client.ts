@@ -1,6 +1,8 @@
 import {
   API,
   answerResponseSchema,
+  CLIENT_STATE_API,
+  clientStateSchema,
   decisionsResponseSchema,
   delegationResponseSchema,
   delegationsResponseSchema,
@@ -27,9 +29,11 @@ import {
   type Fix,
   type ItemRef,
   type Kind,
+  type MarksPatch,
   type ReplayConfirmRequest,
   type RevertRequest,
   type SaveRequest,
+  type SeenDelegationsPatch,
   type StandingDelegationRequest,
 } from '@srs-studio/core';
 
@@ -190,6 +194,18 @@ export class ApiClient {
 
   findings(scope: 'all' | 'branch' = 'all', signal?: AbortSignal) {
     return this.json('GET', `${API.findings}?scope=${scope}`, findingsResponseSchema, undefined, signal);
+  }
+
+  clientState(signal?: AbortSignal) {
+    return this.json('GET', CLIENT_STATE_API.state, clientStateSchema, undefined, signal);
+  }
+
+  patchMarks(input: MarksPatch) {
+    return this.json('POST', CLIENT_STATE_API.marks, clientStateSchema, input);
+  }
+
+  markDelegationsSeen(input: SeenDelegationsPatch) {
+    return this.json('POST', CLIENT_STATE_API.seenDelegations, clientStateSchema, input);
   }
 
   events(signal: AbortSignal): Promise<Response> {

@@ -1,4 +1,4 @@
-import type { DelegatedAction, ItemSummary } from '@srs-studio/core';
+import type { DelegatedAction, ItemSummary, RequestStatusResponse } from '@srs-studio/core';
 import { createElement, useCallback, useEffect, useId, useMemo, useState, type KeyboardEvent, type MouseEvent } from 'react';
 
 import { useSnapshot } from '../../api/react.js';
@@ -7,6 +7,7 @@ import { MARK_STATE_TEXT, useStagedMarks, type StagedMarks } from '../../app/dec
 import { detailFor } from '../../app/details.js';
 import { hrefFor, navigate, selectItem, useSearch, useSelection } from '../../app/router.js';
 import { ACTION_LABEL, BulkDecide } from '../../features/bulk/index.js';
+import { useRequests } from '../../features/requests/useRequests.js';
 import { ActionButton, WeightyButton } from '../../ui/actions.js';
 import { ConfirmDialog } from '../../ui/ConfirmDialog.js';
 import { FilterSelect, sameOptions } from '../../ui/FilterSelect.js';
@@ -17,7 +18,10 @@ import { EmptyState } from '../../ui/States.js';
 import type { Column } from '../../ui/VirtualList.js';
 import { Elsewhere } from './Elsewhere.js';
 import { buildGroups, decideVid, filtersKey, freezeOrder, isWaiting, newArrivals, nextOpenGroup, QUEUE_PARAM, readQueueFilters, type QueueGroup } from './model.js';
-import { elsewhereRows, requestUidsOf, useRequests } from './requests.js';
+import { elsewhereRows, requestUidsOf } from './requests.js';
+
+// The queue works without requests: the filter and the waiting list just stay empty.
+const NO_REQUESTS: readonly RequestStatusResponse[] = [];
 
 const KEY_ACTION: Readonly<Record<string, DelegatedAction>> = { a: 'accept', r: 'reject', d: 'defer' };
 
@@ -110,7 +114,7 @@ export function QueueScreen() {
   const query = search.toString();
   const selection = useSelection();
   const marks = useStagedMarks();
-  const requests = useRequests();
+  const requests = useRequests().data ?? NO_REQUESTS;
   const wordsId = useId();
 
   const filters = useMemo(() => readQueueFilters(new URLSearchParams(query)), [query]);

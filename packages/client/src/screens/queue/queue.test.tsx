@@ -1,16 +1,15 @@
 // @vitest-environment jsdom
-import { defaultConfig, enabledKinds, type ItemSummary, type Snapshot } from '@srs-studio/core';
-import { render, screen, within } from '@testing-library/react';
+import { CLIENT_STATE_API, defaultConfig, enabledKinds, type ClientState, type ItemSummary, type RequestStatusResponse, type Snapshot } from '@srs-studio/core';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { App } from '../../app/App.js';
-import { markFor, writeMarks } from '../../app/decide/index.js';
+import { markFor } from '../../app/decide/index.js';
 import { fakeServer, snapshotOf, storeWith, summary, type FakeServer } from '../../test-support.js';
 
 let tree = 0;
 
-// Marks are kept per project uid for the life of the page, so each test reviews its own project.
 function project(items: readonly ItemSummary[]): Snapshot {
   tree += 1;
   const config = defaultConfig(`ABCDEFGHJKMNPQ${String(tree).padStart(2, '0')}`);
@@ -42,10 +41,12 @@ const items = () => [
   summary({ id: 'ACCT-PROF-01', area: 'ACCT', sub: 'PROF' }),
 ];
 
-function open(snapshot: Snapshot) {
+function open(snapshot: Snapshot, ownerState: ClientState = { marks: [], seenDelegations: null }, requests: readonly RequestStatusResponse[] = []) {
   const base = fakeServer();
   base.respond('/api/snapshot', snapshot);
-  base.respond('/api/requests', { requests: [] });
+  base.respond('/api/requests', { requests });
+  base.respond(`GET ${CLIENT_STATE_API.state}`, ownerState);
+  base.respond(CLIENT_STATE_API.marks, ownerState);
   const { server, sent } = recording(base);
   const store = storeWith(server);
   render(<App store={store} />);
@@ -53,7 +54,6 @@ function open(snapshot: Snapshot) {
 }
 
 beforeEach(() => {
-  localStorage.clear();
   history.replaceState(null, '', '/?view=queue');
 });
 
@@ -123,10 +123,9 @@ describe('review queue', () => {
     const snapshot = project(rows);
     const [first, second] = rows;
     if (first === undefined || second === undefined) throw new Error('fixture');
-    writeMarks(localStorage, snapshot.config.project.uid, [markFor({ ...first, latestVid: 'Zq81mWc0' }, 'Zq81mWc0', 'accept'), markFor(second, second.latestVid, 'accept')]);
-    open(snapshot);
+    open(snapshot, { marks: [markFor({ ...first, latestVid: 'Zq81mWc0' }, 'Zq81mWc0', 'accept'), markFor(second, second.latestVid, 'accept')], seenDelegations: null });
     const grid = await screen.findByRole('grid', { name: 'Waiting in ACCT-MSET' });
-    expect(within(grid).getByText(/look again/)).toBeInTheDocument();
+    expect(await within(grid).findByText(/look again/)).toBeInTheDocument();
     expect(screen.getByText('1 mark to look at again; not sent.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Submit 1 decision' })).toBeInTheDocument();
   });
@@ -143,6 +142,81 @@ describe('review queue', () => {
     expect(within(grid).queryByText('ACCT-MSET-00')).toBeNull();
     await user.click(screen.getByRole('button', { name: '1 new' }));
     expect(within(screen.getByRole('grid', { name: 'Waiting in ACCT-MSET' })).getByText('ACCT-MSET-00')).toBeInTheDocument();
+  });
+
+  it('stores each staged mark with the server, so a restart keeps a half-done review', async () => {
+    const user = userEvent.setup();
+    const rows = items();
+    const { sent } = open(project(rows));
+    const grid = await screen.findByRole('grid', { name: 'Waiting in ACCT-MSET' });
+    grid.focus();
+    await user.keyboard('ja');
+    await waitFor(() => {
+      expect(sent.filter((call) => call.path === CLIENT_STATE_API.marks).map((call) => call.body)).toEqual([
+        { set: [expect.objectContaining({ uid: rows[0]?.uid, vid: rows[0]?.latestVid, action: 'accept' })], drop: [] },
+      ]);
+    });
+  });
+
+  it('filters by request without opening the requests drawer, and keeps the filter', async () => {
+    const user = userEvent.setup();
+    const rows = items();
+    const asked: RequestStatusResponse = {
+      request: 'q-Tz81kPq0',
+      session: 's-7f2c',
+      worktree: '/work/accounts',
+      branch: null,
+      at: '2026-11-29T14:02:11Z',
+      state: 'open',
+      items: [{ uid: rows[2]?.uid ?? '', id: rows[2]?.id ?? null, vid: rows[2]?.latestVid ?? '', state: 'waiting', action: null, words: null, answer: null }],
+    };
+    open(project(rows), undefined, [asked]);
+    await user.selectOptions(await screen.findByLabelText('Request'), 'q-Tz81kPq0');
+    expect(await screen.findByRole('grid', { name: 'Waiting in ACCT-PROF' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(new URLSearchParams(location.search).get('request')).toBeNull();
+    expect(new URLSearchParams(location.search).get('qrequest')).toBe('q-Tz81kPq0');
+  });
+
+  it('applies an orphaned answer as owner rulings only after a confirm that names the count, and says the status once', async () => {
+    const user = userEvent.setup();
+    const rows = items();
+    const answered: RequestStatusResponse = {
+      request: 'q-Tz81kPq0',
+      session: 's-7f2c',
+      worktree: '/work/accounts',
+      branch: null,
+      at: '2026-11-29T14:02:11Z',
+      state: 'answered',
+      items: rows.slice(0, 2).map((item) => ({ uid: item.uid, id: item.id, vid: item.latestVid, state: 'answered' as const, action: 'accept' as const, words: 'yes to both', answer: 'a-Xy12Zz90' })),
+    };
+    const { base, sent } = open(project(rows), undefined, [answered]);
+    base.respond('/api/orphans/apply', { ruled: [] });
+    const summaryLine = await screen.findByText('2 answers of yours not in this tree yet');
+    await user.click(summaryLine);
+    const elsewhere = summaryLine.closest('details');
+    if (elsewhere === null) throw new Error('no answers list');
+    const first = within(elsewhere).getByText(rows[0]?.id ?? '').closest('li');
+    if (first === null) throw new Error('no row');
+    expect(within(first).getAllByText(/Accepted/)).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: 'Apply 2 from q-Tz81kPq0 as my rulings' }));
+    expect(sent.some((call) => call.path === '/api/orphans/apply')).toBe(false);
+    const dialog = screen.getByRole('dialog', { name: 'Apply 2 rulings from q-Tz81kPq0 here?' });
+    await user.click(within(dialog).getByRole('button', { name: 'Apply 2' }));
+    await waitFor(() => {
+      expect(sent.find((call) => call.path === '/api/orphans/apply')?.body).toEqual({ request: 'q-Tz81kPq0', answer: 'a-Xy12Zz90' });
+    });
+  });
+
+  it('lets a two-key shortcut such as g d through from the focused grid without deciding the row', async () => {
+    const user = userEvent.setup();
+    open(project(items()));
+    const grid = await screen.findByRole('grid', { name: 'Waiting in ACCT-MSET' });
+    grid.focus();
+    await user.keyboard('j');
+    await user.keyboard('gd');
+    expect(new URLSearchParams(location.search).get('view')).toBe('delegations');
+    expect(screen.queryByText('Defer v1')).toBeNull();
   });
 
   it('runs a bulk decision over the filter as a job once the owner types the count', async () => {
