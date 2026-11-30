@@ -7,7 +7,7 @@ import type { ItemOf } from '../kinds/registry.js';
 import { newUid, newVid } from '../model/identifiers.js';
 import { randomString } from '../shared/random.js';
 import { createItem, readItem } from '../store/items.node.js';
-import { agent, config, git, requirement, ruling, tempDir } from '../store/test-support.node.js';
+import { PROCESS_SUITE_TIMEOUT_MS, agent, config, git, requirement, ruling, tempDir } from '../store/test-support.node.js';
 import { renumber } from './renumber.node.js';
 
 const writer = { by: agent, at: '2026-11-30T10:00:00Z', random: randomString };
@@ -125,7 +125,7 @@ describe('renumber with git and a remote', () => {
     await expect(renumber({ root: work, config, id: 'ACCT-MSET-12', ...writer })).rejects.toMatchObject({ code: 'default-branch-stale' });
     expect(await readItem(work, 'requirement', 'ACCT-MSET-12')).not.toBeNull();
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);
 
 describe('renumber with no git', () => {
   let root: string;

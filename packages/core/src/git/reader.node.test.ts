@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { PROCESS_SUITE_TIMEOUT_MS } from '../store/test-support.node.js';
 import { findExecutable } from './executable.node.js';
 import { GitReader, openGitReader, type GitUnavailable } from './reader.node.js';
 
@@ -135,4 +136,4 @@ describe('git reader', () => {
     await opened.close();
     await expect(opened.readFile('main', 'srs.config.json')).rejects.toMatchObject({ code: 'git-closed' });
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);

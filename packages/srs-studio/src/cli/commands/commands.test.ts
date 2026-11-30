@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { EXIT_FAILED, EXIT_OK } from '../command.js';
-import { cli, copyFixture, git, tempDir } from '../test-support.js';
+import { PROCESS_SUITE_TIMEOUT_MS, cli, copyFixture, git, tempDir } from '../test-support.js';
 
 let temp: Awaited<ReturnType<typeof tempDir>>;
 beforeEach(async () => {
@@ -75,7 +75,7 @@ describe.each([
     expect(again).not.toContain('srs/area/REQ.json');
     expect(await readFile(join(temp.dir, 'srs', 'area', 'REQ.json'), 'utf8')).toBe(area);
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);
 
 describe('propose, edit and show', () => {
   beforeEach(async () => {
@@ -203,7 +203,7 @@ describe('propose, edit and show', () => {
     expect(ran.code).toBe(EXIT_FAILED);
     expect(ran.stderr).toContain('error export-dir-refused');
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);
 
 // The fixture's owner rulings were written by hand, so they are in no journal on this machine; a remote
 // ref holding them is what makes them published rather than forged.
@@ -274,4 +274,4 @@ describe('check on the fixture project', () => {
     expect((JSON.parse(ran.stderr) as { error: { code: string } }).error.code).toBe('git-unavailable');
   });
   // These start real git processes, which take seconds each on hosted Windows runners.
-}, 60_000);
+}, PROCESS_SUITE_TIMEOUT_MS);

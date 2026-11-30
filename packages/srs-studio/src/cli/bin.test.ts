@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { tempDir } from './test-support.js';
+import { PROCESS_SUITE_TIMEOUT_MS, tempDir } from './test-support.js';
 
 const packageDir = fileURLToPath(new URL('../../', import.meta.url));
 const coreDir = fileURLToPath(new URL('../../../core/', import.meta.url));
@@ -50,4 +50,4 @@ describe('the srs-studio bin, from the built package', () => {
     expect(missing.code).toBe(1);
     expect(missing.stderr).toMatch(/^error \S+: /);
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);

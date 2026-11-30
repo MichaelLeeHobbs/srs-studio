@@ -16,6 +16,7 @@ import { serializeItem, type ItemOf } from '../kinds/registry.js';
 import { randomString } from '../shared/random.js';
 import { createItem } from '../store/items.node.js';
 import { mergeItems } from '../store/merge-items.node.js';
+import { PROCESS_SUITE_TIMEOUT_MS } from '../store/test-support.node.js';
 import { checkGeneratedCommitted } from './generated.node.js';
 import { checkKeep } from './merge-loss.node.js';
 
@@ -174,7 +175,7 @@ describe('merge-loss and generated-committed checks', () => {
     const missing = await openGitReader(repo, { git: 'git-binary-that-does-not-exist' });
     expect(await checkGeneratedCommitted(missing)).toEqual([]);
   });
-}, 60_000);
+}, PROCESS_SUITE_TIMEOUT_MS);
 
 describe('merge-loss for a project in a subfolder of the repository', () => {
   let repo: string;
@@ -254,4 +255,4 @@ describe('merge-loss for a project in a subfolder of the repository', () => {
       await git(repo, 'switch', 'lossy');
     }
   });
-}, 60_000);
+}, PROCESS_SUITE_TIMEOUT_MS);

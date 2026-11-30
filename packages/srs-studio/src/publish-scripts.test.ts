@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
+import { PROCESS_SUITE_TIMEOUT_MS } from './cli/test-support.js';
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const PACKAGES = ['core', 'srs-studio'].map((name) => join(ROOT, 'packages', name));
 
@@ -41,4 +43,4 @@ describe('publish scripts', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);

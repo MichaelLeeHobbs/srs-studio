@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { isSrsError } from '../shared/errors.js';
 import { requirementContent, testProject, type TestProject } from '../ops/test-support.node.js';
-import { git, tempDir } from '../store/test-support.node.js';
+import { PROCESS_SUITE_TIMEOUT_MS, git, tempDir } from '../store/test-support.node.js';
 
 let project: TestProject;
 afterEach(async () => {
@@ -80,4 +80,4 @@ describe('runtime files in a git repository', () => {
     await mkdir(join(outside, 'md'));
     expect((await project.agent().call('export', { format: 'md', dir: join(outside, 'md') })).files).toContain('README.md');
   });
-});
+}, PROCESS_SUITE_TIMEOUT_MS);
