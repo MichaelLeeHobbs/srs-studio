@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "NOTE-MAIL-06",
+  "uid": "01JD001N",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-10T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "area": "NOTE",
+      "sub": "MAIL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000058",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "text": "Weekly summaries shall list unread mentions first.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    },
+    {
+      "n": 1,
+      "vid": "v0000059",
+      "basis": "v0000058",
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "text": "Weekly summaries shall list unread mentions before other news.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": []
+}

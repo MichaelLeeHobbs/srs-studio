@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PAY-CARD-01",
+  "uid": "01JD000Q",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-10T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "area": "PAY",
+      "sub": "CARD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000025",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "text": "Checkout shall accept Visa and Mastercard credit cards through the payment provider's hosted fields.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-0021",
+      "after": null,
+      "vid": "v0000025",
+      "n": 1,
+      "status": "Accepted",
+      "at": "2026-11-20T10:00:00Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-fix1"
+      },
+      "words": "yes"
+    }
+  ]
+}

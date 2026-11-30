@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "verdict",
+  "id": "PAY-CARD-02",
+  "uid": "01JD001Z",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000072",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "session": "s-verify1"
+      },
+      "content": {
+        "target": {
+          "id": "PAY-CARD-02",
+          "vid": "v0000026"
+        },
+        "result": "Met",
+        "evidence": [
+          "tests/cards.spec.ts"
+        ],
+        "reason": null,
+        "builder": null
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": []
+}

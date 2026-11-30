@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "grant",
+  "id": "role.member--post.delete",
+  "uid": "01JD0023",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000076",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "holder": {
+          "type": "role",
+          "role": "member"
+        },
+        "permission": "post.delete",
+        "scope": "own",
+        "explainedBy": []
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-0061",
+      "after": null,
+      "vid": "v0000076",
+      "n": 1,
+      "status": "Accepted",
+      "at": "2026-11-20T10:00:00Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-fix1"
+      },
+      "words": "yes"
+    }
+  ]
+}

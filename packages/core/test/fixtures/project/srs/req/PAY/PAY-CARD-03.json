@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PAY-CARD-03",
+  "uid": "01JD000S",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-10T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "area": "PAY",
+      "sub": "CARD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000029",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "text": "A declined card shall show the provider's decline reason in plain words beside the card field.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-0024",
+      "after": null,
+      "vid": "v0000029",
+      "n": 1,
+      "status": "Accepted",
+      "at": "2026-11-20T10:00:00Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-fix1"
+      },
+      "words": "yes"
+    }
+  ]
+}

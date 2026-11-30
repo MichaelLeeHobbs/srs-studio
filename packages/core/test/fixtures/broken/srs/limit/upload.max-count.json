@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "upload.max-count",
+  "uid": "01JD0026",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000079",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "caps": "files in one upload",
+        "default": 5,
+        "unit": null,
+        "range": {
+          "min": 1,
+          "max": 20
+        },
+        "changeableBy": [
+          "admin"
+        ],
+        "reason": ""
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-0064",
+      "after": null,
+      "vid": "v0000079",
+      "n": 1,
+      "status": "Accepted",
+      "at": "2026-11-20T10:00:00Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-fix1"
+      },
+      "words": "yes"
+    }
+  ]
+}
