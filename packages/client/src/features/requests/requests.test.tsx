@@ -111,7 +111,7 @@ describe('requests drawer', () => {
       words: '  yes to five, not 06 ',
       items: [1, 2, 3, 4, 5].map((n) => ({ uid: uid(n), vid: vid(n), action: 'accept' })),
     });
-    expect(screen.getByText('1 row still wait for you; the request stays open.')).toBeInTheDocument();
+    expect(screen.getByText('1 row still waits for you; the request stays open.')).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Request from s-7f2c' })).toBeInTheDocument();
   });
 

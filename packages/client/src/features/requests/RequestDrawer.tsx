@@ -10,7 +10,7 @@ import { formatWhen, plural } from '../../ui/format.js';
 import { ErrorState, LoadingState } from '../../ui/States.js';
 import { StatusBadge } from '../../ui/StatusBadge.js';
 import { useToast } from '../../ui/Toast.js';
-import { closeRequest, drawerRows, openRequest, type DrawerRow } from './model.js';
+import { closeRequest, drawerRows, type DrawerRow } from './model.js';
 
 const WARNING_GLYPH = '⚠︎';
 
@@ -53,11 +53,14 @@ export function RequestDrawer({ request, status }: RequestDrawerProps) {
     try {
       const answered = await client.answer(request, { words, items: chosen.map((row) => ({ uid: row.uid, vid: row.vid, action: 'accept' as const })) });
       setTicked(new Set());
+      setWords('');
       toast.show({
         id: `answered-${request}`,
         title: `Approved ${plural(chosen.length, 'row')}`,
-        detail: answered.waiting === 0 ? 'The agent can apply your answer now.' : `${plural(answered.waiting, 'row')} still wait for you; the request stays open.`,
-        ...(answered.waiting === 0 ? {} : { action: { label: 'Open the request', onClick: () => { openRequest(request); } } }),
+        detail:
+          answered.waiting === 0
+            ? 'The agent can apply your answer now.'
+            : `${plural(answered.waiting, 'row')} ${answered.waiting === 1 ? 'still waits' : 'still wait'} for you; the request stays open.`,
         timeoutMs: 8000,
       });
       if (answered.waiting === 0) closeRequest();

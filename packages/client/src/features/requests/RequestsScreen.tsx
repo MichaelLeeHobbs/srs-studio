@@ -38,7 +38,7 @@ export function RequestsScreen() {
                 <th scope="col">Request</th>
                 <th scope="col">Asked by</th>
                 <th scope="col">When</th>
-                <th scope="col">Waiting</th>
+                <th scope="col" className="numeric">Waiting</th>
                 <th scope="col">
                   <span className="visually-hidden">Action</span>
                 </th>

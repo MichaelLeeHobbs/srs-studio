@@ -1,4 +1,4 @@
-import { createElement, useState, type MouseEvent } from 'react';
+import { createElement, useEffect, useState, type MouseEvent } from 'react';
 
 import { useApiClient, useApiQuery, useProject, useSnapshot } from '../../api/react.js';
 import { detailFor } from '../../app/details.js';
@@ -65,6 +65,14 @@ export function DelegationsScreen() {
   const list = delegations.data ?? [];
   const selectedId = search.get(DELEGATION_PARAM) ?? list[0]?.id ?? null;
   const selected = list.find((delegation) => delegation.id === selectedId) ?? null;
+  const shownByDefault = search.get(DELEGATION_PARAM) === null ? (selected?.id ?? null) : null;
+
+  // The delegation shown on arrival counts as opened; naming it in the address re-renders the tab badge.
+  useEffect(() => {
+    if (shownByDefault === null) return;
+    markSeen(project, [shownByDefault]);
+    navigate({ [DELEGATION_PARAM]: shownByDefault }, { replace: true });
+  }, [project, shownByDefault]);
 
   return (
     <div className="delegations">
@@ -221,7 +229,7 @@ function DelegationDetail({ delegation }: { readonly delegation: Delegation }) {
           <thead>
             <tr>
               <th scope="col">ID</th>
-              <th scope="col">Version</th>
+              <th scope="col" className="numeric">Version</th>
               <th scope="col">Decision</th>
               <th scope="col">When</th>
               <th scope="col">
