@@ -1,3 +1,4 @@
+export * from './actor.js';
 export * from './diff.js';
 export * from './history.js';
 export * from './identifiers.js';

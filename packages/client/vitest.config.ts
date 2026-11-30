@@ -12,5 +12,7 @@ export default defineProject({
   test: {
     name: 'client',
     include: ['src/**/*.test.{ts,tsx}'],
+    // Component tests opt into jsdom with a `@vitest-environment jsdom` docblock; the rest run in Node.
+    setupFiles: ['src/test-setup.ts'],
   },
 });

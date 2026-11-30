@@ -16,8 +16,14 @@ export const MAX_BODY_BYTES = 4 * 1024 * 1024;
 // The most items one decisions submit or bulk job may name.
 export const MAX_DECISION_ITEMS = 10_000;
 
+// The most items a partial snapshot may name; past it the client re-reads the whole snapshot.
+export const MAX_SNAPSHOT_REFS = 200;
+
 export const API = {
   snapshot: '/api/snapshot',
+  // The same snapshot narrowed to these items (each `kind/id`); a named item missing from it is gone.
+  snapshotOf: (refs: readonly { kind: string; id: string }[]) =>
+    `/api/snapshot?only=${refs.map((ref) => encodeURIComponent(`${ref.kind}/${ref.id}`)).join(',')}`,
   events: '/api/events',
   item: (kind: string, id: string) => `/api/items/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`,
   diff: (kind: string, id: string, from: string, to: string) =>

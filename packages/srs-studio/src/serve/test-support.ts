@@ -67,7 +67,8 @@ export async function harness(options: Partial<ServeOptions> = {}): Promise<Harn
   const root = await realpath(await mkdtemp(join(tmpdir(), 'srs-serve-')));
   const env: OpEnv = { now: () => new Date('2026-11-29T10:00:00.000Z'), random: seededRandom(), home: join(root, '.home') };
   await initProject(root, env);
-  const server = await startServer({ root, env: {}, opEnv: env, watch: false, ...options });
+  // No client build by default, so the placeholder is served whether or not packages/client was built.
+  const server = await startServer({ root, env: {}, opEnv: env, watch: false, clientDir: join(root, '.no-client-build'), ...options });
   const agents: { close(): Promise<void> }[] = [];
   const call = (input: CallInput) => rawCall(server.port, input);
   return {

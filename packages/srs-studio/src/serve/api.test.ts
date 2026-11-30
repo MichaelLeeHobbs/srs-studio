@@ -71,6 +71,24 @@ describe('serve API', () => {
     expect(snap.problems).toEqual([]);
   });
 
+  it('gives each summary the priority, agents and change time the browse filters read', async () => {
+    const first = summaryOf(await snapshot(h), ids[0] ?? '');
+    expect(first).toMatchObject({ priority: requirementContent('x').priority, rounds: [], verdict: null });
+    expect(first.agents.length).toBe(1);
+    expect(Number.isNaN(Date.parse(first.changedAt))).toBe(false);
+  });
+
+  it('narrows the snapshot to the items named in only, leaving out every other item', async () => {
+    const response = await h.api('GET', API.snapshotOf([{ kind: 'requirement', id: ids[1] ?? '' }, { kind: 'requirement', id: 'REQ-99' }]));
+    expect(response.status).toBe(200);
+    expect(snapshotSchema.parse(response.json()).items.map((item) => item.id)).toEqual([ids[1]]);
+  });
+
+  it('refuses a partial snapshot that names no items', async () => {
+    const response = await h.api('GET', `${API.snapshot}?only=`);
+    expect(response.status).toBe(400);
+  });
+
   it('serves one item with its history, matching the http schema', async () => {
     const response = await h.api('GET', API.item('requirement', ids[0] ?? ''));
     expect(response.status).toBe(200);

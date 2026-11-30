@@ -8,6 +8,7 @@ import {
   decisionsRequestSchema,
   diff,
   isKind,
+  MAX_SNAPSHOT_REFS,
   pathFor,
   replayConfirmRequestSchema,
   revertRequestSchema,
@@ -93,6 +94,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+// `only` is a comma list of `kind/id` refs (API.snapshotOf); item keys never contain a comma (pathFor).
+function onlyParam(value: string | null): ReadonlySet<string> | undefined {
+  if (value === null) return undefined;
+  const refs = value.split(',').filter((ref) => ref !== '');
+  if (refs.length === 0 || refs.length > MAX_SNAPSHOT_REFS) {
+    throw new HttpError(400, 'input-invalid', `only names 1 to ${String(MAX_SNAPSHOT_REFS)} items.`);
+  }
+  return new Set(refs);
+}
+
 const SEGMENT = '([^/]+)';
 
 const routes: readonly Route[] = [
@@ -126,8 +137,8 @@ const routes: readonly Route[] = [
   {
     method: 'GET',
     pattern: /^\/api\/snapshot$/,
-    handle: async (ctx, { response }) => {
-      sendJson(response, 200, await buildSnapshot(ctx.project, ctx.run));
+    handle: async (ctx, { response, query }) => {
+      sendJson(response, 200, await buildSnapshot(ctx.project, ctx.run, onlyParam(query.get('only'))));
     },
   },
   {
