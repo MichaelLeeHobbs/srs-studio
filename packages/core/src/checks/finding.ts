@@ -18,6 +18,12 @@ export function fix(verb: string, ...args: string[]): Fix {
   return { verb, args };
 }
 
+// For errors that only a hand edit or a merge leaves and no srs-studio command undoes: the fix is a git
+// command, and `verb` "git" is the one fix verb that is not an op name.
+export function gitFix(...args: string[]): Fix {
+  return { verb: 'git', args };
+}
+
 export function error(code: string, target: FindingTarget, message: string, fixWith: Fix | null = null): Finding {
   return { code, severity: 'error', message, fix: fixWith, ...target };
 }

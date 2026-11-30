@@ -107,5 +107,6 @@ describe('errors print the fix', () => {
     expect(formatFix({ verb: 'record_verdict', args: ['ACCT-01'] })).toBe('srs-studio verdict record ACCT-01');
     expect(formatFix({ verb: 'merge_items', args: ['a', 'b c'] })).toBe('srs-studio merge-items a "b c"');
     expect(formatFix({ verb: 'request_accept', args: [] })).toBe('request_accept (an MCP tool)');
+    expect(formatFix({ verb: 'git', args: ['mv', 'srs/req/A/A-01.json', 'srs/req/A/A-02.json'] })).toBe('git mv srs/req/A/A-01.json srs/req/A/A-02.json');
   });
 });

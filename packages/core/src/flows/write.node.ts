@@ -2,16 +2,17 @@ import { NearDuplicateIndex, type NearDuplicateHit } from '../checks/near-duplic
 import { nearDuplicateRows } from '../checks/project-checks.js';
 import { runChecks } from '../checks/run.js';
 import { isModuleOn } from '../config/schema.js';
-import { contentSchemaFor, keyRuleProblem, kindRegistry, type AnyItem } from '../kinds/registry.js';
+import { allocationFailed, MAX_CREATE_ATTEMPTS } from '../ids/allocator.node.js';
+import { contentSchemaFor, keyRuleProblem, kindRegistry, serializeItem, type AnyItem } from '../kinds/registry.js';
 import type { Finding } from '../kinds/types.js';
 import { newUid, newVid } from '../model/identifiers.js';
 import { OWN_OP, type Kind } from '../model/names.js';
 import type { AgentActor, Placement, Source, Suggest } from '../model/schema.js';
 import { currentPlacement, latestVersion, withdrawRefusal } from '../model/status.js';
 import { canonicalJson } from '../shared/canonical.js';
-import { SrsError } from '../shared/errors.js';
+import { isSrsError, SrsError } from '../shared/errors.js';
 import { parseOrThrow } from '../shared/validate.js';
-import { createItem } from '../store/items.node.js';
+import { createItem, writeItem, type WriteResult } from '../store/items.node.js';
 import { EMPTY_SOURCE, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type SourceInput } from './items.node.js';
 import type { ProjectContext } from './project.node.js';
 
@@ -113,7 +114,9 @@ export async function propose(ctx: ProjectContext, by: AgentActor, entries: read
   }
 
   const at = ctx.env.now().toISOString();
-  const items = entries.map((entry, index): AnyItem => {
+  const identity = entries.map(() => ({ uid: newUid(ctx.env.random), vid: newVid(ctx.env.random) }));
+  const allocated = new Map([...groups.entries()].flatMap(([key, indexes]) => indexes.map((index) => [index, JSON.parse(key) as [string, string | null]] as const)));
+  const build = (): AnyItem[] => entries.map((entry, index): AnyItem => {
     const id = ids[index] ?? '';
     const source = fullSource(entry.source);
     const content = parseOrThrow(contentSchemaFor(entry.kind, ctx.config), substituteRefs(entry.content, refs), 'input-invalid', `${entry.kind} ${id} content`);
@@ -124,15 +127,42 @@ export async function propose(ctx: ProjectContext, by: AgentActor, entries: read
       schema: 1,
       kind: entry.kind,
       id,
-      uid: newUid(ctx.env.random),
+      uid: identity[index]?.uid ?? '',
       formerly: [],
       placement,
-      versions: [{ n: 1, vid: newVid(ctx.env.random), basis: null, at, by, content, source, ...(entry.suggest === undefined ? {} : { suggest: entry.suggest }) }],
+      versions: [{ n: 1, vid: identity[index]?.vid ?? '', basis: null, at, by, content, source, ...(entry.suggest === undefined ? {} : { suggest: entry.suggest }) }],
       rulings: [],
     } as AnyItem);
   });
-  const paths: string[] = [];
-  for (const item of items) paths.push((await createItem(ctx.root, item)).path);
+  let items = build();
+  const written: WriteResult[] = [];
+  for (const [index, entry] of entries.entries()) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        written[index] = await createItem(ctx.root, items[index] as AnyItem);
+        break;
+      } catch (error) {
+        const request = allocated.get(index);
+        if (request === undefined || !isSrsError(error, 'item-exists')) throw error;
+        // Another writer created this ID between our scan and our write: take a fresh one, as allocator.create does.
+        if (attempt >= MAX_CREATE_ATTEMPTS) throw allocationFailed();
+        const [fresh] = await allocator.allocate({ area: request[0], sub: request[1] }, 1);
+        if (fresh === undefined) throw allocationFailed();
+        ids[index] = fresh;
+        if (entry.ref !== undefined) refs.set(entry.ref, fresh);
+        const before = items;
+        items = build();
+        // An entry already written may cite this one through a local reference; rewrite it to follow.
+        for (let earlier = 0; earlier < index; earlier++) {
+          const was = before[earlier] as AnyItem;
+          const now = items[earlier] as AnyItem;
+          const head = (written[earlier] as WriteResult).head;
+          if (serializeItem(was) !== serializeItem(now)) written[earlier] = await writeItem(ctx.root, now, { expectedHead: head });
+        }
+      }
+    }
+  }
+  const paths = written.map((result) => result.path);
 
   const tree = await ctx.loadTree();
   const index = new NearDuplicateIndex(nearDuplicateRows(ctx.checkProject(tree)));

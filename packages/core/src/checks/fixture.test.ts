@@ -100,6 +100,12 @@ describe('fixture project', () => {
     expect(check(brokenFiles).filter((finding) => finding.code === code)).not.toEqual([]);
   });
 
+  it('every error names the command or tool that fixes it', () => {
+    for (const finding of check(brokenFiles).filter((found) => found.severity === 'error')) {
+      expect(finding.fix, `${finding.code} ${finding.file ?? '-'}`).not.toBeNull();
+    }
+  });
+
   it('every finding carries code, message, fix, file and id', () => {
     for (const finding of check(brokenFiles)) {
       expect(finding.code).not.toBe('');

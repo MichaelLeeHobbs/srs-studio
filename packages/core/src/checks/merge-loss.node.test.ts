@@ -7,6 +7,7 @@ import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { CONFIG_FILE, defaultConfig, serializeConfig } from '../config/schema.js';
+import { GENERATED_MARKER } from '../export/markdown.js';
 import { checkProject } from '../flows/check.node.js';
 import { openProject } from '../flows/project.node.js';
 import { openGitReader, type GitReader } from '../git/reader.node.js';
@@ -225,6 +226,28 @@ describe('merge-loss for a project in a subfolder of the repository', () => {
       expect(result.findings.filter((finding) => finding.code.startsWith('lost-')).map((finding) => finding.code)).toEqual(['lost-version']);
     } finally {
       await ctx.close();
+    }
+  });
+
+  it('check reports committed export output, in the default folder or wherever the export marker shows it went', async () => {
+    await git(repo, 'switch', '-c', 'exported', 'main');
+    await mkdir(project('.srs-studio', 'markdown'), { recursive: true });
+    await writeFile(project('.srs-studio', 'markdown', 'README.md'), 'anything\n');
+    await mkdir(project('docs', 'srs'), { recursive: true });
+    await writeFile(project('docs', 'srs', 'ACCT.md'), `${GENERATED_MARKER}\n\n# Accounts\n`);
+    await writeFile(project('docs', 'guide.md'), `# Guide\n\nQuotes the marker later: ${GENERATED_MARKER}\n`);
+    await commit('exported markdown');
+    const ctx = await openProject(project(), { env: { now: () => new Date('2026-11-29T12:00:00Z'), random: randomString, home: repo } });
+    try {
+      const result = await checkProject(ctx, { scope: 'all' });
+      const generated = result.findings.filter((finding) => finding.code === 'generated-committed');
+      expect(generated.map((finding) => [finding.file, finding.severity, finding.fix])).toEqual([
+        ['.srs-studio/markdown/README.md', 'error', { verb: 'git', args: ['rm', '--cached', '--', '.srs-studio/markdown/README.md'] }],
+        ['docs/srs/ACCT.md', 'error', { verb: 'git', args: ['rm', '--cached', '--', 'docs/srs/ACCT.md'] }],
+      ]);
+    } finally {
+      await ctx.close();
+      await git(repo, 'switch', 'lossy');
     }
   });
 }, 60_000);

@@ -6,7 +6,7 @@ import type { CheckEntry, CheckProject, Finding } from '../kinds/types.js';
 import { applicabilitySchema, type Applicability } from '../model/schema.js';
 import { rulingConflicts } from '../model/status.js';
 import { isSrsError } from '../shared/errors.js';
-import { PROJECT_TARGET, error, fix, targetOf, warning } from './finding.js';
+import { PROJECT_TARGET, error, fix, gitFix, targetOf, warning } from './finding.js';
 import { NearDuplicateIndex, type NearDuplicateRow } from './near-duplicate.js';
 import { areaOf, isInterfaceRequirement, isLive, normalizeText, reviewVersion } from './text.js';
 import type { ProjectCheck, ProjectCheckContext } from './types.js';
@@ -40,7 +40,14 @@ const idFilename = perItem('id-filename', ({ file, item }) => {
     expected = pathFor(item.kind, item.id);
   } catch (cause) {
     if (!isSrsError(cause)) throw cause;
-    return [error('id-filename', targetOf({ file, item }), `${file} holds ${item.kind} "${item.id}", which has no file name: ${cause.message}`)];
+    return [
+      error(
+        'id-filename',
+        targetOf({ file, item }),
+        `${file} holds ${item.kind} "${item.id}", which has no file name: ${cause.message}; the ID was edited by hand, so put back the ID the file name says.`,
+        gitFix('diff', 'HEAD', '--', file),
+      ),
+    ];
   }
   if (expected === file) return [];
   return [
@@ -48,6 +55,7 @@ const idFilename = perItem('id-filename', ({ file, item }) => {
       'id-filename',
       targetOf({ file, item }),
       `${file} holds ${item.kind} ${item.id}, whose file is ${expected}; a file is named by its ID, so either the ID or the file name was edited by hand.`,
+      gitFix('mv', file, expected),
     ),
   ];
 });
@@ -108,7 +116,8 @@ const uidDuplicate: ProjectCheck = {
         error(
           'uid-duplicate',
           targetOf(entry),
-          `${entry.file} has uid ${entry.item.uid}, as does ${others.map((other) => other.file).join(', ')}; a uid names one item for good (a copied file keeps it), and the merge-loss check matches items by it.`,
+          `${entry.file} has uid ${entry.item.uid}, as does ${others.map((other) => other.file).join(', ')}; a uid names one item for good (a copied file keeps it), and the merge-loss check matches items by it. If ${entry.file} is the copy, remove it and propose the item instead, which gives it a uid of its own.`,
+          fix('propose'),
         ),
       ];
     });
@@ -145,7 +154,14 @@ const rulingTarget = perItem('ruling-target', (entry) => {
   return entry.item.rulings.flatMap((ruling) => {
     const version = versions.get(ruling.vid);
     if (version === undefined) {
-      return [error('ruling-target', targetOf(entry), `${entry.item.id}: ruling ${ruling.rid} (${ruling.status}) is on version ${ruling.vid}, which the item does not have.`)];
+      return [
+        error(
+          'ruling-target',
+          targetOf(entry),
+          `${entry.item.id}: ruling ${ruling.rid} (${ruling.status}) is on version ${ruling.vid}, which the item does not have; a hand edit or a merge dropped it, and the file's history holds it.`,
+          gitFix('log', '-p', '--', entry.file),
+        ),
+      ];
     }
     if (version.n === ruling.n) return [];
     return [

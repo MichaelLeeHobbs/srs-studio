@@ -53,6 +53,12 @@ describe('plugin skills', () => {
     }
   });
 
+  it('tells every skill never to call something accepted unless a ruling says so', () => {
+    for (const name of skillNames) {
+      expect(readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf8').replace(/\s+/g, ' '), name).toMatch(/Never tell the owner something is accepted unless a ruling says so/);
+    }
+  });
+
   it('links only to files that exist', () => {
     for (const { path, text } of files) {
       const targets = [...text.matchAll(/\]\(([^)#\s]+\.md)\)/g)].map((match) => match[1] ?? '');

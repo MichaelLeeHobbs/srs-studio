@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -441,6 +441,16 @@ describe('requests', () => {
 });
 
 describe('journal, replay and the authority checks', () => {
+  it('check warns about journal lines it cannot read, so a torn or hand-edited journal is noticed', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be journaled.');
+    await project.owner().call('rule', { items: [{ id, vid: (await requirement(id)).versions[0]?.vid ?? '', status: 'Accepted' }], words: 'yes' });
+    const unreadable = async () => (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'journal-unreadable');
+    expect(await unreadable()).toEqual([]);
+    await appendFile(join(project.root, '.srs-studio', 'journal.ndjson'), 'not json\n{"type":"ruling","proj');
+    expect(await unreadable()).toEqual([expect.objectContaining({ severity: 'warning', file: null, message: expect.stringMatching(/^2 lines of the journal/) as unknown })]);
+  });
+
   it('flags a hand-written human ruling and not one the server journaled', async () => {
     project = await testProject();
     const [kept = '', forged = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be kept.', 'The site shall be forged.');

@@ -1,4 +1,4 @@
-import { error, fix, targetOf } from '../../checks/finding.js';
+import { error, fix, gitFix, targetOf } from '../../checks/finding.js';
 import type { Version } from '../../model/schema.js';
 import { latestVersion } from '../../model/status.js';
 import type { CheckEntry, CheckProject, Finding, KindCheck, KindCheckContext } from '../types.js';
@@ -30,13 +30,13 @@ const verdictTarget: KindCheck<VerdictContent> = {
     const { target } = latestVersion(item).content;
     const findings: Finding[] = [];
     if (target.id !== item.id) {
-      findings.push(error('verdict-target', targetOf(context), `The verdict file for ${item.id} records a verdict on ${target.id}; each requirement keeps its verdicts in its own file.`));
+      findings.push(error('verdict-target', targetOf(context), `The verdict file for ${item.id} records a verdict on ${target.id}; each requirement keeps its verdicts in its own file, so record the verdict again on ${item.id}.`, recordFix(context)));
     }
     const requirement = project.lookup('requirement', target.id);
     if (requirement === undefined) {
-      findings.push(error('verdict-target', targetOf(context), `The verdict for ${item.id} names ${target.id}, which is not a requirement in this SRS.`));
+      findings.push(error('verdict-target', targetOf(context), `The verdict for ${item.id} names ${target.id}, which is not a requirement in this SRS; the file's history shows where the requirement went.`, gitFix('log', '-p', '--', context.file)));
     } else if (!requirement.item.versions.some((version) => version.vid === target.vid)) {
-      findings.push(error('verdict-target', targetOf(context), `The verdict for ${item.id} names version ${target.vid} of ${target.id}, which it does not have.`));
+      findings.push(error('verdict-target', targetOf(context), `The verdict for ${item.id} names version ${target.vid} of ${target.id}, which it does not have; record the verdict again on a version it has.`, recordFix(context)));
     }
     return findings;
   },

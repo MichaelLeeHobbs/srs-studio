@@ -1,6 +1,8 @@
 import { join } from 'node:path';
 
 import { delegationUnjournaledCheck, humanRulingUnjournaledCheck, requestCoverCheck, type AnswerEvidence } from '../checks/authority.js';
+import { gitFix } from '../checks/finding.js';
+import { checkGeneratedCommitted } from '../checks/generated.node.js';
 import { checkKeep } from '../checks/merge-loss.node.js';
 import type { ProjectFile } from '../checks/project.js';
 import { runChecks, type CheckResult } from '../checks/run.js';
@@ -8,7 +10,7 @@ import type { Finding } from '../kinds/types.js';
 import { SRS_DIR } from '../kinds/paths.js';
 import { isSrsError } from '../shared/errors.js';
 import { readText } from '../store/fs.node.js';
-import { unjournaledDelegations, unjournaledHumanRulings } from './journal.node.js';
+import { readJournal, unjournaledDelegations, unjournaledHumanRulings } from './journal.node.js';
 import type { ProjectContext } from './project.node.js';
 import { readAnswers, readRequests, type RequestItem } from './requests.node.js';
 
@@ -65,10 +67,29 @@ export async function checkProject(ctx: ProjectContext, input: CheckOpInput): Pr
   const result = runChecks({ config: ctx.config, files, now: ctx.env.now() }, { ...(only === undefined ? {} : { only }), extraChecks });
   const extra: Finding[] = tree.problems
     .filter((problem) => problem.code === 'unknown-file')
-    .map((problem) => ({ ...problem, severity: 'error', kind: null, id: null, file: problem.path }));
+    .map((problem) => ({ ...problem, severity: 'error', fix: problem.fix ?? gitFix('rm', '--', problem.path), kind: null, id: null, file: problem.path }));
   extra.push(
     ...malformed.map((bad): Finding => ({ severity: 'warning', code: 'request-invalid', message: `Request file ${bad.file} cannot be read: ${bad.message}`, fix: null, kind: null, id: null, file: null })),
   );
+  if (ctx.git.available) {
+    const srs = await ctx.treePath(SRS_DIR);
+    const generated = await checkGeneratedCommitted(ctx.git, { treePrefix: srs.slice(0, -SRS_DIR.length).replace(/\/$/, '') });
+    const unknown = new Set(extra.map((finding) => finding.file));
+    extra.push(...generated.filter((finding) => !unknown.has(finding.file)));
+  }
+  const { unreadable } = await readJournal(ctx);
+  if (unreadable > 0) {
+    const lines = unreadable === 1 ? '1 line' : `${String(unreadable)} lines`;
+    extra.push({
+      severity: 'warning',
+      code: 'journal-unreadable',
+      message: `${lines} of the journal at ${ctx.paths.journalFile} cannot be read (a torn last line after a crash, or a hand edit); they vouch for nothing, so a ruling or delegation only they recorded counts as unjournaled.`,
+      fix: null,
+      kind: null,
+      id: null,
+      file: null,
+    });
+  }
   if (input.keep !== undefined && input.keep.length > 0) extra.push(...(await checkKeep(ctx.git, { keep: input.keep, srsDir: await ctx.treePath(SRS_DIR) })));
   if (extra.length === 0) return result;
   const findings = [...result.findings, ...extra];
