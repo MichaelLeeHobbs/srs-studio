@@ -182,6 +182,13 @@ describe('kind registry', () => {
     expect(keyRuleProblem('sub-area', 'ACCT-MSET')).toBeNull();
   });
 
+  it('reads applicability null as left out, and writes the item without it', () => {
+    const content = kindRegistry.area.content.parse({ title: 'Accounts', applicability: null });
+    expect(content).toEqual({ title: 'Accounts' });
+    expect('applicability' in content && content.applicability !== undefined).toBe(false);
+    expect(kindRegistry.limit.content.safeParse({ caps: 'uploads', default: 1, unit: null, range: { min: null, max: null }, changeableBy: [], reason: 'r', applicability: null }).success).toBe(true);
+  });
+
   it('publishes a JSON Schema for every kind', () => {
     for (const kind of KIND_NAMES) {
       const schema = itemJsonSchema(kind);

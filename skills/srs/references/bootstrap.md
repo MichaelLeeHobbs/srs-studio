@@ -36,8 +36,41 @@ disagreement is itself a question for the owner.
   are on. Turning one on is a change to `srs.config.json`: propose it to the owner and make it only on
   their yes.
 
+- Name the product: `project.name` and `project.purpose` (one or two sentences on what it is for) in
+  `srs.config.json`. The export's title and Purpose section come from them. Propose both to the owner
+  with the first areas.
+- A name two areas use (a permission, a setting, a role, a term) goes in one registry before rows use
+  it; see [rules that cross areas](cross-cutting.md).
+
+## The limits sweep
+
+Once the first areas are reviewed, run the limits sweep in [rules that cross areas](cross-cutting.md):
+every limit the code, config and docs set, and every list a user can grow with no limit, proposed as one
+batch, each limit with its reason. Config and limits (source 7 above) feed it.
+
+## Ideas for later
+
+Roadmap items, "later" notes and open tickets the owner wants kept are requirements meant for later, not
+dropped and not mixed in with the work to accept now. Only the owner defers, so propose each one marked
+as meant for later (see [rules that cross areas](cross-cutting.md)) and tell the owner how many are
+waiting to be deferred. A capability with no area yet gets its own area. Chores go to the issue tracker.
+
 ## Putting it in front of the owner
 
 For each of the 3 to 5 areas: its purpose in one line, how many requirements are waiting, and any
 conflicts between sources as numbered questions with your recommended answer. They review the
 requirements in the client's queue, which they open by running `srs-studio serve` in their own terminal. Keep a running list of areas not yet proposed so nothing is skipped.
+
+A clean `check` on a fresh bootstrap says little: with nothing accepted, the checks that judge accepted
+wording cannot fire yet. Say so in the report, using the count `check` prints, and run `check` again after
+the owner rules.
+
+## Retire the documents the SRS replaces
+
+Bootstrap ends when every area is in front of the owner. Then list every document the SRS absorbed
+(capability lists, requirement sections of design docs, feature matrices) and, for each, which areas now
+hold its content. Propose to the owner, in one batch, to remove or cut down each one: two sources of truth
+drift apart from the first change. Remove a document only on the owner's yes, in its own change, and edit
+each requirement whose source note cites it so the note names the commit that removed it
+(`docs/capabilities.md "Lockout" (removed in 3f2a9c1)`). A document the owner keeps gets a line at its top
+naming the area that now governs it.

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "request.timeout",
+  "uid": "01JD0030",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000083",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "caps": "seconds a request may run",
+        "default": 30,
+        "unit": "seconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [
+          "admin"
+        ],
+        "fixed": true,
+        "reason": "Longer requests tie up a worker."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-0068",
+      "after": null,
+      "vid": "v0000083",
+      "n": 1,
+      "status": "Accepted",
+      "at": "2026-11-20T10:00:00Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-fix1"
+      },
+      "words": "yes"
+    }
+  ]
+}

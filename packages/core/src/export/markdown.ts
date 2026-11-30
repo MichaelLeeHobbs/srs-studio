@@ -445,8 +445,8 @@ function limitsFile(context: Context): ModuleFile {
       esc(item.id),
       esc(content.caps),
       esc(`${String(content.default)}${unit}`),
-      esc(rangeText(content.range)),
-      esc(content.changeableBy.join(', ')),
+      esc(content.fixed === true ? 'fixed' : rangeText(content.range)),
+      esc(content.fixed === true ? 'nobody (fixed)' : content.changeableBy.join(', ')),
       esc(content.reason),
       moduleItemStatus(context, item),
     ];
@@ -507,7 +507,7 @@ function moduleFiles(context: Context): ModuleFile[] {
 }
 
 function readme(context: Context, areas: readonly AreaFile[], modules: readonly ModuleFile[]): string[] {
-  const name = context.config.project.name;
+  const { name, purpose } = context.config.project;
   const plainAreas = areas.filter((file) => file.version === null);
   const interfaces = areas.filter((file) => file.version !== null);
   const lines = [
@@ -517,6 +517,7 @@ function readme(context: Context, areas: readonly AreaFile[], modules: readonly 
     '',
     '## Purpose',
     '',
+    ...(purpose === undefined ? [] : [esc(purpose), '']),
     'This SRS is the contract agents and people build toward: an accepted requirement is the definition of done for the work that meets it. It is allowed to change, and the owner decides what gets in. This copy was generated from the items in `srs/`, which stay the source of truth.',
     '',
     '## Scope',

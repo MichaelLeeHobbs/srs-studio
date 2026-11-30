@@ -1,4 +1,4 @@
-import { latestVersion, type Kind } from '@srs-studio/core';
+import { latestVersion, type Kind, type Source } from '@srs-studio/core';
 
 import { jsonOption, parseCommandArgs } from '../args.js';
 import { withAgentChannel } from '../channel.js';
@@ -23,16 +23,22 @@ Options:
   --content <json>       the whole new content instead
   --kind <kind>          the item's kind (default: requirement)
   --basis <vid>          the version you edited from; refused when the item has a newer one
-  --decision, --quote, --note, --round   where the new wording came from
+  --decision, --quote, --note, --round   where the new wording came from; given alone, they
+                         change only those parts of the source and keep the content
   --json                 print the result as JSON`,
   async run(args, io) {
     const { values, positionals } = parseCommandArgs(args, options, { min: 1, max: 1 });
     const id = positionals[0] ?? '';
     const kind = (values.kind ?? 'requirement') as Kind;
     let content = contentJson(values);
-    if (content === undefined && !hasContentFlags(values)) throw new UsageError('Nothing to change: give --text, --priority, --verify, --field or --content.');
+    const given = sourceOf(values);
+    const sourceOnly = content === undefined && !hasContentFlags(values);
+    if (sourceOnly && given === undefined) {
+      throw new UsageError('Nothing to change: give --text, --priority, --verify, --field, --content or a source flag (--decision, --quote, --note, --round).');
+    }
     const result = await withAgentChannel(io, async (channel) => {
       let basis = values.basis;
+      let source: Partial<Source> | undefined = given;
       if (content === undefined) {
         const view = await channel.call('get', { kind, id, view: 'full' });
         if (view.item === undefined) throw new Error(`get ${id} returned no item for the full view.`);
@@ -47,8 +53,9 @@ Options:
           ...(Object.keys(fields).length === 0 ? {} : { fields: { ...(isRecord(current.fields) ? current.fields : {}), ...fields } }),
         };
         basis ??= latest.vid;
+        // New wording brings its own source; a source-only fix changes just the flags given.
+        if (sourceOnly) source = { decision: latest.source.decision, quote: latest.source.quote, note: latest.source.note, ...given };
       }
-      const source = sourceOf(values);
       return channel.call('edit', {
         kind,
         id,

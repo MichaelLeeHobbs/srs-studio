@@ -89,7 +89,7 @@ function serve(access = true): FakeServer {
   const project = accessProject(access);
   server.respond('/api/snapshot', project.snapshot);
   for (const [key, view] of project.views) server.respond(`/api/items/${key.split('/').map(encodeURIComponent).join('/')}`, view);
-  server.respond('/api/findings', { findings: [UNEXPLAINED], errors: 1, warnings: 0 });
+  server.respond('/api/findings', { findings: [UNEXPLAINED], errors: 1, warnings: 0, ruled: 1, unaccepted: 0 });
   return server;
 }
 

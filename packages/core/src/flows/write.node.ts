@@ -174,8 +174,10 @@ export async function edit(ctx: ProjectContext, by: AgentActor, input: EditInput
     const source = fullSource(input.source);
     const content = parseOrThrow(contentSchemaFor(input.kind, ctx.config), input.content, 'input-invalid', `${input.kind} ${item.id} content`);
     assertPackSafe(input.kind, content, source);
-    if (canonicalJson(content) === canonicalJson(latest.content)) {
-      throw new SrsError('no-change', `That is what ${item.id} version ${String(latest.n)} already says.`);
+    // A new source on the same content is a real version: it is how a row gets linked to the decision behind it.
+    const sameSource = input.source === undefined || canonicalJson(source) === canonicalJson(latest.source);
+    if (canonicalJson(content) === canonicalJson(latest.content) && sameSource) {
+      throw new SrsError('no-change', `That is what ${item.id} version ${String(latest.n)} already says, with the same source.`);
     }
     return withVersion(item, { content, by, at: ctx.env.now().toISOString(), source }, ctx.env.random);
   });

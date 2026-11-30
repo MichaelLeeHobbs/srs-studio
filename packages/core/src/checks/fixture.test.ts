@@ -78,6 +78,7 @@ const EXPECTED: readonly (readonly [string, string])[] = [
   ['permission-ungranted', 'srs/permission/comment.pin.json'],
   ['superuser-reason', 'srs/role/root.json'],
   ['limit-reason', 'srs/limit/upload.max-count.json'],
+  ['limit-fixed', 'srs/limit/request.timeout.json'],
   ['pack-unpinned', 'srs/req/PAY/PAY-CARD-08.json'],
   ['applicability-reason', 'srs/req/NOTE/NOTE-MAIL-09.json'],
   ['module-off', 'srs/setting/site.default-locale.json'],

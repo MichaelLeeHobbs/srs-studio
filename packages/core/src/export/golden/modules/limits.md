@@ -5,3 +5,4 @@
 | Limit | Caps | Default | Range | Changeable by | Reason | Status |
 |---|---|---|---|---|---|---|
 | loan.max-renewals | Renewals per loan | 3 | 1 to 5 | admin | Keeps popular items moving | Proposed |
+| search.max-terms | Words in one catalog search | 12 | fixed | nobody (fixed) | The search index caps a query at 12 terms | Proposed |

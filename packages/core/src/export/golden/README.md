@@ -4,6 +4,8 @@
 
 ## Purpose
 
+Tidepool Library lends books and tools to its members.
+
 This SRS is the contract agents and people build toward: an accepted requirement is the definition of done for the work that meets it. It is allowed to change, and the owner decides what gets in. This copy was generated from the items in `srs/`, which stay the source of truth.
 
 ## Scope

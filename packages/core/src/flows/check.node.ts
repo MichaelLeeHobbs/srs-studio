@@ -73,5 +73,5 @@ export async function checkProject(ctx: ProjectContext, input: CheckOpInput): Pr
   if (extra.length === 0) return result;
   const findings = [...result.findings, ...extra];
   const errors = findings.filter((finding) => finding.severity === 'error').length;
-  return { findings, errors, warnings: findings.length - errors };
+  return { ...result, findings, errors, warnings: findings.length - errors };
 }

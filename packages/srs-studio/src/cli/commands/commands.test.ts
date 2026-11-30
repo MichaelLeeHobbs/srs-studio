@@ -45,7 +45,9 @@ describe.each([
     const proposed = ok(await cli(temp.dir, [...PROPOSE, '--text', 'The system shall export every requirement as markdown on request.']));
     expect(proposed).toMatch(/^Proposed REQ-01 {2}srs\/req\/REQ\/REQ-01\.json/m);
 
-    expect(ok(await cli(temp.dir, ['check']))).toContain('No findings.');
+    const checked = ok(await cli(temp.dir, ['check']));
+    expect(checked).toContain('No findings.');
+    expect(checked).toContain('Nothing accepted yet on 1 of 1 checked items, so checks that judge accepted wording');
     expect(ok(await cli(temp.dir, ['export', 'md']))).toMatch(/Wrote \d+ markdown file\(s\)/);
     expect(existsSync(join(temp.dir, '.srs-studio', 'markdown'))).toBe(true);
 
@@ -94,6 +96,14 @@ describe('propose, edit and show', () => {
     ok(await cli(temp.dir, ['edit', 'REQ-01', '--priority', 'P1']));
     const view = JSON.parse(ok(await cli(temp.dir, ['show', 'REQ-01', '--view', 'pending', '--json']))) as { pending: { content: Record<string, unknown> }[] };
     expect(view.pending.at(-1)?.content).toMatchObject({ text: 'The system shall show a requirement by its ID.', priority: 'P1', verify: 'Test' });
+  });
+
+  it('writes a new version when edit changes only the source, keeping the content and the rest of the source', async () => {
+    ok(await cli(temp.dir, [...PROPOSE, '--note', 'from the README', '--text', 'The system shall name where each row came from.']));
+    expect(ok(await cli(temp.dir, ['edit', 'REQ-01', '--decision', '2026-11-01-sources']))).toContain('REQ-01 now has version 2');
+    const view = JSON.parse(ok(await cli(temp.dir, ['show', 'REQ-01', '--view', 'pending', '--json']))) as { pending: { content: { text: string }; source: Record<string, unknown> }[] };
+    expect(view.pending.at(-1)?.content.text).toBe('The system shall name where each row came from.');
+    expect(view.pending.at(-1)?.source).toMatchObject({ decision: '2026-11-01-sources', note: 'from the README' });
   });
 
   it('refuses a stale --basis with the fix to read the item again', async () => {
@@ -167,7 +177,7 @@ describe('check on the fixture project', () => {
   it('is clean on the clean fixture once its owner rulings are on a remote, and exits 0', async () => {
     await copyFixture(temp.dir);
     publish(temp.dir);
-    expect(ok(await cli(temp.dir, ['check']))).toBe('No findings.\n');
+    expect(ok(await cli(temp.dir, ['check']))).toMatch(/^Nothing accepted yet on 3 of 47 checked items, [^\n]*\nNo findings\.\n$/);
   });
 
   it('flags hand-written owner rulings that no journal or remote holds, and exits 1', async () => {

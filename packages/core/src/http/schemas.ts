@@ -337,7 +337,13 @@ export const findingSchema = z.strictObject({
   file: z.string().nullable(),
 });
 
-export const findingsResponseSchema = z.strictObject({ findings: z.array(findingSchema), errors: z.int().min(0), warnings: z.int().min(0) });
+export const findingsResponseSchema = z.strictObject({
+  findings: z.array(findingSchema),
+  errors: z.int().min(0),
+  warnings: z.int().min(0),
+  ruled: z.int().min(0),
+  unaccepted: z.int().min(0),
+});
 
 // The client's built assets, as the bootstrap page loads them.
 export const bootManifestSchema = z.strictObject({ script: z.string().min(1), styles: z.array(z.string().min(1)) });

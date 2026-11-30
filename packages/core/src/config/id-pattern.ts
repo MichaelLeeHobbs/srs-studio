@@ -1,6 +1,6 @@
 import { AREA_CODE_PATTERN } from '../model/identifiers.js';
 import { SrsError } from '../shared/errors.js';
-import { escapeRegex } from '../shared/text.js';
+import { blankCodeSpans, escapeRegex } from '../shared/text.js';
 
 export const DEFAULT_ID_PATTERN = '{AREA}-{SUB}-{n:2}';
 
@@ -165,13 +165,18 @@ export function parseId(pattern: IdPattern, id: string): ParsedId | null {
   };
 }
 
-// Citing an item is writing its ID in the text; this finds every ID the pattern matches in free text.
-export function findIds(pattern: IdPattern, text: string): string[] {
+export interface Citation {
+  readonly id: string;
+  readonly index: number;
+}
+
+// Citing an item is writing its ID in the text, outside backticks; every such ID, in order, with its offset.
+export function findCitations(pattern: IdPattern, text: string): Citation[] {
   const unanchored = pattern.matcher.source.slice(1, -1);
   const scanner = new RegExp(`(?<![A-Za-z0-9_-])(?:${unanchored})(?![A-Za-z0-9_]|-[A-Za-z0-9])`, 'g');
-  const found: string[] = [];
-  for (const match of text.matchAll(scanner)) {
-    if (!found.includes(match[0])) found.push(match[0]);
-  }
-  return found;
+  return [...blankCodeSpans(text).matchAll(scanner)].map((match) => ({ id: match[0], index: match.index }));
+}
+
+export function findIds(pattern: IdPattern, text: string): string[] {
+  return [...new Set(findCitations(pattern, text).map((citation) => citation.id))];
 }

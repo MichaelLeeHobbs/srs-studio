@@ -105,6 +105,17 @@ describe('propose, edit and move', () => {
     await rejects(project.agent().call('edit', { id, basis: first, content: requirementContent('The site shall do three things.') }), 'stale-basis');
   });
 
+  it('writes a source-only change as a new version, and refuses an edit that changes neither content nor source', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall keep one source.');
+    const content = requirementContent('The site shall keep one source.');
+    const relinked = await project.agent().call('edit', { id, content, source: { decision: '2026-11-01-member-settings' } });
+    expect(relinked.n).toBe(2);
+    expect((await requirement(id)).versions[1]?.source.decision).toBe('2026-11-01-member-settings');
+    await rejects(project.agent().call('edit', { id, content, source: { decision: '2026-11-01-member-settings' } }), 'no-change');
+    await rejects(project.agent().call('edit', { id, content }), 'no-change');
+  });
+
   it('records a move as a placement and leaves the file where it is', async () => {
     project = await testProject();
     const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall move.');

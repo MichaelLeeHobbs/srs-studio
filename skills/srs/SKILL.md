@@ -69,7 +69,9 @@ table, framework or file name; interface specs are the exception). Every proposa
 `decision` (a decision item's ID), `quote` (the owner's words it rests on), `note` (where it came from:
 a doc, a test, a PR) and, from a debate, `round`.
 
-Cite another item by writing its ID in the text. In one `propose` batch, give an entry a `ref` such as
+Cite another item by writing its ID in the text; an ID in backticks is an example, not a citation. A
+name or limit several areas share has one home: [rules that cross areas](references/cross-cutting.md).
+In one `propose` batch, give an entry a `ref` such as
 `$lock` and other entries can write `$lock`; it becomes the allocated ID.
 
 ## Mode 1: bootstrap from an existing repo
