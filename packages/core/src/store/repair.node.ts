@@ -38,7 +38,20 @@ export async function repair(root: string, target?: { readonly kind: Kind; reado
       continue;
     }
     if (result.renumbered.length === 0 && result.droppedCopies === 0) continue;
-    await writeItem(root, result.item, { expectedHead: loaded.head });
+    if (loaded.item.id !== loaded.key) {
+      // Writing would land at the path of item.id, leaving this file behind and possibly overwriting another.
+      const mismatch = new SrsError('id-filename', `${loaded.path} holds ${loaded.item.id}; rename the file or fix the id before repair.`);
+      if (target !== undefined) throw mismatch;
+      problems.push({ path: loaded.path, code: mismatch.code, message: mismatch.message, fix: mismatch.fix });
+      continue;
+    }
+    try {
+      await writeItem(root, result.item, { expectedHead: loaded.head });
+    } catch (error) {
+      if (!isSrsError(error) || target !== undefined) throw error;
+      problems.push({ path: loaded.path, code: error.code, message: error.message, fix: error.fix });
+      continue;
+    }
     repaired.push({ path: loaded.path, renumbered: result.renumbered, droppedCopies: result.droppedCopies });
   }
   return { repaired, problems };

@@ -53,6 +53,22 @@ describe('near-duplicate index', () => {
     expect([...hits.keys()].sort()).toEqual(['ACCT-MSET-03', 'PAY-REFUND-06']);
   });
 
+  it('finds a near-duplicate on a small tree, where a quarter of the rows is under two', () => {
+    const index = new NearDuplicateIndex([ORIGINAL]);
+    expect(index.query({ text: COPY, area: 'PAY' }).map((hit) => hit.id)).toEqual(['ACCT-MSET-03']);
+  });
+
+  it('finds a near-duplicate written in non-ASCII text', () => {
+    const original: NearDuplicateRow = {
+      id: 'KONTO-EINST-01',
+      area: 'KONTO',
+      text: 'Система отправляет письмо подтверждения после изменения пароля пользователя на странице настроек.',
+      distinctFrom: [],
+    };
+    const copy = 'Система отправляет письмо подтверждения после изменения адреса пользователя на странице настроек.';
+    expect(new NearDuplicateIndex([...FILLER, original]).query({ text: copy, area: 'ZAHL' }).map((hit) => hit.id)).toEqual(['KONTO-EINST-01']);
+  });
+
   it('answers one query against 2,000 rows in under a millisecond', () => {
     const vocabulary = Array.from({ length: 4000 }, (_, i) => `word${String(i)}`);
     const rows = Array.from({ length: 2000 }, (_, i): NearDuplicateRow => ({

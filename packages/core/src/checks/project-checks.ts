@@ -194,7 +194,10 @@ const duplicateText: ProjectCheck = {
     return rows
       .filter((entry) => isSelected(entry))
       .flatMap((entry) => {
-        const others = (byText.get(normalizeText(reviewText(entry, project))) ?? []).filter((other) => other !== entry);
+        const key = normalizeText(reviewText(entry, project));
+        // Text with no letters or digits (punctuation only) normalizes to "", which is not a duplicate of anything.
+        if (key === '') return [];
+        const others = (byText.get(key) ?? []).filter((other) => other !== entry);
         if (others.length === 0) return [];
         return [
           error(

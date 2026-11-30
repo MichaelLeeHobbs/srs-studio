@@ -12,7 +12,7 @@ const STOP_WORDS = new Set(
 );
 
 export function words(text: string): string[] {
-  return text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 export function contentWords(text: string): Set<string> {

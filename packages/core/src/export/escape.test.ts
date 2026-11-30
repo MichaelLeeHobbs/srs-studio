@@ -15,6 +15,10 @@ describe('escapeMarkdown', () => {
     expect(escapeMarkdown('run `rm`')).toBe('run \\`rm\\`');
   });
 
+  it('escapes [, ] and ! so item text cannot form a link or load a remote image', () => {
+    expect(escapeMarkdown('![](https://host.invalid/beacon) [x](y)')).toBe('\\!\\[\\](https://host.invalid/beacon) \\[x\\](y)');
+  });
+
   it('escapes a backslash first, so a typed \\| stays text instead of becoming an escaped pipe', () => {
     expect(escapeMarkdown('a\\|b')).toBe('a\\\\\\|b');
   });

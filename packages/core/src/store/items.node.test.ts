@@ -157,6 +157,17 @@ describe('file lock', () => {
     await utimes(`${file}.lock`, old, old);
     expect(await withFileLock(file, () => Promise.resolve('ran'))).toBe('ran');
   });
+
+  it('lock takeover only deletes its own token: release leaves a lock another writer now holds', async () => {
+    const file = join(root, 'x.json');
+    const lock = `${file}.lock`;
+    await withFileLock(file, async () => {
+      expect(await readFile(lock, 'utf8')).toMatch(/^\d+ [0-9A-Za-z]{16}\n$/);
+      // Another writer judged this lock stale and took it over while the action ran.
+      await writeFile(lock, '424242 OtherWritersToken\n');
+    });
+    expect(await readFile(lock, 'utf8')).toBe('424242 OtherWritersToken\n');
+  });
 });
 
 // Node runs the child's TypeScript directly; this hook maps the source's ".js" import specifiers to the

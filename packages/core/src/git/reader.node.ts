@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 
 import { SrsError } from '../shared/errors.js';
+import { findExecutable } from './executable.node.js';
 import { assertRef, assertTreePath } from './refs.js';
 
 const execFileAsync = promisify(execFile);
@@ -41,9 +42,12 @@ export interface GitUnavailable {
 }
 
 export interface GitReaderOptions {
-  // The git executable; tests point it at a missing binary to exercise the no-git path.
+  // The git executable, a name looked up on PATH or an absolute path; tests point it at a missing binary
+  // to exercise the no-git path.
   readonly git?: string;
 }
+
+const GIT_NOT_FOUND: GitUnavailable = { available: false, reason: 'git-not-found', message: 'git is not installed or not on PATH.' };
 
 interface Pending {
   readonly resolve: (value: GitObject | null) => void;
@@ -115,13 +119,12 @@ export class GitReader {
   }
 
   static async open(cwd: string, options: GitReaderOptions = {}): Promise<GitReader | GitUnavailable> {
-    const git = options.git ?? 'git';
+    const git = await findExecutable(options.git ?? 'git');
+    if (git === null) return GIT_NOT_FOUND;
     try {
       await run(git, cwd, ['--version']);
     } catch (error) {
-      if (isMissingBinary(error)) {
-        return { available: false, reason: 'git-not-found', message: 'git is not installed or not on PATH.' };
-      }
+      if (isMissingBinary(error)) return GIT_NOT_FOUND;
       throw error;
     }
     let lines: string[];

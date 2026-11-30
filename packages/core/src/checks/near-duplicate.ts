@@ -43,7 +43,8 @@ export class NearDuplicateIndex {
     for (const words of raw) {
       for (const word of words) this.#documentFrequency.set(word, (this.#documentFrequency.get(word) ?? 0) + 1);
     }
-    this.#maxFrequency = rows.length * BOILERPLATE_SHARE;
+    // At least 2: in a small SRS a share of the rows is under two, which would make every shared word boilerplate.
+    this.#maxFrequency = Math.max(2, rows.length * BOILERPLATE_SHARE);
     this.#rows = rows.map((row, index) => ({ row, words: this.#meaningful(raw[index] ?? new Set()) }));
     for (const [index, { row, words }] of this.#rows.entries()) {
       for (const other of row.distinctFrom) {

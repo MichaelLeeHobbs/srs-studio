@@ -61,7 +61,7 @@ export async function checkProject(ctx: ProjectContext, input: CheckOpInput): Pr
   const extra: Finding[] = tree.problems
     .filter((problem) => problem.code === 'unknown-file')
     .map((problem) => ({ ...problem, severity: 'error', kind: null, id: null, file: problem.path }));
-  if (input.keep !== undefined && input.keep.length > 0) extra.push(...(await checkKeep(ctx.git, { keep: input.keep })));
+  if (input.keep !== undefined && input.keep.length > 0) extra.push(...(await checkKeep(ctx.git, { keep: input.keep, srsDir: await ctx.treePath(SRS_DIR) })));
   if (extra.length === 0) return result;
   const findings = [...result.findings, ...extra];
   const errors = findings.filter((finding) => finding.severity === 'error').length;

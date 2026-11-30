@@ -146,6 +146,31 @@ describe('check behaviour', () => {
     expect(codeAndFile(check(files))).toEqual(['near-duplicate srs/req/NOTE/NOTE-MAIL-03.json', 'near-duplicate srs/req/PAY/PAY-REFUND-03.json']);
   });
 
+  it('duplicate-text compares non-ASCII text by its letters, so different non-ASCII texts are not duplicates', () => {
+    const setText = (text: string) => (value: Record<string, unknown>) => {
+      for (const version of value.versions as { content: { text: string } }[]) version.content.text = text;
+    };
+    const different = edited(
+      edited(cleanFiles, 'srs/req/PAY/PAY-CARD-03.json', setText('Карта отклонена: показать понятное сообщение.')),
+      'srs/req/PAY/PAY-CARD-04.json',
+      setText('Возврат средств занимает пять рабочих дней.'),
+    );
+    expect(check(different).filter((finding) => finding.code === 'duplicate-text')).toEqual([]);
+    const same = edited(different, 'srs/req/PAY/PAY-CARD-04.json', setText('карта отклонена — показать понятное сообщение'));
+    expect(codeAndFile(check(same).filter((finding) => finding.code === 'duplicate-text'))).toEqual([
+      'duplicate-text srs/req/PAY/PAY-CARD-03.json',
+      'duplicate-text srs/req/PAY/PAY-CARD-04.json',
+    ]);
+  });
+
+  it('duplicate-text ignores texts with no letters or digits', () => {
+    const setText = (text: string) => (value: Record<string, unknown>) => {
+      for (const version of value.versions as { content: { text: string } }[]) version.content.text = text;
+    };
+    const files = edited(edited(cleanFiles, 'srs/req/PAY/PAY-CARD-03.json', setText('...')), 'srs/req/PAY/PAY-CARD-04.json', setText('?!'));
+    expect(check(files).filter((finding) => finding.code === 'duplicate-text')).toEqual([]);
+  });
+
   it('exempts interface requirements from wording but not other requirements', () => {
     const conn = check(cleanFiles, { only: ['CONN-API-01'] });
     expect(conn).toEqual([]);
