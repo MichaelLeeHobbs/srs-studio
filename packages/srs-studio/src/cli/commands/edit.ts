@@ -1,9 +1,9 @@
-import { latestVersion, type Kind, type Source } from '@srs-studio/core';
+import type { Kind, Source } from '@srs-studio/core';
 
 import { jsonOption, parseCommandArgs } from '../args.js';
 import { withAgentChannel } from '../channel.js';
 import { EXIT_OK, UsageError, type CliCommand } from '../command.js';
-import { contentJson, contentOptions, hasContentFlags, sourceOf, sourceOptions, suggestOption, typedFields } from '../content.js';
+import { contentJson, contentOptions, hasContentFlags, readLatest, sourceOf, sourceOptions, suggestOption, typedFields } from '../content.js';
 import { printJson, printLines } from '../output.js';
 
 const options = { ...jsonOption, ...contentOptions, ...sourceOptions, ...suggestOption, kind: { type: 'string' }, basis: { type: 'string' } } as const;
@@ -22,7 +22,8 @@ Options:
   --text, --priority, --verify, --field   change these parts of the latest version's content
   --content <json>       the whole new content instead
   --kind <kind>          the item's kind (default: requirement)
-  --basis <vid>          the version you edited from; refused when the item has a newer one
+  --basis <vid>          the version you edited from (default: the latest, read now); refused
+                         when the item has a newer one
   --decision, --quote, --note, --round   where the new wording came from; given alone, they
                          change only those parts of the source and keep the content
   --suggest-defer        mark the new version as meant for later; the owner sees "Suggested Defer";
@@ -40,12 +41,13 @@ Options:
       throw new UsageError('Nothing to change: give --text, --priority, --verify, --field, --content, a source flag (--decision, --quote, --note, --round) or --suggest-defer.');
     }
     const result = await withAgentChannel(io, async (channel) => {
-      let basis = values.basis;
       let source: Partial<Source> | undefined = given;
-      if (content === undefined) {
-        const view = await channel.call('get', { kind, id, view: 'full' });
-        if (view.item === undefined) throw new Error(`get ${id} returned no item for the full view.`);
-        const latest = latestVersion<unknown>(view.item);
+      // The basis comes from the same read the flags are applied to, so a newer version landing meanwhile
+      // is refused as stale-basis instead of overwritten.
+      const read = () => readLatest(channel, kind, id);
+      const latest = content === undefined ? await read() : null;
+      const basis = values.basis ?? (latest ?? (await read())).vid;
+      if (latest !== null) {
         const current = isRecord(latest.content) ? latest.content : {};
         const fields = await typedFields(channel, values);
         content = {
@@ -55,7 +57,6 @@ Options:
           ...(values.verify === undefined ? {} : { verify: values.verify }),
           ...(Object.keys(fields).length === 0 ? {} : { fields: { ...(isRecord(current.fields) ? current.fields : {}), ...fields } }),
         };
-        basis ??= latest.vid;
         // New wording brings its own source; a source-only fix changes just the flags given.
         if (sourceOnly && given !== undefined) source = { ...latest.source, ...given };
       }
@@ -63,7 +64,7 @@ Options:
         kind,
         id,
         content: content as Record<string, unknown>,
-        ...(basis === undefined ? {} : { basis }),
+        basis,
         ...(source === undefined ? {} : { source }),
         ...(suggest === undefined ? {} : { suggest }),
       });

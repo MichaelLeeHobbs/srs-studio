@@ -65,6 +65,13 @@ export function findVersion(item: Pick<Item, 'id' | 'versions'>, vid: string): V
   return version;
 }
 
+// Compare-and-swap on wording: an edit or revert names the version it was made from, and is refused once the
+// item has a newer one, so nobody overwrites wording they never saw.
+export function assertBasis(item: Pick<Item, 'id' | 'versions'>, basis: string): void {
+  if (basis === latestVersion(item).vid) return;
+  throw new SrsError('stale-basis', `${item.id} has a newer version than ${basis}; read it again and redo the change.`, { verb: 'get', args: [item.id] });
+}
+
 // A revert copies an older version's content into a new version; this is the version it copies.
 export function revertTarget(item: Pick<Item, 'id' | 'versions'>, vid: string): Version {
   const target = findVersion(item, vid);

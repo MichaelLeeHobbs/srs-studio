@@ -239,4 +239,12 @@ describe('check behaviour', () => {
     });
     expect(codeAndFile(check(optedIn))).toEqual(['decision-uncited srs/decision/2026-11-03-build-tooling.json']);
   });
+
+  it.each(['Rejected', 'Withdrawn'])('decision-uncited does not count a %s requirement as citing the decision, since it carries nothing into the SRS', (status) => {
+    const ruledOut = edited(cleanFiles, 'srs/req/ACCT/ACCT-MSET-02.json', (value) => {
+      const [ruling] = value.rulings as { status: string }[];
+      if (ruling !== undefined) ruling.status = status;
+    });
+    expect(codeAndFile(check(ruledOut)).filter((line) => line.startsWith('decision-uncited'))).toEqual(['decision-uncited srs/decision/2026-11-01-member-settings.json']);
+  });
 });

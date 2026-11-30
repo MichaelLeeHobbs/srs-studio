@@ -1,3 +1,5 @@
+import { latestVersion, type Kind, type Version } from '@srs-studio/core';
+
 import { parseFields, parseJsonArg } from './args.js';
 import type { AgentChannel } from './channel.js';
 import { UsageError } from './command.js';
@@ -45,6 +47,13 @@ export async function typedFields(channel: AgentChannel, flags: ContentFlags): P
       return [name, number];
     }),
   );
+}
+
+// The read an edit or revert names as its basis.
+export async function readLatest(channel: AgentChannel, kind: Kind, id: string): Promise<Version> {
+  const view = await channel.call('get', { kind, id, view: 'full' });
+  if (view.item === undefined) throw new Error(`get ${id} returned no item for the full view.`);
+  return latestVersion<unknown>(view.item);
 }
 
 export function contentJson(flags: ContentFlags): unknown {

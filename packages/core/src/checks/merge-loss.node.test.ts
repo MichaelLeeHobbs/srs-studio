@@ -231,12 +231,13 @@ describe('merge-loss for a project in a subfolder of the repository', () => {
     }
   });
 
-  it('check reports committed export output, in the default folder or wherever the export marker shows it went', async () => {
+  it("check reports committed files in the export folder, but not a marked markdown file committed elsewhere, such as the export's golden fixtures", async () => {
     await git(repo, 'switch', '-c', 'exported', 'main');
     await mkdir(project('.srs-studio', 'markdown'), { recursive: true });
     await writeFile(project('.srs-studio', 'markdown', 'README.md'), 'anything\n');
-    await mkdir(project('docs', 'srs'), { recursive: true });
-    await writeFile(project('docs', 'srs', 'ACCT.md'), `${GENERATED_MARKER}\n\n# Accounts\n`);
+    await mkdir(project('src', 'export', 'golden'), { recursive: true });
+    await mkdir(project('docs'), { recursive: true });
+    await writeFile(project('src', 'export', 'golden', 'ACCT.md'), `${GENERATED_MARKER}\n\n# Accounts\n`);
     await writeFile(project('docs', 'guide.md'), `# Guide\n\nQuotes the marker later: ${GENERATED_MARKER}\n`);
     await commit('exported markdown');
     const ctx = await openProject(project(), { env: { now: () => new Date('2026-11-29T12:00:00Z'), random: randomString, home: repo } });
@@ -245,7 +246,6 @@ describe('merge-loss for a project in a subfolder of the repository', () => {
       const generated = result.findings.filter((finding) => finding.code === 'generated-committed');
       expect(generated.map((finding) => [finding.file, finding.severity, finding.fix])).toEqual([
         ['.srs-studio/markdown/README.md', 'error', { verb: 'git', args: ['rm', '--cached', '--', '.srs-studio/markdown/README.md'] }],
-        ['docs/srs/ACCT.md', 'error', { verb: 'git', args: ['rm', '--cached', '--', 'docs/srs/ACCT.md'] }],
       ]);
       const scoped = await checkProject(ctx, { scope: 'all', only: ['ACCT-MSET-01'] });
       expect(scoped.findings.filter((finding) => finding.code === 'generated-committed')).toEqual([]);

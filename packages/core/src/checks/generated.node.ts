@@ -1,5 +1,4 @@
 import { DEFAULT_MARKDOWN_DIR } from '../export/out-dir.js';
-import { GENERATED_MARKER } from '../export/markdown.js';
 import type { GitReader, GitUnavailable } from '../git/reader.node.js';
 import { withTreePrefix } from '../git/tree-prefix.node.js';
 import { SRS_DIR, parsePath } from '../kinds/paths.js';
@@ -16,9 +15,10 @@ export interface GeneratedOptions {
   readonly generatedDirs?: readonly string[];
 }
 
-// srs/ holds only item files; anything else there, anything under a generated folder, and any markdown file
-// the export wrote (it opens with the export's marker, wherever --dir put it) is generated output or a
-// stray, and generated output is never committed. Findings name project-relative files.
+// srs/ holds only item files; anything else there, and anything under a generated folder, is generated output
+// or a stray, and generated output is never committed. A markdown file elsewhere that opens with the export's
+// marker is not flagged: the export refuses any unignored folder inside the repository, so such a file was
+// put there on purpose (the export's own golden fixtures are). Findings name project-relative files.
 export async function checkGeneratedCommitted(git: GitReader | GitUnavailable, options: GeneratedOptions = {}): Promise<Finding[]> {
   if (!git.available) return [];
   const ref = options.ref ?? 'HEAD';
@@ -41,12 +41,6 @@ export async function checkGeneratedCommitted(git: GitReader | GitUnavailable, o
     for (const file of await git.listFiles(ref, withTreePrefix(prefix, dir))) {
       report(file.path, (path) => `${path} is generated output and is committed; remove it from git and ignore ${dir}/.`);
     }
-  }
-  for (const file of await git.listFiles(ref, prefix)) {
-    if (reported.has(file.path) || !file.path.endsWith('.md')) continue;
-    const blob = await git.readBlob(file.oid);
-    if (blob === null || !blob.toString('utf8', 0, GENERATED_MARKER.length).startsWith(GENERATED_MARKER)) continue;
-    report(file.path, (path) => `${path} is markdown srs-studio exported and is committed; export again whenever you need it, and keep the folder out of git.`);
   }
   return findings;
 }

@@ -1,8 +1,9 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { isSrsError } from '../shared/errors.js';
 import { requirementContent, testProject, type TestProject } from '../ops/test-support.node.js';
 import { git, tempDir } from '../store/test-support.node.js';
 
@@ -42,5 +43,34 @@ describe('runtime files in a git repository', () => {
     expect(await unjournaled()).toEqual([]);
     await writeFile(file, (await readFile(file, 'utf8')).replace('"Accepted"', '"Rejected"'));
     expect(await unjournaled()).toEqual([id]);
+  });
+
+  it('refuses a standing delegation only a remote ref holds, and check reports it the same way', async () => {
+    project = await repoProject();
+    const [row] = await project.agent().call('propose', { items: [{ area: 'ACCT', sub: 'MSET', content: requirementContent('The site shall be deferred elsewhere.') }] });
+    const id = row?.id ?? '';
+    const standing = await project.owner().call('delegate_standing', { words: 'any agent may defer ACCT', scope: { type: 'area', id: 'ACCT' }, actions: ['defer'] });
+    await git(project.root, 'add', '-A');
+    await git(project.root, 'commit', '-q', '-m', 'standing delegation made on another machine');
+    await git(project.root, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+    // This machine's journal is gone: the delegation now exists only in the tree and on the remote ref.
+    await rm(join(project.root, '.home'), { recursive: true, force: true });
+    const refused = await project.agent().call('defer_under_delegation', { items: [{ id }] }).catch((error: unknown) => error);
+    expect(isSrsError(refused) ? refused.code : refused).toBe('delegation-unjournaled');
+    const findings = (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'delegation-unjournaled');
+    expect(findings.map((finding) => [finding.id, finding.severity])).toEqual([[standing.id, 'error']]);
+    expect(findings[0]?.message).toMatch(/re-creates it here/);
+  });
+
+  it('export refuses a folder inside the repository that git does not ignore, and allows an ignored one or one outside', async () => {
+    project = await repoProject();
+    await project.agent().call('propose', { items: [{ area: 'ACCT', sub: 'MSET', content: requirementContent('The site shall be exported.') }] });
+    const refused = await project.agent().call('export', { format: 'md', dir: 'docs/srs' }).catch((error: unknown) => error);
+    expect(isSrsError(refused) ? [refused.code, refused.message.includes('git does not ignore docs/srs/README.md')] : refused).toEqual(['export-dir-refused', true]);
+    await writeFile(join(project.root, '.gitignore'), 'docs/srs/\n');
+    expect((await project.agent().call('export', { format: 'md', dir: 'docs/srs' })).files).toContain('README.md');
+    const outside = await tempDir('srs-export-out-');
+    await mkdir(join(outside, 'md'));
+    expect((await project.agent().call('export', { format: 'md', dir: join(outside, 'md') })).files).toContain('README.md');
   });
 });

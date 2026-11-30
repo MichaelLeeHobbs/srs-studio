@@ -13,7 +13,7 @@ import { canonicalJson } from '../shared/canonical.js';
 import { isSrsError, SrsError } from '../shared/errors.js';
 import { parseOrThrow } from '../shared/validate.js';
 import { createItem, writeItem, type WriteResult } from '../store/items.node.js';
-import { EMPTY_SOURCE, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type SourceInput } from './items.node.js';
+import { EMPTY_SOURCE, assertBasis, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type SourceInput } from './items.node.js';
 import type { ProjectContext } from './project.node.js';
 
 
@@ -189,7 +189,8 @@ export interface EditInput {
   readonly kind: Kind;
   readonly id: string;
   readonly content: unknown;
-  readonly basis?: string | undefined;
+  // The version the edit was made from; refused when the item has a newer one.
+  readonly basis: string;
   readonly source?: SourceInput | undefined;
   // null takes the hint away; left out, same content keeps the current hint and new content drops it.
   readonly suggest?: Suggest | null | undefined;
@@ -198,10 +199,8 @@ export interface EditInput {
 export async function edit(ctx: ProjectContext, by: AgentActor, input: EditInput): Promise<{ readonly id: string; readonly vid: string; readonly n: number }> {
   assertProposable(ctx, input.kind);
   const written = await updateItem(ctx, input.kind, input.id, (item) => {
+    assertBasis(item, input.basis);
     const latest = latestVersion<unknown>(item);
-    if (input.basis !== undefined && input.basis !== latest.vid) {
-      throw new SrsError('stale-basis', `${item.id} has a newer version than ${input.basis}; read it again and redo the edit.`, { verb: 'get', args: [item.id] });
-    }
     const content = parseOrThrow(contentSchemaFor(input.kind, ctx.config), input.content, 'input-invalid', `${input.kind} ${item.id} content`);
     const sameContent = canonicalJson(content) === canonicalJson(latest.content);
     // Same content keeps what was not given; new wording brings its own source and drops the hint.
@@ -219,9 +218,10 @@ export async function edit(ctx: ProjectContext, by: AgentActor, input: EditInput
   return { id: input.id, vid: version.vid, n: version.n };
 }
 
-export async function revert(ctx: ProjectContext, by: AgentActor, input: { readonly kind: Kind; readonly id: string; readonly to: string }): Promise<{ readonly id: string; readonly vid: string; readonly n: number }> {
+export async function revert(ctx: ProjectContext, by: AgentActor, input: { readonly kind: Kind; readonly id: string; readonly to: string; readonly basis: string }): Promise<{ readonly id: string; readonly vid: string; readonly n: number }> {
   assertProposable(ctx, input.kind);
   const written = await updateItem(ctx, input.kind, input.id, (item) => {
+    assertBasis(item, input.basis);
     const target = revertTarget(item, input.to);
     return withVersion(item, { content: target.content, by, at: ctx.env.now().toISOString(), source: { ...target.source, note: revertNote(target) } }, ctx.env.random);
   });

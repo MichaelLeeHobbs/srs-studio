@@ -229,7 +229,7 @@ describe('requirement detail screen', () => {
     expect(within(dialog).getByText('Creates Version 4 copying Version 1. Nothing is deleted.')).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Revert' }));
     await waitFor(() => {
-      expect(sent).toEqual([{ path: API.revert, body: { id: 'REQ-01', to: 'aaaaaaa1' } }]);
+      expect(sent).toEqual([{ path: API.revert, body: { id: 'REQ-01', to: 'aaaaaaa1', basis: 'ccccccc3' } }]);
     });
   });
 

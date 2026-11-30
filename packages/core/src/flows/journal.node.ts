@@ -175,13 +175,14 @@ export async function unjournaledHumanRulings(ctx: ProjectContext, tree: SrsTree
   return flagged;
 }
 
-// Delegation id -> why it is suspect: a standing delegation neither the journal nor a remote ref holds with
-// this exact grant, or one the owner revoked whose file no longer records the revoke.
+// Delegation id -> why it is suspect: a standing delegation this machine's journal does not hold with this
+// exact grant, or one the owner revoked whose file no longer records the revoke. Unlike a human ruling, a
+// copy on a remote ref vouches for nothing: anyone with push rights writes remote refs, and the ruling path
+// (flows/delegation.ts) honours the journal alone, so the check reports what that path refuses.
 export async function unjournaledDelegations(ctx: ProjectContext, tree: SrsTree): Promise<Map<string, string>> {
   const journal = vouchesFrom((await readJournal(ctx)).entries);
   const flagged = new Map<string, string>();
-  let refs: string[] | null = null;
-  for (const { path, item } of tree.ofKind('delegation')) {
+  for (const { item } of tree.ofKind('delegation')) {
     const vouch = journal.vouch(item);
     if (!('granted' in vouch)) continue;
     if (vouch.revoked && revokedAt(item) === null) {
@@ -190,15 +191,10 @@ export async function unjournaledDelegations(ctx: ProjectContext, tree: SrsTree)
     }
     const content: DelegationContent = grantOf(item).content;
     if (!needsJournal(content) || vouch.granted) continue;
-    refs ??= await remoteRefs(ctx);
-    const grant = grantHash(item);
-    const published = (await remoteCopies(ctx, refs, path)).some((copy) => {
-      const [first] = objectsIn(copy.versions);
-      return first !== undefined && headOf(canonicalJson(first)) === grant;
-    });
-    if (!published) {
-      flagged.set(item.id, `standing delegation ${item.id} is not in this machine's journal and on no remote; the owner creates standing delegations in the client, so this one was written by hand`);
-    }
+    flagged.set(
+      item.id,
+      `standing delegation ${item.id} is not in this machine's journal; standing delegations count only on the machine where the owner created them in the client, so the owner re-creates it here if it came from another machine, and otherwise it was written by hand`,
+    );
   }
   return flagged;
 }

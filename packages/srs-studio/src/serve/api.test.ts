@@ -171,14 +171,18 @@ describe('serve API', () => {
   it('reverts by writing a new version that copies the older one', async () => {
     const view = itemViewSchema.parse((await h.api('GET', API.item('requirement', ids[2] ?? ''))).json());
     const first = view.history.find((entry) => entry.type === 'version' && entry.n === 1);
-    const response = await h.api('POST', API.revert, { id: ids[2], to: first?.type === 'version' ? first.vid : '' });
+    const to = first?.type === 'version' ? first.vid : '';
+    const basis = view.history.flatMap((entry) => (entry.type === 'version' ? [entry.vid] : [])).at(-1);
+    expect((await h.api('POST', API.revert, { id: ids[2], to })).status).toBe(400);
+    const response = await h.api('POST', API.revert, { id: ids[2], to, basis });
     expect(response.status).toBe(200);
-    expect(saveResponseSchema.parse(response.json())).toMatchObject({ n: 3, ruled: null });
+    const reverted = saveResponseSchema.parse(response.json());
+    expect(reverted).toMatchObject({ n: 3, ruled: null });
     const loaded = await readItem(h.root, 'requirement', ids[2] ?? '');
     expect(loaded?.item.versions.at(-1)?.content).toEqual(loaded?.item.versions[0]?.content);
     expect(loaded?.item.versions.at(-1)?.source).toEqual({ decision: null, quote: null, note: 'revert to version 1' });
     expect(loaded?.item.versions.at(-1)?.by).toMatchObject({ role: 'human', channel: 'client' });
-    const again = await h.api('POST', API.revert, { id: ids[2], to: first?.type === 'version' ? first.vid : '' });
+    const again = await h.api('POST', API.revert, { id: ids[2], to, basis: reverted.vid });
     expect(again.status).toBe(409);
   });
 

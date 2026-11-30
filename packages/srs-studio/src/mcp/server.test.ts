@@ -199,6 +199,16 @@ describe('MCP tool surface', () => {
     expect((await failure(client, 'reject_under_delegation', { items: [{ id: ids[1] }] })).code).toBe('delegation-scope');
   });
 
+  it('lets the session give up its own delegation over MCP, after which ruling under it is refused', async () => {
+    const { client } = await connect(await project());
+    const [row] = await call<Proposed[]>(client, 'propose', { items: [{ area: 'RLT', sub: 'ROLL', content: req('The site shall be given up.') }] });
+    const id = row?.id ?? '';
+    const granted = await call<{ id: string }>(client, 'delegate', { words: 'you can accept RLT-ROLL', scope: { type: 'sub-area', id: 'RLT-ROLL' }, actions: ['accept'] });
+    expect(await call(client, 'revoke_delegation', { id: granted.id })).toEqual({ id: granted.id });
+    expect((await failure(client, 'accept_under_delegation', { items: [{ id }], delegation: granted.id })).code).toBe('delegation-revoked');
+    expect((await failure(client, 'revoke_delegation', { id: granted.id })).code).toBe('delegation-revoked');
+  });
+
   it('records no human ruling through any tool, and has no tool for the owner decisions', async () => {
     const proj = await project();
     const { client, mcp } = await connect(proj);

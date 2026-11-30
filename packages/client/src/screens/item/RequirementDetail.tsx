@@ -129,7 +129,19 @@ function DecideDialog({ pending, onClose }: { readonly pending: Pending | null; 
   );
 }
 
-function RevertDialog({ target, nextN, id, onClose }: { readonly target: VersionEntry | null; readonly nextN: number; readonly id: string; readonly onClose: () => void }) {
+function RevertDialog({
+  target,
+  nextN,
+  id,
+  basis,
+  onClose,
+}: {
+  readonly target: VersionEntry | null;
+  readonly nextN: number;
+  readonly id: string;
+  readonly basis: string;
+  readonly onClose: () => void;
+}) {
   const client = useApiClient();
   const toast = useToast();
   return (
@@ -139,7 +151,7 @@ function RevertDialog({ target, nextN, id, onClose }: { readonly target: Version
       confirmLabel="Revert"
       onConfirm={async () => {
         if (target === null) return;
-        const saved = await client.revert({ id, to: target.vid });
+        const saved = await client.revert({ id, to: target.vid, basis });
         toast.show({ title: `${id} Version ${String(saved.n)} copies Version ${String(target.n)}`, timeoutMs: 6000 });
       }}
       onCancel={onClose}
@@ -401,6 +413,7 @@ function Body({ view, summary, verdicts }: BodyProps) {
         target={reverting}
         nextN={nextN}
         id={view.id}
+        basis={latest.vid}
         onClose={() => {
           setReverting(null);
         }}
