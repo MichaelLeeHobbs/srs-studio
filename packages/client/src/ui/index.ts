@@ -2,6 +2,7 @@ export { ActionButton, ActionsGate, useActionsEnabled, WeightyButton, type Actio
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog.js';
 export { DiffView, FieldDiffs, type DiffViewProps } from './DiffView.js';
 export { Drawer, type DrawerProps } from './Drawer.js';
+export { FilterSelect, sameOptions, type FilterSelectProps } from './FilterSelect.js';
 export { formatWhen, humanize, plural } from './format.js';
 export { IdLink, type IdLinkProps } from './IdLink.js';
 export { ITEM_COLUMNS, ItemList, rowText, summaryKey, type ItemListProps } from './ItemList.js';
