@@ -1,0 +1,29 @@
+/* The requests drawer and screen. Tokens only. */
+@layer screens {
+  .request-meta { margin: 0 0 var(--space-3); }
+  .request-intro { margin: 0 0 var(--space-3); max-inline-size: 60ch; }
+  .tick-all { margin-block-end: var(--space-2); font-weight: var(--weight-strong); }
+
+  .request-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .request-row {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border: var(--border-width) solid var(--border);
+    border-inline-start: var(--edge-bar-width) solid var(--border);
+    border-radius: var(--radius-2);
+    background: var(--surface);
+  }
+  .request-row[data-ticked="true"] { border-inline-start-color: var(--accent); background: var(--row-selected); }
+  .request-row-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .request-row-head label { font-weight: var(--weight-strong); }
+  .request-state { margin-inline-start: auto; }
+  .request-warning { margin: 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius-1); background: var(--status-deferred-bg); }
+  .request-change { display: grid; gap: var(--space-1); }
+  .request-change > p { margin: 0; }
+
+  .request-words { display: grid; gap: var(--space-1); margin-block-start: var(--space-4); }
+  .request-words label { font-weight: var(--weight-strong); }
+
+  .orphan { padding: var(--space-2) 0; border-block-end: var(--border-width) solid var(--border); }
+}

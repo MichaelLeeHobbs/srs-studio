@@ -9,6 +9,7 @@ import {
   parsePath,
   summary,
   VERDICT_RESULTS,
+  versionText,
   type Actor,
   type Item,
   type ItemSummary,
@@ -16,15 +17,8 @@ import {
   type Snapshot,
   type SnapshotProblem,
   type Version,
-  type VersionText,
 } from '@srs-studio/core';
 import type { ProjectContext } from '@srs-studio/core/node';
-
-function versionText(version: Version): VersionText {
-  const content = version.content;
-  const text = typeof content === 'object' && content !== null && 'text' in content && typeof content.text === 'string' ? content.text : null;
-  return { vid: version.vid, n: version.n, text };
-}
 
 const CONFLICT_MARKER = /^(<{7}|={7}|>{7})( |$)/m;
 

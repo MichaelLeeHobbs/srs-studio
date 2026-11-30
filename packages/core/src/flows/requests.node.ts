@@ -1,10 +1,13 @@
 import { readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
+import { findIds } from '../config/id-pattern.js';
+import { idPatternOf } from '../config/schema.js';
 import { itemSchema, parseItem, serializeItem, type ItemOf } from '../kinds/registry.js';
+import { diff, type FieldDiff } from '../model/diff.js';
 import { ALPHANUMERIC, newUid, newVid } from '../model/identifiers.js';
 import type { Actor } from '../model/schema.js';
-import { latestVersion } from '../model/status.js';
+import { contract, latestVersion, standingRulings, versionText } from '../model/status.js';
 import { canonicalJson } from '../shared/canonical.js';
 import { SrsError } from '../shared/errors.js';
 import { isNotFound } from '../shared/fs-errors.js';
@@ -185,6 +188,65 @@ export async function requestStatus(ctx: ProjectContext, request: RequestItem): 
     state: rows.some((row) => row.state === 'waiting') ? 'open' : rows.every((row) => row.state === 'applied') ? 'applied' : 'answered',
     items: rows,
   };
+}
+
+export interface RequestDetailItem {
+  readonly uid: string;
+  readonly vid: string;
+  readonly id: string | null;
+  readonly n: number | null;
+  readonly text: string | null;
+  // What builders build to in the asking worktree, or null when nothing is accepted there.
+  readonly contract: { readonly vid: string; readonly n: number; readonly text: string | null } | null;
+  // From the contract to the requested version; empty without a contract or when they are the same version.
+  readonly fields: readonly FieldDiff[];
+  // The standing ruling on the requested version in the asking worktree (ruled in the queue, or applied).
+  readonly ruling: { readonly status: string; readonly words: string; readonly at: string; readonly role: 'human' | 'agent' } | null;
+  // IDs the requested text cites whose item has nothing accepted in the asking worktree.
+  readonly pendingCites: readonly string[];
+}
+
+export interface RequestDetail {
+  readonly request: string;
+  // False when the asking worktree can no longer be read; items then carry only uid and vid.
+  readonly readable: boolean;
+  readonly items: readonly RequestDetailItem[];
+  readonly answers: readonly { readonly answer: string; readonly at: string; readonly words: string; readonly items: readonly AnswerItem[] }[];
+}
+
+// What the requests drawer shows: each requested version from the worktree that asked, so it is the same
+// content the answer's `shown` hash is computed over.
+export async function requestDetail(ctx: ProjectContext, request: RequestItem): Promise<RequestDetail> {
+  const content = latestVersion(request).content;
+  const tree = samePath(content.worktree, ctx.root) ? await ctx.loadTree() : await loadTree(content.worktree).catch(() => null);
+  const answers = (await readAnswers(ctx, request.id)).map(({ answer }) => ({ answer: answer.id, at: answer.at, words: answer.words, items: answer.items }));
+  const items = tree === null ? new Map<string, ItemOf<'requirement'>>() : byUid(tree);
+  const byId = new Map([...items.values()].map((item) => [item.id, item]));
+  const pattern = idPatternOf(ctx.config);
+  const rows = content.items.map(({ uid, vid }): RequestDetailItem => {
+    const item = items.get(uid);
+    const version = item?.versions.find((candidate) => candidate.vid === vid);
+    if (item === undefined || version === undefined) return { uid, vid, id: item?.id ?? null, n: null, text: null, contract: null, fields: [], ruling: null, pendingCites: [] };
+    const current = contract(item);
+    const standing = standingRulings(item).get(vid);
+    const shown = versionText(version);
+    const pendingCites = shown.text === null ? [] : findIds(pattern, shown.text).filter((cited) => {
+      const target = byId.get(cited);
+      return cited !== item.id && target !== undefined && contract(target) === null;
+    });
+    return {
+      uid,
+      vid,
+      id: item.id,
+      n: version.n,
+      text: shown.text,
+      contract: current === null ? null : versionText(current.version),
+      fields: current === null || current.version.vid === vid ? [] : diff(current.version.content, version.content),
+      ruling: standing === undefined ? null : { status: standing.status, words: standing.words, at: standing.at, role: standing.by.role },
+      pendingCites: [...new Set(pendingCites)],
+    };
+  });
+  return { request: request.id, readable: tree !== null, items: rows, answers };
 }
 
 // The checks apply_answer and the owner's orphan path both make before an answer may become a ruling.

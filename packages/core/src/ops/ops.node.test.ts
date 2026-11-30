@@ -219,6 +219,26 @@ describe('delegation', () => {
     await rejects(agent.call('accept_under_delegation', { items: [{ id }] }), 'delegation-expired-use');
   });
 
+  it('gives the owner every delegation with its resolved scope, state and the rulings made under it', async () => {
+    project = await testProject();
+    const [first = '', second = ''] = await proposeIn('RLT', 'ROLL', 'The site shall roll one.', 'The site shall roll two.');
+    const agent = project.agent();
+    const granted = await agent.call('delegate', { words: 'you can accept all of RLT-ROLL', scope: { type: 'sub-area', id: 'RLT-ROLL' }, actions: ['accept'], until: 'day' });
+    await agent.call('accept_under_delegation', { items: [{ id: first }] });
+    await project.owner().call('delegate_standing', { words: 'defer anything in RLT', scope: { type: 'area', id: 'RLT' }, actions: ['defer'] });
+    const revoked = await agent.call('delegate', { words: 'reject two', scope: { type: 'ids', ids: [second] }, actions: ['reject'] });
+    await project.owner().call('revoke_delegation', { id: revoked.id });
+
+    const overview = await project.owner().call('delegations', {});
+    const byId = new Map(overview.map((delegation) => [delegation.id, delegation]));
+    expect(byId.get(granted.id)).toMatchObject({ state: 'active', words: 'you can accept all of RLT-ROLL', ids: [first, second], revokedAt: null });
+    expect(byId.get(granted.id)?.rulings.map((ruling) => [ruling.id, ruling.status, ruling.standing])).toEqual([[first, 'Accepted', true]]);
+    expect(byId.get(revoked.id)?.state).toBe('revoked');
+    expect(overview.find((delegation) => delegation.standing)?.state).toBe('standing');
+    project.clock.advance(24 * 60 * 60 * 1000);
+    expect((await project.owner().call('delegations', {})).find((delegation) => delegation.id === granted.id)?.state).toBe('expired');
+  });
+
   it('stops a revoked delegation and keeps standing delegations to the client', async () => {
     project = await testProject();
     const [id = ''] = await proposeIn('RLT', 'ROLL', 'The site shall be revoked.');
@@ -300,6 +320,30 @@ describe('requests', () => {
     const name = (await readdir(dir)).find((file) => file.endsWith('.answer.json')) ?? '';
     await writeFile(join(dir, name.replace(first.created.request, second.request)), await readFile(join(dir, name), 'utf8'));
     await rejects(first.agent.call('apply_answer', { request: second.request, nonce: second.nonce }), 'answer-replayed');
+  });
+
+  it('details a request with each diff against the contract, the pending items it cites and the answers so far', async () => {
+    project = await testProject();
+    const [base = '', citing = ''] = await proposeIn('ACCT', 'MSET', 'The site shall keep a base row.', 'The site shall cite a row.');
+    const baseVid = (await requirement(base)).versions[0]?.vid ?? '';
+    await project.owner().call('rule', { items: [{ id: base, vid: baseVid, status: 'Accepted' }], words: 'yes' });
+    const agent = project.agent();
+    await agent.call('edit', { id: base, basis: baseVid, content: requirementContent('The site shall keep a better base row.') });
+    await agent.call('edit', { id: citing, basis: (await requirement(citing)).versions[0]?.vid ?? '', content: requirementContent(`The site shall cite ${base} and ACCT-MSET-03.`) });
+    const [pendingRow = ''] = await proposeIn('ACCT', 'MSET', 'The site shall wait.');
+    expect(pendingRow).toBe('ACCT-MSET-03');
+    const created = await agent.call('request_accept', { items: [{ id: base }, { id: citing }] });
+    await project.owner().call('answer', { request: created.request, words: 'first only', items: [{ uid: created.items[0]?.uid ?? '', vid: created.items[0]?.vid ?? '', action: 'accept' }] });
+
+    const detail = await project.owner().call('request_detail', { request: created.request });
+    expect(detail.readable).toBe(true);
+    const [first, second] = detail.items;
+    expect(first).toMatchObject({ id: base, n: 2, contract: { vid: baseVid, n: 1 }, pendingCites: [], ruling: null });
+    expect(first?.fields.map((field) => field.path)).toEqual(['text']);
+    // The cited base row has a contract; only the row with nothing accepted is pending.
+    expect(second).toMatchObject({ id: citing, contract: null, fields: [], pendingCites: ['ACCT-MSET-03'] });
+    expect(detail.answers.map((answer) => [answer.words, answer.items.length])).toEqual([['first only', 1]]);
+    await rejects(agent.callByName('request_detail', { request: created.request }), 'unknown-op');
   });
 
   it('lists an answer nobody applied for the owner, who applies it as human rulings', async () => {

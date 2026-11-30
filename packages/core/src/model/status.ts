@@ -113,6 +113,13 @@ export function latestVersion<C>(item: Pick<Item<C>, 'versions'>): Version<C> {
   return last;
 }
 
+// The version's `text` field when its kind has one (requirements do); otherwise null.
+export function versionText(version: Pick<Version, 'vid' | 'n' | 'content'>): { vid: string; n: number; text: string | null } {
+  const content = version.content;
+  const text = typeof content === 'object' && content !== null && 'text' in content && typeof content.text === 'string' ? content.text : null;
+  return { vid: version.vid, n: version.n, text };
+}
+
 export function currentPlacement(item: Pick<Item, 'placement'>): Placement | null {
   return item.placement.at(-1) ?? null;
 }

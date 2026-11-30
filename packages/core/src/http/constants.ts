@@ -34,6 +34,7 @@ export const API = {
   bulkJob: '/api/jobs/decisions',
   job: (job: string) => `/api/jobs/${encodeURIComponent(job)}`,
   requests: '/api/requests',
+  request: (request: string) => `/api/requests/${encodeURIComponent(request)}`,
   answer: (request: string) => `/api/requests/${encodeURIComponent(request)}/answer`,
   orphans: '/api/orphans',
   applyOrphan: '/api/orphans/apply',

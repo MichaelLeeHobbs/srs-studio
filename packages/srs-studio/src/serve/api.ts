@@ -227,6 +227,13 @@ const routes: readonly Route[] = [
     },
   },
   {
+    method: 'GET',
+    pattern: new RegExp(`^/api/requests/${SEGMENT}$`),
+    handle: async (ctx, call) => {
+      sendJson(call.response, 200, await ctx.channel.call('request_detail', { request: param(call, 0) }));
+    },
+  },
+  {
     method: 'POST',
     pattern: new RegExp(`^/api/requests/${SEGMENT}/answer$`),
     handle: async (ctx, call) => {
@@ -251,6 +258,13 @@ const routes: readonly Route[] = [
       const ruled = await ctx.write(() => ctx.channel.call('apply_orphan_answer', input));
       await ctx.rescan();
       sendJson(call.response, 200, { ruled });
+    },
+  },
+  {
+    method: 'GET',
+    pattern: /^\/api\/delegations$/,
+    handle: async (ctx, { response }) => {
+      sendJson(response, 200, { delegations: await ctx.channel.call('delegations', {}) });
     },
   },
   {

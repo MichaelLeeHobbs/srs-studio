@@ -1,5 +1,5 @@
 import type { ItemSummary, ItemViewResponse, Kind, ServerEvent, Snapshot } from '@srs-studio/core';
-import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 import { ApiError, type ApiClient } from './client.js';
 import { itemKey, type ProjectState, type ProjectStore } from './store.js';
@@ -67,6 +67,43 @@ export interface Loaded<T> {
   readonly data: T | null;
   readonly error: ApiError | null;
   readonly loading: boolean;
+}
+
+export interface Query<T> extends Loaded<T> {
+  readonly reload: () => void;
+}
+
+// Any read that is not one item: runs `load` again whenever `key` changes (fold every input the read
+// depends on into `key`) or on `reload()`; the last data stays on screen while a re-read runs.
+export function useApiQuery<T>(key: string, load: (client: ApiClient, signal: AbortSignal) => Promise<T>): Query<T> {
+  const client = useApiClient();
+  const latest = useRef(load);
+  useEffect(() => {
+    latest.current = load;
+  });
+  const [round, setRound] = useState(0);
+  const [state, setState] = useState<{ data: T | null; error: ApiError | null; loaded: string | null }>({ data: null, error: null, loaded: null });
+  const wanted = `${String(round)}:${key}`;
+  useEffect(() => {
+    const controller = new AbortController();
+    latest.current(client, controller.signal).then(
+      (data) => {
+        if (!controller.signal.aborted) setState({ data, error: null, loaded: wanted });
+      },
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        setState((current) => ({ data: current.data, error: error instanceof ApiError ? error : new ApiError(0, 'client-error', String(error)), loaded: wanted }));
+      },
+    );
+    return () => {
+      controller.abort();
+    };
+  }, [client, wanted]);
+  const reload = useCallback(() => {
+    setRound((current) => current + 1);
+  }, []);
+  const loading = state.loaded !== wanted;
+  return useMemo(() => ({ data: state.data, error: state.error, loading, reload }), [state, loading, reload]);
 }
 
 // One item with its history, re-read whenever the event channel names that item.
