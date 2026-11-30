@@ -1,0 +1,4 @@
+* text=auto
+srs/** text eol=lf
+# A CRLF shebang breaks the bin on Unix, and pnpm refuses to pack it.
+packages/*/bin/** text eol=lf

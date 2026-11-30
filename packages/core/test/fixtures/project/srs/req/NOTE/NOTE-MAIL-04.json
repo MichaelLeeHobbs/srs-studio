@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "NOTE-MAIL-04",
+  "uid": "01JD0011",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-10T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "area": "NOTE",
+      "sub": "MAIL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000037",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "text": "Members may mute a thread so that replies to it raise no notification.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {},
+        "applicability": {
+          "applies": true,
+          "reason": "Every forum product lets members mute threads."
+        }
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null,
+        "pack": {
+          "name": "web-basics",
+          "version": "1.0.0",
+          "ref": "mute-thread"
+        }
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,8 @@
+/* Bulk decisions. Tokens only. */
+@layer screens {
+  .bulk { display: grid; gap: var(--space-2); padding-block: var(--space-2); }
+  .bulk p { margin: 0; }
+  .bulk-progress { display: flex; align-items: center; gap: var(--space-2); }
+  .bulk-progress progress { accent-color: var(--accent); inline-size: 12rem; }
+  .bulk-problems { margin: var(--space-1) 0 0; padding-inline-start: var(--space-4); }
+}

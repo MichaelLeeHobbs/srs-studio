@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "verdict",
+  "id": "ACCT-MSET-01",
+  "uid": "01JD0014",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000040",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-verify1"
+      },
+      "content": {
+        "target": {
+          "id": "ACCT-MSET-01",
+          "vid": "v0000015"
+        },
+        "result": "Met",
+        "evidence": [
+          "tests/settings.spec.ts"
+        ],
+        "reason": null,
+        "builder": "s-build1"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": []
+}

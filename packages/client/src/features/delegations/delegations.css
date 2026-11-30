@@ -1,0 +1,42 @@
+/* The delegations view and its forms. Tokens only. */
+@layer screens {
+  .delegations {
+    flex: 1;
+    min-block-size: 0;
+    display: grid;
+    grid-template-columns: minmax(18rem, 24rem) minmax(24rem, 1fr);
+  }
+  .delegations-list { background: var(--surface-sunken); border-inline-end: var(--border-width) solid var(--border); padding: var(--space-3) 0; }
+  .delegations-detail { background: var(--surface); padding: var(--space-4) var(--space-6) var(--space-8); }
+  .delegations-toolbar { padding: 0 var(--space-3) var(--space-3); }
+  .delegation-group { margin-block-end: var(--space-4); }
+  .delegation-group > .section-label { padding-inline: var(--space-3); }
+  .delegation-rows { gap: 0; }
+  .delegation-row {
+    display: grid;
+    gap: 2px;
+    padding: var(--space-2) var(--space-3);
+    color: var(--text);
+    text-decoration: none;
+    border-inline-start: var(--edge-bar-width) solid transparent;
+  }
+  .delegation-row:hover { background: var(--row-hover); }
+  .delegation-row[aria-current="true"] { background: var(--row-selected); border-inline-start-color: var(--accent); }
+  .delegation-row:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+  .new-badge { color: var(--on-accent); background: var(--accent); }
+
+  .owner-words { margin: var(--space-2) 0 0; font-size: var(--text-md); font-style: italic; max-inline-size: 70ch; }
+  .scope-ids { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-block-start: var(--space-1); }
+  .delegation-detail .actions { justify-content: flex-start; margin-block: var(--space-4); }
+  .delegation-detail .section-label { margin-block-start: var(--space-4); }
+
+  .uncovered { padding: var(--space-3); border: var(--border-width) solid var(--status-rejected-fg); border-radius: var(--radius-2); background: var(--status-rejected-bg); }
+  .uncovered-title, .uncovered-row { color: var(--status-rejected-fg); }
+
+  .delegation-form { display: grid; gap: var(--space-3); }
+  .delegation-form p { margin: 0; }
+  dialog fieldset { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--border); border-radius: var(--radius-2); display: grid; gap: var(--space-1); }
+  dialog legend { padding: 0 var(--space-1); font-weight: var(--weight-strong); }
+  .form-field { display: grid; gap: var(--space-1); }
+  .form-field label { font-weight: var(--weight-strong); }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-05-themes",
+  "uid": "01JD000E",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000014",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "title": "Themes",
+        "text": "Offer a dark theme later."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": []
+}

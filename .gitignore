@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.srs-studio/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+# Copied from the root LICENSE by each published package's prepack.
+packages/*/LICENSE
+
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
+.claude/plans/
+.claude/agent-memory-local/
+
+# Playwright MCP output
+.playwright-mcp/

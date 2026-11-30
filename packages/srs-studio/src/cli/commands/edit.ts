@@ -1,0 +1,64 @@
+import { latestVersion, type Kind } from '@srs-studio/core';
+
+import { jsonOption, parseCommandArgs } from '../args.js';
+import { withAgentChannel } from '../channel.js';
+import { EXIT_OK, UsageError, type CliCommand } from '../command.js';
+import { contentJson, contentOptions, hasContentFlags, sourceOf, sourceOptions, typedFields } from '../content.js';
+import { printJson, printLines } from '../output.js';
+
+const options = { ...jsonOption, ...contentOptions, ...sourceOptions, kind: { type: 'string' }, basis: { type: 'string' } } as const;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export const command: CliCommand = {
+  name: 'edit',
+  summary: 'Write a new version of an item; flags you leave out keep their current value.',
+  usage: `srs-studio edit <id> [--text <text>] [--priority <p>] [--verify <method>] [--field name=value]...
+srs-studio edit <id> --kind <kind> --content <json>
+
+Options:
+  --text, --priority, --verify, --field   change these parts of the latest version's content
+  --content <json>       the whole new content instead
+  --kind <kind>          the item's kind (default: requirement)
+  --basis <vid>          the version you edited from; refused when the item has a newer one
+  --decision, --quote, --note, --round   where the new wording came from
+  --json                 print the result as JSON`,
+  async run(args, io) {
+    const { values, positionals } = parseCommandArgs(args, options, { min: 1, max: 1 });
+    const id = positionals[0] ?? '';
+    const kind = (values.kind ?? 'requirement') as Kind;
+    let content = contentJson(values);
+    if (content === undefined && !hasContentFlags(values)) throw new UsageError('Nothing to change: give --text, --priority, --verify, --field or --content.');
+    const result = await withAgentChannel(io, async (channel) => {
+      let basis = values.basis;
+      if (content === undefined) {
+        const view = await channel.call('get', { kind, id, view: 'full' });
+        if (view.item === undefined) throw new Error(`get ${id} returned no item for the full view.`);
+        const latest = latestVersion<unknown>(view.item);
+        const current = isRecord(latest.content) ? latest.content : {};
+        const fields = await typedFields(channel, values);
+        content = {
+          ...current,
+          ...(values.text === undefined ? {} : { text: values.text }),
+          ...(values.priority === undefined ? {} : { priority: values.priority }),
+          ...(values.verify === undefined ? {} : { verify: values.verify }),
+          ...(Object.keys(fields).length === 0 ? {} : { fields: { ...(isRecord(current.fields) ? current.fields : {}), ...fields } }),
+        };
+        basis ??= latest.vid;
+      }
+      const source = sourceOf(values);
+      return channel.call('edit', {
+        kind,
+        id,
+        content: content as Record<string, unknown>,
+        ...(basis === undefined ? {} : { basis }),
+        ...(source === undefined ? {} : { source }),
+      });
+    });
+    if (values.json === true) printJson(io.stdout, result);
+    else printLines(io, [`${result.id} now has version ${String(result.n)} (${result.vid}), waiting for a ruling.`]);
+    return EXIT_OK;
+  },
+};

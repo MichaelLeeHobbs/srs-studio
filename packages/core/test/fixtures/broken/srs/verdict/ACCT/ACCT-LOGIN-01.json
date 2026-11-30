@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "verdict",
+  "id": "ACCT-LOGIN-01",
+  "uid": "01JD0021",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000074",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "session": "s-same"
+      },
+      "content": {
+        "target": {
+          "id": "ACCT-LOGIN-01",
+          "vid": "v0000021"
+        },
+        "result": "Met",
+        "evidence": [
+          "tests/login.spec.ts"
+        ],
+        "reason": null,
+        "builder": "s-same"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": []
+}

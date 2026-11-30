@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "verdict",
+  "id": "PAY-CARD-01",
+  "uid": "01JD0020",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000073",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "session": "s-verify1"
+      },
+      "content": {
+        "target": {
+          "id": "PAY-CARD-01",
+          "vid": "v0000025"
+        },
+        "result": "Met",
+        "evidence": [],
+        "reason": null,
+        "builder": null
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": []
+}

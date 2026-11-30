@@ -1,0 +1,44 @@
+{
+  "name": "srs-studio",
+  "version": "0.0.0",
+  "description": "CLI, MCP server and local review server for requirements stored as versioned JSON items.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MichaelLeeHobbs/srs-studio.git",
+    "directory": "packages/srs-studio"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "srs-studio": "./bin/srs-studio.js"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-client.js",
+    "prepublishOnly": "node ../../scripts/require-pnpm-publish.js",
+    "prepack": "node ../../scripts/copy-license.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "catalog:",
+    "@srs-studio/core": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@srs-studio/client": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

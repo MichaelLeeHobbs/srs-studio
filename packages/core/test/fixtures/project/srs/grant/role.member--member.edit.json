@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "grant",
+  "id": "role.member--member.edit",
+  "uid": "01JD001C",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "v0000048",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "holder": {
+          "type": "role",
+          "role": "member"
+        },
+        "permission": "member.edit",
+        "scope": "own",
+        "explainedBy": [
+          "ACCT-MSET-02"
+        ]
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-0041",
+      "after": null,
+      "vid": "v0000048",
+      "n": 1,
+      "status": "Accepted",
+      "at": "2026-11-20T10:00:00Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-fix1"
+      },
+      "words": "yes"
+    }
+  ]
+}
