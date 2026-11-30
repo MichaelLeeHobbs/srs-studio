@@ -62,7 +62,17 @@ export function delegationCovers(delegation: DelegationItem, target: Target): bo
 export type DelegationRefusal =
   | { readonly code: 'delegation-revoked'; readonly message: string }
   | { readonly code: 'delegation-expired-use'; readonly message: string }
-  | { readonly code: 'delegation-scope'; readonly message: string };
+  | { readonly code: 'delegation-scope'; readonly message: string }
+  | { readonly code: 'delegation-unjournaled'; readonly message: string };
+
+// What this machine's journal (kept outside the repository) says about one delegation, or why it could not
+// be read. Only the owner's client writes delegation entries.
+export type DelegationVouch = { readonly granted: boolean; readonly revoked: boolean } | { readonly unavailable: string };
+
+// A delegation not bound to one agent session can only come from the owner, so only the journal can vouch for it.
+export function needsJournal(content: Pick<DelegationContent, 'standing' | 'session'>): boolean {
+  return content.standing || content.session === ANY_SESSION;
+}
 
 // Why `session` may not use this delegation for `action` on `target` at `when`, or null when it may.
 export function delegationRefusal(
@@ -71,11 +81,26 @@ export function delegationRefusal(
   action: DelegatedAction,
   session: string,
   when: Date,
+  vouch: DelegationVouch,
 ): DelegationRefusal | null {
   const { content } = grantOf(delegation);
   const revoked = revokedAt(delegation);
   if (revoked !== null && revoked <= when) {
     return { code: 'delegation-revoked', message: `Delegation ${delegation.id} was revoked at ${revoked.toISOString()}.` };
+  }
+  if ('revoked' in vouch && vouch.revoked) {
+    return { code: 'delegation-revoked', message: `The owner revoked delegation ${delegation.id}; its file no longer says so, so it was edited by hand.` };
+  }
+  if (needsJournal(content)) {
+    if ('unavailable' in vouch) {
+      return { code: 'delegation-unjournaled', message: `Standing delegation ${delegation.id} cannot be checked against this machine's journal (${vouch.unavailable}), so it is not used.` };
+    }
+    if (!vouch.granted) {
+      return {
+        code: 'delegation-unjournaled',
+        message: `Standing delegation ${delegation.id} is not in this machine's journal; the owner creates standing delegations in the client, so this one was written by hand.`,
+      };
+    }
   }
   if (content.expiry !== null && content.expiry.at !== null && new Date(content.expiry.at) < when) {
     return { code: 'delegation-expired-use', message: `Delegation ${delegation.id} expired at ${content.expiry.at}.` };

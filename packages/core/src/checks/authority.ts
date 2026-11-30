@@ -131,6 +131,21 @@ export function requestCoverCheck(answersByRequest: ReadonlyMap<string, readonly
   };
 }
 
+// `flagged` maps a delegation id to why the local journal does not vouch for it (flows/journal.node.ts works
+// that out, since it needs git and the journal).
+export function delegationUnjournaledCheck(flagged: ReadonlyMap<string, string>): ProjectCheck {
+  return {
+    code: 'delegation-unjournaled',
+    run: (context) =>
+      context.active
+        .filter((entry) => entry.item.kind === 'delegation' && context.isSelected(entry))
+        .flatMap((entry) => {
+          const reason = flagged.get(entry.item.id);
+          return reason === undefined ? [] : [error('delegation-unjournaled', targetOf(entry), `${reason}; agents cannot rule under it.`, ownerFix(entry))];
+        }),
+  };
+}
+
 // `flagged` holds rulingKey(uid, rid) for human rulings the local journal lacks and no remote ref holds
 // (flows/journal.node.ts works that out, since it needs git and the journal).
 export function humanRulingUnjournaledCheck(flagged: ReadonlySet<string>): ProjectCheck {
@@ -146,7 +161,7 @@ export function humanRulingUnjournaledCheck(flagged: ReadonlySet<string>): Proje
               error(
                 'human-ruling-unjournaled',
                 targetOf(entry),
-                `${entry.item.id}: human ruling ${ruling.rid} (${ruling.status} on version ${String(ruling.n)}) is not in this machine's journal and on no remote; owner rulings are recorded by the srs-studio server, so this one was written by hand.`,
+                `${entry.item.id}: human ruling ${ruling.rid} (${ruling.status} on version ${String(ruling.n)}) matches neither this machine's journal nor any remote copy; owner rulings are recorded by the srs-studio server, so this one was written or changed by hand.`,
                 ownerFix(entry),
               ),
             ),

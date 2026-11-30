@@ -40,11 +40,11 @@ export async function updateItem<K extends Kind>(
   ctx: ProjectContext,
   kind: K,
   id: string,
-  change: (item: ItemFor<K>) => ItemFor<K>,
+  change: (item: ItemFor<K>) => ItemFor<K> | Promise<ItemFor<K>>,
 ): Promise<Updated<K>> {
   for (let attempt = 1; ; attempt++) {
     const loaded = await requireItem(ctx, kind, id);
-    const next = validItem(ctx, change(loaded.item) as Item);
+    const next = validItem(ctx, (await change(loaded.item)) as Item);
     try {
       return { item: next as ItemFor<K>, ...(await writeItem(ctx.root, next as AnyItem, { expectedHead: loaded.head })) };
     } catch (error) {

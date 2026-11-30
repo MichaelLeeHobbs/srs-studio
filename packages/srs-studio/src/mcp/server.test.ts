@@ -62,6 +62,13 @@ function owner({ root, env }: Project) {
   return channel;
 }
 
+// Answers as the drawer does: with the shown hash of the detail it rendered.
+async function answerAsOwner(proj: Project, input: { request: string; words: string; items: { uid: string; vid: string; action: 'accept' }[] }) {
+  const channel = owner(proj);
+  const { shown } = await channel.call('request_detail', { request: input.request });
+  return channel.call('answer', { ...input, shown: shown ?? 'nothing shown' });
+}
+
 function textOf(result: CallToolResult): string {
   const [block] = result.content;
   if (block?.type !== 'text') throw new Error(`expected one text block, got ${JSON.stringify(result.content)}`);
@@ -158,7 +165,7 @@ describe('MCP tool surface', () => {
     const created = await call<Created>(first.client, 'request_accept', { items: [{ id: 'POST-DEL-01' }, { id: 'POST-DEL-02' }] });
     expect(JSON.stringify(created)).not.toContain('nonce');
     const [own] = created.items;
-    await owner(proj).call('answer', { request: created.request, words: 'yes to the first', items: [{ uid: own?.uid ?? '', vid: own?.vid ?? '', action: 'accept' }] });
+    await answerAsOwner(proj, { request: created.request, words: 'yes to the first', items: [{ uid: own?.uid ?? '', vid: own?.vid ?? '', action: 'accept' }] });
 
     const applied = await call<{ applied: unknown[]; waiting: number }>(first.client, 'apply_answer', { request: created.request });
     expect([applied.applied.length, applied.waiting]).toEqual([1, 1]);
@@ -204,7 +211,7 @@ describe('MCP tool surface', () => {
     await call(client, 'defer_under_delegation', { items: [{ id: ids[2] }] });
     const created = await call<Created>(client, 'request_accept', { items: [{ id: ids[3] }] });
     const [asked] = created.items;
-    await owner(proj).call('answer', { request: created.request, words: 'yes', items: [{ uid: asked?.uid ?? '', vid: asked?.vid ?? '', action: 'accept' }] });
+    await answerAsOwner(proj, { request: created.request, words: 'yes', items: [{ uid: asked?.uid ?? '', vid: asked?.vid ?? '', action: 'accept' }] });
     await call(client, 'apply_answer', { request: created.request });
 
     const rulings = await Promise.all(ids.map(async (id) => (await call<ItemView>(client, 'get', { id, view: 'full' })).item?.rulings ?? []));

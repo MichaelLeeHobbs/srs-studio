@@ -14,11 +14,11 @@ import { createFile } from '../store/fs.node.js';
 import { loadTree } from '../store/items.node.js';
 import { answerSchema, type AnswerItem } from './answer.js';
 import { ACTION_STATUS, ANY_SESSION } from './delegation.js';
-import { createDelegation, revokeDelegation, type ResolvedDelegation } from './delegation.node.js';
+import { revokeDelegationItem, writeDelegation, type ResolvedDelegation } from './delegation.node.js';
 import { lastRid, revertNote, revertTarget, updateItem, validItem, withRuling, withVersion, type RulingDraft } from './items.node.js';
-import { appendJournal, journalKey, readJournal, type JournalEntry, type JournalRulingEntry } from './journal.node.js';
+import { appendJournal, delegationEntry, journalKey, readJournal, type JournalEntry, type JournalRulingEntry } from './journal.node.js';
 import type { ProjectContext } from './project.node.js';
-import { answerHash, readAnswers, readRequest, samePath, shownHash, verifiedAnswer } from './requests.node.js';
+import { answerHash, assertRequestWorktree, readAnswers, readRequest, shownHash, verifiedAnswer } from './requests.node.js';
 
 // The owner's own wording never carries a pack source, so pack text never becomes human-authored.
 const OWNER_SOURCE: Source = { decision: null, quote: null, note: 'owner edit' };
@@ -186,13 +186,14 @@ export async function createAsOwner(ctx: ProjectContext, caller: HumanCaller, in
 export async function answerRequest(
   ctx: ProjectContext,
   caller: HumanCaller,
-  input: { readonly request: string; readonly words: string; readonly items: readonly AnswerItem[] },
+  // shown: the hash request_detail sent with the rows the owner looked at.
+  input: { readonly request: string; readonly words: string; readonly items: readonly AnswerItem[]; readonly shown: string },
 ): Promise<{ readonly answer: string; readonly hash: string; readonly waiting: number }> {
   const request = await readRequest(ctx, input.request);
   const content = latestVersion(request).content;
-  const worktrees = ctx.git.available ? (await ctx.git.worktrees()).map((worktree) => worktree.path) : [ctx.root];
-  if (!worktrees.some((path) => samePath(path, content.worktree))) {
-    throw new SrsError('wrong-worktree', `${request.id} names ${content.worktree}, which is not a worktree of this repository.`);
+  const shown = shownHash(request, await loadTree(await assertRequestWorktree(ctx, request)));
+  if (shown !== input.shown) {
+    throw new SrsError('stale-answer', `The wording in ${request.id} changed after the drawer showed it; open the request again and answer what it shows now.`);
   }
   const previous = (await readAnswers(ctx, request.id)).flatMap((stored) => stored.answer.items.map((item) => item.uid));
   for (const item of input.items) {
@@ -211,7 +212,7 @@ export async function answerRequest(
     by: humanActor(caller),
     words: input.words,
     items: input.items,
-    shown: shownHash(request, await loadTree(content.worktree)),
+    shown,
   });
   const hash = answerHash(answer);
   await createFile(join(ctx.paths.requestsDir, `${request.id}.${answer.id}.answer.json`), `${JSON.stringify(answer, null, 2)}\n`);
@@ -239,16 +240,21 @@ export async function applyAnswerAsOwner(ctx: ProjectContext, caller: HumanCalle
   return ruleAsOwner(ctx, caller, decisions);
 }
 
-export function delegateStanding(
+// The journal entry is what lets agents use it: a standing delegation file alone is refused.
+export async function delegateStanding(
   ctx: ProjectContext,
   caller: HumanCaller,
   input: { readonly words: string; readonly scope: DelegationScope; readonly actions: readonly DelegatedAction[] },
 ): Promise<ResolvedDelegation> {
-  return createDelegation(ctx, humanActor(caller), { ...input, session: ANY_SESSION, standing: true, until: 'day' });
+  const { resolved, item } = await writeDelegation(ctx, humanActor(caller), { ...input, session: ANY_SESSION, standing: true, until: 'day' });
+  await appendJournal(ctx, [delegationEntry(ctx, item, 'create')]);
+  return resolved;
 }
 
-export function revokeAsOwner(ctx: ProjectContext, caller: HumanCaller, id: string): Promise<{ readonly id: string }> {
-  return revokeDelegation(ctx, humanActor(caller), id);
+export async function revokeAsOwner(ctx: ProjectContext, caller: HumanCaller, id: string): Promise<{ readonly id: string }> {
+  const item = await revokeDelegationItem(ctx, humanActor(caller), id);
+  await appendJournal(ctx, [delegationEntry(ctx, item, 'revoke')]);
+  return { id };
 }
 
 export interface ReplayCandidate {

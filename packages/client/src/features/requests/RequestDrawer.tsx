@@ -47,11 +47,14 @@ export function RequestDrawer({ request, status }: RequestDrawerProps) {
     });
   };
 
+  const shown = detail.data?.shown ?? null;
+
   const approve = async () => {
+    if (shown === null) return;
     setBusy(true);
     setFailure(null);
     try {
-      const answered = await client.answer(request, { words, items: chosen.map((row) => ({ uid: row.uid, vid: row.vid, action: 'accept' as const })) });
+      const answered = await client.answer(request, { words, items: chosen.map((row) => ({ uid: row.uid, vid: row.vid, action: 'accept' as const })), shown });
       setTicked(new Set());
       setWords('');
       toast.show({
@@ -67,6 +70,10 @@ export function RequestDrawer({ request, status }: RequestDrawerProps) {
       else detail.reload();
     } catch (error) {
       setFailure(error instanceof ApiError || error instanceof Error ? error.message : String(error));
+      if (error instanceof ApiError && error.code === 'stale-answer') {
+        setTicked(new Set());
+        detail.reload();
+      }
     } finally {
       setBusy(false);
     }
@@ -77,7 +84,7 @@ export function RequestDrawer({ request, status }: RequestDrawerProps) {
       <button type="button" onClick={closeRequest}>
         Close
       </button>
-      <WeightyButton count={chosen.length} label="Approve" disabled={busy} onClick={() => void approve()} />
+      <WeightyButton count={chosen.length} label="Approve" disabled={busy || shown === null} onClick={() => void approve()} />
     </>
   );
 

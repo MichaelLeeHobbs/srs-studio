@@ -9,6 +9,7 @@ import { fakeServer, snapshotOf, storeWith, summary } from '../../test-support.j
 import { isOpen, ruledElsewhere } from './model.js';
 
 const REQUEST = 'q-Tz81kPq0';
+const SHOWN = 'e'.repeat(64);
 const vid = (n: number) => `vid0000${String(n)}`;
 const uid = (n: number) => `ABCD000${String(n)}`;
 
@@ -29,6 +30,7 @@ function detail(rows: number, patch: Partial<RequestDetailResponse> = {}): Reque
   return {
     request: REQUEST,
     readable: true,
+    shown: SHOWN,
     items: Array.from({ length: rows }, (_, i) => ({
       uid: uid(i + 1),
       vid: vid(i + 1),
@@ -97,7 +99,14 @@ describe('requests drawer', () => {
     expect(warning).toHaveTextContent('Warning: cites RLT-ROLL-02 (asked in this request), ACCT-MSET-07, which have nothing accepted yet.');
   });
 
-  it('sends a partial answer naming exactly the ticked versions with the words as typed, and keeps the request open', async () => {
+  it('keeps Approve disabled when the server could not hash what it showed, since the answer could not be checked', async () => {
+    const { drawer } = await openDrawer(2, { shown: null });
+    const user = userEvent.setup();
+    await user.click(within(drawer).getByRole('checkbox', { name: /RLT-ROLL-01/ }));
+    expect(within(drawer).getByRole('button', { name: 'Approve 1' })).toBeDisabled();
+  });
+
+  it('sends a partial answer naming exactly the ticked versions with the words as typed and the hash of what it showed, and keeps the request open', async () => {
     const { server, drawer } = await openDrawer(6);
     server.respond(`POST /api/requests/${REQUEST}/answer`, { answer: 'a-Answer01', hash: 'f'.repeat(64), waiting: 1 });
     const user = userEvent.setup();
@@ -110,9 +119,22 @@ describe('requests drawer', () => {
     expect(posted?.body).toEqual({
       words: '  yes to five, not 06 ',
       items: [1, 2, 3, 4, 5].map((n) => ({ uid: uid(n), vid: vid(n), action: 'accept' })),
+      shown: SHOWN,
     });
     expect(screen.getByText('1 row still waits for you; the request stays open.')).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Request from s-7f2c' })).toBeInTheDocument();
+  });
+
+  it('clears the ticks and reloads the rows when the server refuses the answer because the wording changed', async () => {
+    const { server, drawer } = await openDrawer(2);
+    server.respond(`POST /api/requests/${REQUEST}/answer`, { error: { code: 'stale-answer', message: 'The wording changed after the drawer showed it.', fix: null } }, 409);
+    const user = userEvent.setup();
+    await user.click(within(drawer).getByRole('checkbox', { name: /RLT-ROLL-01/ }));
+    const reads = server.sent.filter((call) => call.path === `/api/requests/${REQUEST}`).length;
+    await user.click(within(drawer).getByRole('button', { name: 'Approve 1' }));
+    expect(await within(drawer).findByRole('alert')).toHaveTextContent('The wording changed after the drawer showed it.');
+    expect(within(drawer).getByRole('button', { name: 'Approve 0' })).toBeDisabled();
+    expect(server.sent.filter((call) => call.path === `/api/requests/${REQUEST}`).length).toBeGreaterThan(reads);
   });
 
   it('shows answered and ruled rows with their decision and no tick box', async () => {

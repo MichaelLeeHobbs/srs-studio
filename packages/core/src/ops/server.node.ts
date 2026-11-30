@@ -79,7 +79,7 @@ export const humanOps = {
     name: 'answer',
     summary: "Answer an agent's request: the owner's words and the exact items ticked; unticked items stay open.",
     args: ['request'],
-    input: z.strictObject({ request: id, words: z.string(), items: z.array(answerItemSchema).min(1) }),
+    input: z.strictObject({ request: id, words: z.string(), items: z.array(answerItemSchema).min(1), shown: z.string().min(1) }),
     run: async (ctx, input) => answerRequest(await ctx.project(), ctx.caller, input),
   }),
   orphan_answers: humanOp({

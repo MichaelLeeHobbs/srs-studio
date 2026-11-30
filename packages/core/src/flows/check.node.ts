@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-import { humanRulingUnjournaledCheck, requestCoverCheck, type AnswerEvidence } from '../checks/authority.js';
+import { delegationUnjournaledCheck, humanRulingUnjournaledCheck, requestCoverCheck, type AnswerEvidence } from '../checks/authority.js';
 import { checkKeep } from '../checks/merge-loss.node.js';
 import type { ProjectFile } from '../checks/project.js';
 import { runChecks, type CheckResult } from '../checks/run.js';
@@ -8,9 +8,9 @@ import type { Finding } from '../kinds/types.js';
 import { SRS_DIR } from '../kinds/paths.js';
 import { isSrsError } from '../shared/errors.js';
 import { readText } from '../store/fs.node.js';
-import { unjournaledHumanRulings } from './journal.node.js';
+import { unjournaledDelegations, unjournaledHumanRulings } from './journal.node.js';
 import type { ProjectContext } from './project.node.js';
-import { listRequests, readAnswers } from './requests.node.js';
+import { readAnswers, readRequests, type RequestItem } from './requests.node.js';
 
 export interface CheckOpInput {
   // all: the whole SRS; branch: files changed on this branch since it left the default branch, plus
@@ -20,9 +20,9 @@ export interface CheckOpInput {
   readonly keep?: readonly string[] | undefined;
 }
 
-async function answerEvidence(ctx: ProjectContext): Promise<Map<string, AnswerEvidence[]>> {
+async function answerEvidence(ctx: ProjectContext, requests: readonly RequestItem[]): Promise<Map<string, AnswerEvidence[]>> {
   const evidence = new Map<string, AnswerEvidence[]>();
-  for (const request of await listRequests(ctx)) {
+  for (const request of requests) {
     const answers = await readAnswers(ctx, request.id).catch((error: unknown) => {
       if (isSrsError(error)) return [];
       throw error;
@@ -56,11 +56,19 @@ export async function checkProject(ctx: ProjectContext, input: CheckOpInput): Pr
     if (text !== null) files.push({ path, text });
   }
   const only = input.only ?? (input.scope === 'branch' ? await branchPaths(ctx) : null) ?? undefined;
-  const extraChecks = [requestCoverCheck(await answerEvidence(ctx)), humanRulingUnjournaledCheck(await unjournaledHumanRulings(ctx, tree))];
+  const { requests, malformed } = await readRequests(ctx);
+  const extraChecks = [
+    requestCoverCheck(await answerEvidence(ctx, requests)),
+    humanRulingUnjournaledCheck(await unjournaledHumanRulings(ctx, tree)),
+    delegationUnjournaledCheck(await unjournaledDelegations(ctx, tree)),
+  ];
   const result = runChecks({ config: ctx.config, files, now: ctx.env.now() }, { ...(only === undefined ? {} : { only }), extraChecks });
   const extra: Finding[] = tree.problems
     .filter((problem) => problem.code === 'unknown-file')
     .map((problem) => ({ ...problem, severity: 'error', kind: null, id: null, file: problem.path }));
+  extra.push(
+    ...malformed.map((bad): Finding => ({ severity: 'warning', code: 'request-invalid', message: `Request file ${bad.file} cannot be read: ${bad.message}`, fix: null, kind: null, id: null, file: null })),
+  );
   if (input.keep !== undefined && input.keep.length > 0) extra.push(...(await checkKeep(ctx.git, { keep: input.keep })));
   if (extra.length === 0) return result;
   const findings = [...result.findings, ...extra];

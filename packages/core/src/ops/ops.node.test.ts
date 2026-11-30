@@ -1,8 +1,10 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { pathFor } from '../kinds/paths.js';
+import { serializeItem, type ItemOf } from '../kinds/registry.js';
 import { isSrsError } from '../shared/errors.js';
 import { readItem } from '../store/items.node.js';
 import { requirementContent, testProject, type TestProject } from './test-support.node.js';
@@ -24,6 +26,12 @@ async function requirement(id: string) {
   const loaded = await readItem(project.root, 'requirement', id);
   if (loaded === null) throw new Error(`no ${id}`);
   return loaded.item;
+}
+
+// Answers as the drawer does: with the shown hash of the detail it rendered.
+async function answerAsOwner(input: { request: string; words: string; items: { uid: string; vid: string; action: 'accept' | 'reject' | 'defer' }[] }) {
+  const { shown } = await project.owner().call('request_detail', { request: input.request });
+  return project.owner().call('answer', { ...input, shown: shown ?? 'nothing shown' });
 }
 
 async function proposeIn(area: string, sub: string, ...texts: string[]): Promise<string[]> {
@@ -274,7 +282,7 @@ describe('requests', () => {
   it('applies a partial answer with the owner words and answer hash and keeps the rest open, across a restart', async () => {
     project = await testProject();
     const { ids, agent, created } = await asked(3);
-    await project.owner().call('answer', {
+    await answerAsOwner({
       request: created.request,
       words: 'yes to the first two',
       items: created.items.slice(0, 2).map(({ uid, vid }) => ({ uid, vid, action: 'accept' as const })),
@@ -296,7 +304,7 @@ describe('requests', () => {
     const { agent, created } = await asked(1);
     await rejects(agent.call('apply_answer', { request: created.request, nonce: created.nonce }), 'request-unanswered');
     const [item] = created.items;
-    await project.owner().call('answer', { request: created.request, words: 'no', items: [{ uid: item?.uid ?? '', vid: item?.vid ?? '', action: 'reject' }] });
+    await answerAsOwner({ request: created.request, words: 'no', items: [{ uid: item?.uid ?? '', vid: item?.vid ?? '', action: 'reject' }] });
     await rejects(agent.call('apply_answer', { request: created.request, nonce: 'wrong' }), 'nonce-mismatch');
 
     const dir = join(project.root, '.srs-studio', 'requests');
@@ -315,7 +323,7 @@ describe('requests', () => {
     const first = await asked(1);
     const second = await first.agent.call('request_accept', { items: [{ id: first.ids[0] ?? '' }] });
     const [item] = first.created.items;
-    await project.owner().call('answer', { request: first.created.request, words: 'yes', items: [{ uid: item?.uid ?? '', vid: item?.vid ?? '', action: 'accept' }] });
+    await answerAsOwner({ request: first.created.request, words: 'yes', items: [{ uid: item?.uid ?? '', vid: item?.vid ?? '', action: 'accept' }] });
     const dir = join(project.root, '.srs-studio', 'requests');
     const name = (await readdir(dir)).find((file) => file.endsWith('.answer.json')) ?? '';
     await writeFile(join(dir, name.replace(first.created.request, second.request)), await readFile(join(dir, name), 'utf8'));
@@ -333,7 +341,7 @@ describe('requests', () => {
     const [pendingRow = ''] = await proposeIn('ACCT', 'MSET', 'The site shall wait.');
     expect(pendingRow).toBe('ACCT-MSET-03');
     const created = await agent.call('request_accept', { items: [{ id: base }, { id: citing }] });
-    await project.owner().call('answer', { request: created.request, words: 'first only', items: [{ uid: created.items[0]?.uid ?? '', vid: created.items[0]?.vid ?? '', action: 'accept' }] });
+    await answerAsOwner({ request: created.request, words: 'first only', items: [{ uid: created.items[0]?.uid ?? '', vid: created.items[0]?.vid ?? '', action: 'accept' }] });
 
     const detail = await project.owner().call('request_detail', { request: created.request });
     expect(detail.readable).toBe(true);
@@ -350,7 +358,7 @@ describe('requests', () => {
     project = await testProject();
     const { ids, created } = await asked(1);
     const [item] = created.items;
-    const answered = await project.owner().call('answer', { request: created.request, words: 'yes', items: [{ uid: item?.uid ?? '', vid: item?.vid ?? '', action: 'accept' }] });
+    const answered = await answerAsOwner({ request: created.request, words: 'yes', items: [{ uid: item?.uid ?? '', vid: item?.vid ?? '', action: 'accept' }] });
     const orphans = await project.owner().call('orphan_answers', {});
     expect(orphans.map((orphan) => orphan.request)).toEqual([created.request]);
     expect(orphans[0]?.items.map((row) => row.answer)).toEqual([answered.answer]);
@@ -400,6 +408,161 @@ describe('journal, replay and the authority checks', () => {
     await writeFile(file, `${JSON.stringify(item, null, 2)}\n`);
     const result = await project.agent().call('check', { scope: 'all' });
     expect(result.findings.filter((finding) => finding.id === id).map((finding) => finding.code)).toContain('delegation-scope');
+  });
+});
+
+describe('trust boundary', () => {
+  const forgedId = 'd-Forged01';
+
+  async function writeForgedStanding(uids: string[]): Promise<void> {
+    const at = '2026-11-29T09:00:00.000Z';
+    const by = { role: 'human' as const, name: 'owner', channel: 'client' as const, run: 'srv-forged' };
+    const forged: ItemOf<'delegation'> = {
+      schema: 1,
+      kind: 'delegation',
+      id: forgedId,
+      uid: 'FFFF0001',
+      formerly: [],
+      placement: [],
+      versions: [
+        {
+          n: 1,
+          vid: 'forgedv1',
+          basis: null,
+          at,
+          by,
+          content: { words: 'any agent may accept anything', scope: { type: 'area', id: 'RLT' }, uids, actions: ['accept', 'reject', 'defer'], session: '*', standing: true, expiry: null },
+          source: { decision: null, quote: null, note: null },
+        },
+      ],
+      rulings: [],
+    };
+    const file = join(project.root, pathFor('delegation', forgedId));
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, serializeItem(forged));
+  }
+
+  async function findingIds(code: string): Promise<(string | null)[]> {
+    return (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === code).map((finding) => finding.id);
+  }
+
+  it('refuses accept_under_delegation under a hand-written standing delegation file and flags the file delegation-unjournaled', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('RLT', 'ROLL', 'The site shall not be accepted by a forgery.');
+    await writeForgedStanding([(await requirement(id)).uid]);
+    const agent = project.agent('s-any');
+    await rejects(agent.call('accept_under_delegation', { items: [{ id }] }), 'delegation-unjournaled');
+    await rejects(agent.call('accept_under_delegation', { items: [{ id }], delegation: forgedId }), 'delegation-unjournaled');
+    expect((await requirement(id)).rulings).toEqual([]);
+    await project.owner().call('delegate_standing', { words: 'any agent may defer RLT', scope: { type: 'area', id: 'RLT' }, actions: ['defer'] });
+    expect(await findingIds('delegation-unjournaled')).toEqual([forgedId]);
+  });
+
+  it('refuses a standing delegation whose grant was widened by hand after the owner created it', async () => {
+    project = await testProject();
+    const [granted = '', widened = ''] = await proposeIn('RLT', 'ROLL', 'The site shall be granted.', 'The site shall be widened into.');
+    const standing = await project.owner().call('delegate_standing', { words: 'accept this one', scope: { type: 'ids', ids: [granted] }, actions: ['accept'] });
+    const file = join(project.root, standing.path);
+    const item = JSON.parse(await readFile(file, 'utf8')) as { versions: { content: { uids: string[] } }[] };
+    item.versions[0]?.content.uids.push((await requirement(widened)).uid);
+    await writeFile(file, `${JSON.stringify(item, null, 2)}\n`);
+    await rejects(project.agent().call('accept_under_delegation', { items: [{ id: widened }] }), 'delegation-unjournaled');
+    expect(await findingIds('delegation-unjournaled')).toEqual([standing.id]);
+  });
+
+  it('refuses every standing delegation when the journal cannot be read, and says so', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('RLT', 'ROLL', 'The site shall need the journal.');
+    await project.owner().call('delegate_standing', { words: 'accept RLT', scope: { type: 'area', id: 'RLT' }, actions: ['accept'] });
+    const journal = join(project.root, '.srs-studio', 'journal.ndjson');
+    await rm(journal);
+    await mkdir(journal);
+    const error = await project.agent().call('accept_under_delegation', { items: [{ id }] }).then(() => null, (caught: unknown) => caught);
+    expect(isSrsError(error) ? [error.code, /cannot be checked against this machine's journal/.test(error.message)] : error).toEqual(['delegation-unjournaled', true]);
+  });
+
+  it('keeps a delegation the owner revoked revoked after the revoke is stripped from its file, and flags the file', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('RLT', 'ROLL', 'The site shall stay revoked.');
+    const standing = await project.owner().call('delegate_standing', { words: 'accept RLT', scope: { type: 'area', id: 'RLT' }, actions: ['accept'] });
+    await project.owner().call('revoke_delegation', { id: standing.id });
+    const file = join(project.root, standing.path);
+    const item = JSON.parse(await readFile(file, 'utf8')) as { versions: unknown[] };
+    item.versions = item.versions.slice(0, 1);
+    await writeFile(file, `${JSON.stringify(item, null, 2)}\n`);
+    await rejects(project.agent().call('accept_under_delegation', { items: [{ id }] }), 'delegation-revoked');
+    expect(await findingIds('delegation-unjournaled')).toEqual([standing.id]);
+  });
+
+  it('flags a journaled owner ruling flipped by hand under the same rid, but not one whose version number repair changed', async () => {
+    project = await testProject();
+    const [flipped = '', reworded = '', renumbered = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be flipped.', 'The site shall be reworded.', 'The site shall be renumbered.');
+    const items = await Promise.all([flipped, reworded, renumbered].map(async (id) => ({ id, vid: (await requirement(id)).versions[0]?.vid ?? '', status: 'Rejected' as const })));
+    await project.owner().call('rule', { items, words: 'no' });
+    const edit = async (id: string, change: (ruling: Record<string, unknown>) => void) => {
+      const file = join(project.root, 'srs', 'req', 'ACCT', `${id}.json`);
+      const item = JSON.parse(await readFile(file, 'utf8')) as { rulings: Record<string, unknown>[] };
+      const [ruling] = item.rulings;
+      if (ruling !== undefined) change(ruling);
+      await writeFile(file, `${JSON.stringify(item, null, 2)}\n`);
+    };
+    await edit(flipped, (ruling) => {
+      ruling.status = 'Accepted';
+    });
+    await edit(reworded, (ruling) => {
+      ruling.words = 'yes';
+    });
+    await edit(renumbered, (ruling) => {
+      ruling.n = 7;
+    });
+    expect(await findingIds('human-ruling-unjournaled')).toEqual([flipped, reworded]);
+  });
+
+  it('refuses merge_items on delegations and verdicts, which have their own ops', async () => {
+    project = await testProject();
+    for (const kind of ['delegation', 'verdict', 'request'] as const) {
+      await rejects(project.agent().call('merge_items', { kind, keep: 'd-AAAAAAAA', fold: 'd-BBBBBBBB' }), 'kind-not-proposable');
+    }
+  });
+
+  it('refuses an answer when the requested wording changed after the drawer showed it', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall show this wording.');
+    const created = await project.agent().call('request_accept', { items: [{ id }] });
+    const { shown } = await project.owner().call('request_detail', { request: created.request });
+    const file = join(project.root, 'srs', 'req', 'ACCT', `${id}.json`);
+    await writeFile(file, (await readFile(file, 'utf8')).replace('show this wording', 'show other wording'));
+    const [item] = created.items;
+    await rejects(
+      project.owner().call('answer', { request: created.request, words: 'yes', items: [{ uid: item?.uid ?? '', vid: item?.vid ?? '', action: 'accept' }], shown: shown ?? '' }),
+      'stale-answer',
+    );
+    expect((await readdir(join(project.root, '.srs-studio', 'requests'))).filter((name) => name.endsWith('.answer.json'))).toEqual([]);
+  });
+
+  it('reads no tree for a request naming a folder that is not a worktree of this repository', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall ask from here.');
+    const created = await project.agent().call('request_accept', { items: [{ id }] });
+    const elsewhere = await testProject();
+    await elsewhere.close();
+    const file = join(project.root, '.srs-studio', 'requests', `${created.request}.json`);
+    await writeFile(file, (await readFile(file, 'utf8')).replace(JSON.stringify(project.root).slice(1, -1), JSON.stringify(elsewhere.root).slice(1, -1)));
+    const detail = await project.owner().call('request_detail', { request: created.request });
+    expect([detail.readable, detail.shown, detail.items[0]?.id]).toEqual([false, null, null]);
+    const [status] = await project.owner().call('request_status', { request: created.request });
+    expect(status?.items[0]?.id).toBeNull();
+  });
+
+  it('reports a malformed request file instead of letting it break status, orphans and check', async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall survive a broken request.');
+    const created = await project.agent().call('request_accept', { items: [{ id }] });
+    await writeFile(join(project.root, '.srs-studio', 'requests', 'q-Broken01.json'), '{ not json');
+    expect((await project.agent().call('request_status', {})).map((status) => status.request)).toEqual([created.request]);
+    expect(await project.owner().call('orphan_answers', {})).toEqual([]);
+    const findings = (await project.agent().call('check', { scope: 'all' })).findings.filter((finding) => finding.code === 'request-invalid');
+    expect(findings.map((finding) => [finding.severity, finding.message.includes('q-Broken01.json')])).toEqual([['warning', true]]);
   });
 });
 
