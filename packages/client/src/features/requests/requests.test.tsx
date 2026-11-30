@@ -20,7 +20,7 @@ function status(rows: number, patch: Partial<RequestStatusResponse> = {}): Reque
     branch: 'debate-roll',
     at: '2026-11-29T14:02:11Z',
     state: 'open',
-    items: Array.from({ length: rows }, (_, i) => ({ uid: uid(i + 1), id: `RLT-ROLL-0${String(i + 1)}`, vid: vid(i + 1), state: 'waiting' as const, action: null, words: null })),
+    items: Array.from({ length: rows }, (_, i) => ({ uid: uid(i + 1), id: `RLT-ROLL-0${String(i + 1)}`, vid: vid(i + 1), state: 'waiting' as const, action: null, words: null, answer: null })),
     ...patch,
   };
 }
