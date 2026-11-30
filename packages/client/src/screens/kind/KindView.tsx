@@ -18,6 +18,49 @@ function linksOf(kind: Kind, content: unknown): Link[] {
   }
 }
 
+export function ItemLinks({ kind, content }: { readonly kind: Kind; readonly content: unknown }) {
+  const links = linksOf(kind, content);
+  if (links.length === 0) return null;
+  return (
+    <section className="detail-section">
+      <h3 className="section-label">Links</h3>
+      <ul className="link-list">
+        {links.map((link) => (
+          <li key={`${link.rel}-${link.kind}-${link.id}`}>
+            <span className="muted">{humanize(link.rel)}</span> <IdLink id={link.id} kind={link.kind} />
+            {link.reason === undefined ? null : <span className="muted"> ({link.reason})</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// Items whose contract or pending text cites this one.
+export function CitedBy({ kind, id }: { readonly kind: Kind; readonly id: string }) {
+  const snapshot = useSnapshot();
+  const citedBy = useMemo(
+    () =>
+      snapshot.items.filter(
+        (item) => !(item.kind === kind && item.id === id) && [item.contract, ...item.pending].some((version) => version !== null && version.text !== null && citesId(version.text, id)),
+      ),
+    [snapshot, kind, id],
+  );
+  if (citedBy.length === 0) return null;
+  return (
+    <section className="detail-section">
+      <h3 className="section-label">Cited by</h3>
+      <ul className="link-list">
+        {citedBy.map((citing) => (
+          <li key={`${citing.kind}-${citing.id}`}>
+            <IdLink id={citing.id} kind={citing.kind} /> <span className="muted truncate">{citing.line}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function VersionBlock({ kind, title, version }: { readonly kind: Kind; readonly title: string; readonly version: Version }) {
   return (
     <section className="detail-section">
@@ -33,16 +76,7 @@ function VersionBlock({ kind, title, version }: { readonly kind: Kind; readonly 
 export function KindView({ kind, id }: DetailProps) {
   const view = useItemView(kind, id);
   const summary = useItemSummary(kind, id);
-  const snapshot = useSnapshot();
   const def = kindDef(kind);
-
-  const citedBy = useMemo(
-    () =>
-      snapshot.items.filter(
-        (item) => !(item.kind === kind && item.id === id) && [item.contract, ...item.pending].some((version) => version !== null && version.text !== null && citesId(version.text, id)),
-      ),
-    [snapshot, kind, id],
-  );
 
   if (view.loading) return <LoadingState />;
   if (view.error !== null || view.data === null) {
@@ -50,7 +84,6 @@ export function KindView({ kind, id }: DetailProps) {
   }
   const item = view.data;
   const current = item.contract?.version ?? item.pending.at(-1);
-  const links = current === undefined ? [] : linksOf(kind, current.content);
 
   return (
     <article className="detail" aria-labelledby="detail-title">
@@ -80,32 +113,8 @@ export function KindView({ kind, id }: DetailProps) {
         <VersionBlock key={version.vid} kind={kind} title="Waiting for a ruling" version={version} />
       ))}
 
-      {links.length === 0 ? null : (
-        <section className="detail-section">
-          <h3 className="section-label">Links</h3>
-          <ul className="link-list">
-            {links.map((link) => (
-              <li key={`${link.rel}-${link.kind}-${link.id}`}>
-                <span className="muted">{humanize(link.rel)}</span> <IdLink id={link.id} kind={link.kind} />
-                {link.reason === undefined ? null : <span className="muted"> ({link.reason})</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {citedBy.length === 0 ? null : (
-        <section className="detail-section">
-          <h3 className="section-label">Cited by</h3>
-          <ul className="link-list">
-            {citedBy.map((citing) => (
-              <li key={`${citing.kind}-${citing.id}`}>
-                <IdLink id={citing.id} kind={citing.kind} /> <span className="muted truncate">{citing.line}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {current === undefined ? null : <ItemLinks kind={kind} content={current.content} />}
+      <CitedBy kind={kind} id={id} />
 
       <section className="detail-section">
         <h3 className="section-label">Timeline</h3>

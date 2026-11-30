@@ -1,0 +1,52 @@
+/* Requirement detail and the requirement editor. Tokens only. */
+@layer screens {
+  .item-detail .headline { font-weight: var(--weight-strong); }
+  .item-actions { margin-block-start: var(--space-2); }
+  .requirement-text { font-size: var(--text-md); line-height: var(--leading-normal); max-inline-size: 70ch; margin: 0; overflow-wrap: anywhere; }
+  .pending-diff { margin-block-end: var(--space-3); display: grid; gap: var(--space-1); }
+  .pending-diff p { margin: 0; }
+
+  .timeline-extra { display: grid; gap: var(--space-1); flex-basis: 100%; }
+  .source-line { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); color: var(--text); }
+  .wording summary { cursor: pointer; color: var(--text-muted); font-size: var(--text-xs); inline-size: fit-content; }
+  .wording[open] summary { margin-block-end: var(--space-2); }
+
+  .fork-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-3); }
+  .fork-column { padding: var(--space-3); border: var(--border-width) solid var(--border); border-radius: var(--radius-2); }
+  .fork-column p { margin: 0 0 var(--space-1); }
+
+  .compare-pick { margin-block-end: var(--space-3); }
+
+  .item-form { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-2); }
+  .item-form .actions { margin-block-start: 0; }
+  .form-grid { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .form-field { display: grid; gap: var(--space-1); align-content: start; }
+  .form-field > label { font-size: var(--text-xs); color: var(--text-muted); }
+  .form-field > p { margin: 0; }
+  .form-problems p { margin: 0; }
+
+  .text-input, .words-input {
+    font: inherit;
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-2);
+    background: var(--surface);
+    color: var(--text);
+    resize: vertical;
+    field-sizing: content;
+    min-block-size: calc(var(--control-height) * 2);
+    max-block-size: calc(var(--control-height) * 12);
+  }
+  .text-input { font-size: var(--text-md); line-height: var(--leading-normal); min-block-size: calc(var(--control-height) * 3); }
+  .text-input:user-invalid { border-color: var(--danger); }
+  .form-field input[type="number"] {
+    font: inherit;
+    min-block-size: var(--control-height);
+    padding: 0 var(--space-2);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-2);
+    background: var(--surface);
+    color: var(--text);
+    inline-size: 8rem;
+  }
+}
