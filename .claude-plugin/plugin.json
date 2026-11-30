@@ -1,0 +1,10 @@
+{
+  "name": "srs-studio",
+  "version": "0.0.0",
+  "description": "Write, challenge and verify a Software Requirements Specification stored as versioned JSON with srs-studio.",
+  "author": { "name": "MichaelLeeHobbs", "url": "https://github.com/MichaelLeeHobbs" },
+  "homepage": "https://github.com/MichaelLeeHobbs/srs-studio",
+  "repository": "https://github.com/MichaelLeeHobbs/srs-studio",
+  "license": "MIT",
+  "keywords": ["requirements", "srs", "specification"]
+}
