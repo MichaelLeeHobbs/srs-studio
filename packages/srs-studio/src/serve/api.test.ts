@@ -174,6 +174,8 @@ describe('serve API', () => {
     expect(saveResponseSchema.parse(response.json())).toMatchObject({ n: 3, ruled: null });
     const loaded = await readItem(h.root, 'requirement', ids[2] ?? '');
     expect(loaded?.item.versions.at(-1)?.content).toEqual(loaded?.item.versions[0]?.content);
+    expect(loaded?.item.versions.at(-1)?.source).toEqual({ decision: null, quote: null, note: 'revert to version 1' });
+    expect(loaded?.item.versions.at(-1)?.by).toMatchObject({ role: 'human', channel: 'client' });
     const again = await h.api('POST', API.revert, { id: ids[2], to: first?.type === 'version' ? first.vid : '' });
     expect(again.status).toBe(409);
   });

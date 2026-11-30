@@ -139,6 +139,31 @@ describe('policy', () => {
     expect(bulkIds.size).toBe(1);
   });
 
+  it("records the owner's revert as a revert of the version it copies, and can accept it in the same step", async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall start here.');
+    const first = (await requirement(id)).versions[0]?.vid ?? '';
+    await project.agent().call('edit', { id, basis: first, content: requirementContent('The site shall drift away.') });
+    const reverted = await project.owner().call('revert', { id, to: first, acceptWords: 'back to the first wording' });
+    const item = await requirement(id);
+    const latest = item.versions.at(-1);
+    expect(latest?.content).toEqual(item.versions[0]?.content);
+    expect(latest?.source).toEqual({ decision: null, quote: null, note: 'revert to version 1' });
+    expect(latest?.by).toMatchObject({ role: 'human', channel: 'client' });
+    expect(reverted.ruled).toMatchObject({ n: 3, status: 'Accepted' });
+    expect(item.rulings.at(-1)?.words).toBe('back to the first wording');
+    await rejects(project.owner().call('revert', { id, to: first }), 'no-change');
+  });
+
+  it("refuses the owner's save when a newer version landed after the one the owner edited", async () => {
+    project = await testProject();
+    const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be edited twice.');
+    const first = (await requirement(id)).versions[0]?.vid ?? '';
+    await project.agent().call('edit', { id, basis: first, content: requirementContent('The site shall be edited by an agent.') });
+    await rejects(project.owner().call('save', { id, basis: first, content: requirementContent('The site shall be edited by the owner.') }), 'stale-basis');
+    expect((await requirement(id)).versions).toHaveLength(2);
+  });
+
   it('refuses a stale owner decision when another ruling landed since the owner looked', async () => {
     project = await testProject();
     const [id = ''] = await proposeIn('ACCT', 'MSET', 'The site shall be raced.');

@@ -3,6 +3,7 @@ import { newRid, newVid, type RandomSource } from '../model/identifiers.js';
 import type { Kind, RulingStatus } from '../model/names.js';
 import type { Actor, Item, Ruling, Source, Version } from '../model/schema.js';
 import { latestVersion, orderRulings } from '../model/status.js';
+import { canonicalJson } from '../shared/canonical.js';
 import { SrsError } from '../shared/errors.js';
 import { parseOrThrow } from '../shared/validate.js';
 import { StaleWriteError, readItem, writeItem, type ItemFor, type LoadedItem, type WriteResult } from '../store/items.node.js';
@@ -62,6 +63,19 @@ export function findVersion(item: Pick<Item, 'id' | 'versions'>, vid: string): V
     throw new SrsError('version-not-found', `${item.id} has no version ${vid}.`, { verb: 'get', args: [item.id] });
   }
   return version;
+}
+
+// A revert copies an older version's content into a new version; this is the version it copies.
+export function revertTarget(item: Pick<Item, 'id' | 'versions'>, vid: string): Version {
+  const target = findVersion(item, vid);
+  if (canonicalJson(target.content) === canonicalJson(latestVersion<unknown>(item).content)) {
+    throw new SrsError('no-change', `${item.id} already says what version ${String(target.n)} says.`);
+  }
+  return target;
+}
+
+export function revertNote(target: Pick<Version, 'n'>): string {
+  return `revert to version ${String(target.n)}`;
 }
 
 export interface RulingDraft {

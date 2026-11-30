@@ -12,6 +12,7 @@ import {
   delegateStanding,
   replayConfirm,
   replayPreview,
+  revertAsOwner,
   revokeAsOwner,
   ruleAsOwner,
   saveAsOwner,
@@ -65,6 +66,13 @@ export const humanOps = {
       if (input.id === undefined) return createAsOwner(project, ctx.caller, input);
       return saveAsOwner(project, ctx.caller, { id: input.id, content: input.content, basis: input.basis, acceptWords: input.acceptWords });
     },
+  }),
+  revert: humanOp({
+    name: 'revert',
+    summary: "Write a new version by the owner copying an older one (nothing is deleted); acceptWords also accepts it.",
+    args: ['id', 'to'],
+    input: z.strictObject({ id, to: vidSchema, acceptWords: z.string().optional() }),
+    run: async (ctx, input) => revertAsOwner(await ctx.project(), ctx.caller, input),
   }),
   answer: humanOp({
     name: 'answer',

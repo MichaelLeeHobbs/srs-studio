@@ -4,7 +4,6 @@ import {
   answerRequestSchema,
   applyOrphanRequestSchema,
   bulkJobRequestSchema,
-  canonicalJson,
   decisionsRequestSchema,
   diff,
   isKind,
@@ -88,10 +87,6 @@ function findVersion(id: string, versions: readonly Version[], vid: string): Ver
   const version = versions.find((candidate) => candidate.vid === vid);
   if (version === undefined) throw new HttpError(404, 'version-not-found', `${id} has no version ${vid}.`);
   return version;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 // `only` is a comma list of `kind/id` refs (API.snapshotOf); item keys never contain a comma (pathFor).
@@ -188,16 +183,7 @@ const routes: readonly Route[] = [
     pattern: /^\/api\/items\/revert$/,
     handle: async (ctx, call) => {
       const input = await body(call, revertRequestSchema);
-      const { versions } = await itemView(ctx, 'requirement', input.id);
-      const target = findVersion(input.id, versions, input.to);
-      const latest = versions.at(-1);
-      if (latest !== undefined && canonicalJson(latest.content) === canonicalJson(target.content)) {
-        throw new HttpError(409, 'no-change', `${input.id} already says what version ${String(target.n)} says.`);
-      }
-      if (!isRecord(target.content)) throw new HttpError(422, 'input-invalid', `Version ${String(target.n)} of ${input.id} has no content to copy.`);
-      const saved = await ctx.write(() =>
-        ctx.channel.call('save', { id: input.id, basis: target.vid, content: target.content as Record<string, unknown>, ...(input.acceptWords === undefined ? {} : { acceptWords: input.acceptWords }) }),
-      );
+      const saved = await ctx.write(() => ctx.channel.call('revert', input));
       await ctx.touched([pathFor('requirement', saved.id)]);
       sendJson(call.response, 200, saved);
     },
