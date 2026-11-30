@@ -64,6 +64,29 @@
         "quote": null,
         "note": "first review pass 2026-11-30 missing row 4 and code bug 6. Not met yet: readJournal counts unreadable lines but nothing surfaces the count"
       }
+    },
+    {
+      "n": 3,
+      "vid": "w5IIPthv",
+      "basis": "AOKtL3eN",
+      "at": "2026-11-30T20:06:39.039Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report how many journal lines it could not read.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-journal-no-size-cap",
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 4 and code bug 6; issue #24 / PR #25: packages/core/src/flows/check.node.ts (journal-unreadable)"
+      }
     }
   ],
   "rulings": []

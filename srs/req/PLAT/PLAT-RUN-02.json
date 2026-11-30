@@ -84,6 +84,29 @@
         "quote": null,
         "note": "issue #2 (CI on Linux and Windows); first review pass 2026-11-30 Q5 a (owner's answer). Not met yet: CI has no macOS runner"
       }
+    },
+    {
+      "n": 4,
+      "vid": "3SuRI58v",
+      "basis": "xft7CNBc",
+      "at": "2026-11-30T20:06:39.850Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall run on Linux, macOS and Windows.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #2; first review pass 2026-11-30 Q5 a (owner's answer); PR #25: .github/workflows/ci.yml runs on ubuntu-latest, macos-latest and windows-latest"
+      }
     }
   ],
   "rulings": []

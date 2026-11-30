@@ -41,6 +41,29 @@
         "quote": null,
         "note": "split from CHK-RUN-01; design comment on #1 \"Checks\" (every error carries a fix); first review pass 2026-11-30. Not met yet: id-filename, uid-duplicate, ruling-target, verdict-target and unknown-file carry no fix"
       }
+    },
+    {
+      "n": 2,
+      "vid": "DKLfTBJZ",
+      "basis": "NPWUEDbA",
+      "at": "2026-11-30T20:06:37.388Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall give every error finding a fix naming the command or agent tool that resolves it.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from CHK-RUN-01; design comment on #1 \"Checks\" (every error carries a fix); first review pass 2026-11-30; issue #24 / PR #25: packages/core/src/checks/fixture.test.ts \"every error names a command or tool to fix it with\""
+      }
     }
   ],
   "rulings": []
