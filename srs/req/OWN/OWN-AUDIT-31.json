@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-AUDIT-31",
+  "uid": "BCJBDWDX",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T21:00:08.218Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "AUDIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "B5WHSEn0",
+      "basis": null,
+      "at": "2026-11-30T21:00:08.218Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report as a warning a standing delegation that this machine's journal lacks but a remote ref holds, telling the owner to re-create it on this machine.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 Q3 a (journal only); decided with the #26 fix: agents on this machine can't rule under it (OWN-AUDIT-07), so it is a warning, not an error. Not met yet: packages/core/src/checks/authority.ts until #26 lands"
+      }
+    }
+  ],
+  "rulings": []
+}
