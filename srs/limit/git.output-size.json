@@ -34,6 +34,35 @@
         "quote": null,
         "note": "code audit 2026-12-03: packages/core/src/git/reader.node.ts MAX_OUTPUT_BYTES"
       }
+    },
+    {
+      "n": 2,
+      "vid": "N2ylfeuK",
+      "basis": "xv9hjlzR",
+      "at": "2026-12-03T18:18:34.927Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "caps": "output srs-studio reads from one buffered git command (not the streaming object reader)",
+        "default": 64,
+        "unit": "MiB",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Bounds memory for a buffered git command on a large repository; object reads stream instead and are not buffered whole."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/git/reader.node.ts MAX_OUTPUT_BYTES (maxBuffer on run(); cat-file --batch streams); PR #30 review"
+      }
     }
   ],
   "rulings": []

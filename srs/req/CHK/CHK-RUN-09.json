@@ -41,6 +41,29 @@
         "quote": null,
         "note": "code audit 2026-12-03: packages/core/src/flows/check.node.ts (whole-project findings)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "H6bgwni7",
+      "basis": "liZVJuqm",
+      "at": "2026-12-03T18:18:36.777Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "srs-studio check shall run the committed-generated-file check of CHK-FILE-11, and report unreadable journal lines, only when it checks the whole SRS, not one branch's changes or chosen items.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/flows/check.node.ts (whole-project findings; unknown-file under srs/ is reported in every scope, CHK-FILE-01); PR #30 review"
+      }
     }
   ],
   "rulings": []
