@@ -64,5 +64,21 @@
       }
     }
   ],
-  "rulings": []
+  "rulings": [
+    {
+      "rid": "r-msQG",
+      "after": null,
+      "vid": "rZi9t4s1",
+      "n": 2,
+      "status": "Accepted",
+      "at": "2026-12-03T03:50:01.764Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-ZyL341fF"
+      },
+      "words": ""
+    }
+  ]
 }

@@ -87,5 +87,21 @@
       }
     }
   ],
-  "rulings": []
+  "rulings": [
+    {
+      "rid": "r-bCe9",
+      "after": null,
+      "vid": "qeEuHITx",
+      "n": 3,
+      "status": "Accepted",
+      "at": "2026-12-03T03:48:12.961Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-ZyL341fF"
+      },
+      "words": ""
+    }
+  ]
 }

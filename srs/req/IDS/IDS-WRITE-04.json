@@ -43,5 +43,21 @@
       }
     }
   ],
-  "rulings": []
+  "rulings": [
+    {
+      "rid": "r-qEQC",
+      "after": null,
+      "vid": "Te74rhnT",
+      "n": 1,
+      "status": "Accepted",
+      "at": "2026-12-03T03:49:12.525Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-ZyL341fF"
+      },
+      "words": ""
+    }
+  ]
 }

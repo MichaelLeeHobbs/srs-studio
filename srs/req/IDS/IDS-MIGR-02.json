@@ -41,5 +41,21 @@
       }
     }
   ],
-  "rulings": []
+  "rulings": [
+    {
+      "rid": "r-hiAA",
+      "after": null,
+      "vid": "N0TUHAlE",
+      "n": 1,
+      "status": "Accepted",
+      "at": "2026-12-03T03:50:17.702Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-ZyL341fF"
+      },
+      "words": ""
+    }
+  ]
 }
