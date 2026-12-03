@@ -41,6 +41,29 @@
         "quote": null,
         "note": "code audit 2026-12-03: the client's key-binding hook"
       }
+    },
+    {
+      "n": 2,
+      "vid": "Nu9l2HbQ",
+      "basis": "mRFnZnZo",
+      "at": "2026-12-03T18:09:53.698Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The review client shall ignore its shortcut keys while the owner types in a field or a dialog is open.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/client/src/ui/KeyMap.tsx"
+      }
     }
   ],
   "rulings": []

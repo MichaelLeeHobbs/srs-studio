@@ -41,6 +41,29 @@
         "quote": null,
         "note": "code audit 2026-12-03: skills/srs-debate/SKILL.md"
       }
+    },
+    {
+      "n": 2,
+      "vid": "yN4N0kYB",
+      "basis": "Qb02twOW",
+      "at": "2026-12-03T18:09:47.490Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The srs-debate skill shall run contractor, customer, tester and scope-guardian panels, and a domain-guardian panel when the owner names a domain, each answering another's findings before they are merged.",
+        "priority": "P2",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: skills/srs-debate/SKILL.md; review of the audit batch"
+      }
     }
   ],
   "rulings": []

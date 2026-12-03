@@ -43,5 +43,21 @@
       }
     }
   ],
-  "rulings": []
+  "rulings": [
+    {
+      "rid": "r-g9qi",
+      "after": null,
+      "vid": "0k3ROrW2",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-12-03T18:09:57.107Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "words": "Folded into SRV-SEC-07, which now names each header; nosniff and COOP were misdescribed (review of the audit batch)."
+    }
+  ]
 }

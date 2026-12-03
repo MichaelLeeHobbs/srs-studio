@@ -34,6 +34,35 @@
         "quote": null,
         "note": "code audit 2026-12-03: packages/core/src/kinds/common.ts SUMMARY_LENGTH"
       }
+    },
+    {
+      "n": 2,
+      "vid": "NlHQTetp",
+      "basis": "4SRWv6SW",
+      "at": "2026-12-03T18:09:54.595Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "caps": "length of an item's one-line summary, as search results and lists show it",
+        "default": 120,
+        "unit": "characters",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Keeps a page of results readable on one screen and inside an agent's context budget; get returns the full text."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/kinds/common.ts SUMMARY_LENGTH; review of the audit batch"
+      }
     }
   ],
   "rulings": []

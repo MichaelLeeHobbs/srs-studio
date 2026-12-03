@@ -64,6 +64,29 @@
         "quote": null,
         "note": "issue #28; PR #29; code audit 2026-12-03"
       }
+    },
+    {
+      "n": 3,
+      "vid": "PNhKEa19",
+      "basis": "pb1hEDI7",
+      "at": "2026-12-03T18:09:45.705Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The Overview shall list the 10 newest rulings with the owner's words, and the newest decisions.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29; code audit 2026-12-03: packages/srs-studio/src/serve/api.ts OVERVIEW_RULINGS"
+      }
     }
   ],
   "rulings": []

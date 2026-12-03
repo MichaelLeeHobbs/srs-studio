@@ -41,6 +41,29 @@
         "quote": null,
         "note": "code audit 2026-12-03: skills/srs/SKILL.md \"Your own mistakes\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "hh06dszW",
+      "basis": "nM25chOJ",
+      "at": "2026-12-03T18:09:51.051Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The srs skill shall tell an agent to withdraw its own proposal that proves wrong before anyone rules on it.",
+        "priority": "P2",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: skills/srs/SKILL.md \"Your own mistakes\"; review of the audit batch"
+      }
     }
   ],
   "rulings": []

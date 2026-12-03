@@ -41,6 +41,29 @@
         "quote": null,
         "note": "code audit 2026-12-03: skills/srs-verify/SKILL.md"
       }
+    },
+    {
+      "n": 2,
+      "vid": "aszsDm19",
+      "basis": "MELEqa35",
+      "at": "2026-12-03T18:09:51.933Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The srs-verify skill shall never edit requirement text.",
+        "priority": "P2",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: skills/srs-verify/SKILL.md; review of the audit batch"
+      }
     }
   ],
   "rulings": []

@@ -43,5 +43,21 @@
       }
     }
   ],
-  "rulings": []
+  "rulings": [
+    {
+      "rid": "r-JWrg",
+      "after": null,
+      "vid": "W4r0P8lH",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-12-03T18:09:56.597Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "words": "REV-LOOK-09 states g then a screen's letter for every screen, the Overview included (review of the audit batch)."
+    }
+  ]
 }

@@ -34,6 +34,35 @@
         "quote": null,
         "note": "code audit 2026-12-03: packages/core/src/ops/agent-ops.node.ts (overview input); packages/srs-studio/src/serve/api.ts OVERVIEW_RULINGS"
       }
+    },
+    {
+      "n": 2,
+      "vid": "YNEjNPb1",
+      "basis": "yLOjfu2P",
+      "at": "2026-12-03T18:09:44.799Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "caps": "rulings one overview call may list",
+        "default": 1000,
+        "unit": "rulings",
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Keeps one overview result inside an agent's context budget; a caller gets the newest 10 unless it asks for more, up to this."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/ops/agent-ops.node.ts (overview input); written like search.page-size"
+      }
     }
   ],
   "rulings": []

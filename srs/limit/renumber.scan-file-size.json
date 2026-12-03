@@ -34,6 +34,35 @@
         "quote": null,
         "note": "code audit 2026-12-03: packages/core/src/ids/renumber.node.ts MAX_SCANNED_FILE_BYTES"
       }
+    },
+    {
+      "n": 2,
+      "vid": "Vw5q7m89",
+      "basis": "EA1RhS4z",
+      "at": "2026-12-03T18:09:44.365Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "caps": "size of a file outside the SRS that renumber reads, when the project is not in a git repository, while listing citations of the old ID",
+        "default": 1,
+        "unit": "MiB",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Large files are almost never prose that cites a requirement, and reading them would make renumber slow on a big repository."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/ids/renumber.node.ts MAX_SCANNED_FILE_BYTES (outsideHitsOnDisk; with git, git grep lists the hits)"
+      }
     }
   ],
   "rulings": []
