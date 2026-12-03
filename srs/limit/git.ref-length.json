@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "git.ref-length",
+  "uid": "01GNEY13",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Z4Kmjh5a",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "caps": "length of a git ref name srs-studio accepts",
+        "default": 255,
+        "unit": "characters",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Longer names exceed what common file systems allow for a ref file."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/git/refs.ts MAX_REF_LENGTH"
+      }
+    }
+  ],
+  "rulings": []
+}

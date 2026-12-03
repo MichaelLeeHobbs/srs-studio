@@ -41,6 +41,29 @@
         "quote": null,
         "note": "issue #28; PR #29"
       }
+    },
+    {
+      "n": 2,
+      "vid": "pb1hEDI7",
+      "basis": "YetlRlmZ",
+      "at": "2026-12-03T18:05:25.700Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The Overview shall list the newest rulings, up to the overview limit (limit overview.rulings), with the owner's words, and the newest decisions.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29; code audit 2026-12-03"
+      }
     }
   ],
   "rulings": []

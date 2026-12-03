@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-DETAIL-15",
+  "uid": "EV99J7B4",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "area": "REV",
+      "sub": "DETAIL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "nEmIfJSk",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The requirement detail shall open its editor when the owner presses 'e'.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/client/src/screens/item/RequirementDetail.tsx"
+      }
+    }
+  ],
+  "rulings": []
+}

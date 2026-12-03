@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-RUN-09",
+  "uid": "YJGMMS39",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "area": "CHK",
+      "sub": "RUN",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "liZVJuqm",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "srs-studio check shall report committed generated files and unreadable journal lines only when it checks the whole SRS, not one branch's changes or chosen items.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/flows/check.node.ts (whole-project findings)"
+      }
+    }
+  ],
+  "rulings": []
+}

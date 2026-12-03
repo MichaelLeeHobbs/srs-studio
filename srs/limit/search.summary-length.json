@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "search.summary-length",
+  "uid": "S3CH3EHY",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "4SRWv6SW",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "caps": "length of the one-line summary each search result shows",
+        "default": 120,
+        "unit": "characters",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Keeps a page of results readable on one screen and inside an agent's context budget; get returns the full text."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/kinds/common.ts SUMMARY_LENGTH"
+      }
+    }
+  ],
+  "rulings": []
+}

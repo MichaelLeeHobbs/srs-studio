@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #11 (conflicted files reported read-only)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "porfeNiX",
+      "basis": "IcMCE2ao",
+      "at": "2026-12-03T18:05:21.217Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "srs-studio's local server shall report every item file it cannot read as read-only, saying whether it has git conflict markers.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11 (conflicted files reported read-only); code audit 2026-12-03"
+      }
     }
   ],
   "rulings": []

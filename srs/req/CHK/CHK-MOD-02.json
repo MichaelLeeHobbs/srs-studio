@@ -61,6 +61,29 @@
         "quote": null,
         "note": "issue #6 (grant-unexplained, grant-target, permission-ungranted, superuser-reason)"
       }
+    },
+    {
+      "n": 3,
+      "vid": "r3xHGxBV",
+      "basis": "oJETEjfM",
+      "at": "2026-12-03T18:05:23.020Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "When the access module is on, srs-studio shall report as an error a grant that no requirement explains, counting a cited requirement that does not exist, was renumbered, or is Rejected, Withdrawn or Superseded as not explaining it.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (grant-unexplained, grant-target, permission-ungranted, superuser-reason); code audit 2026-12-03"
+      }
     }
   ],
   "rulings": []

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "renumber.scan-file-size",
+  "uid": "GS6JC221",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "EA1RhS4z",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "caps": "size of a file outside the SRS that renumber reads when it lists citations of the old ID",
+        "default": 1,
+        "unit": "MiB",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Large files are almost never prose that cites a requirement, and reading them would make renumber slow on a big repository."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/ids/renumber.node.ts MAX_SCANNED_FILE_BYTES"
+      }
+    }
+  ],
+  "rulings": []
+}

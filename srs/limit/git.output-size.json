@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "git.output-size",
+  "uid": "Q941GSYY",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "xv9hjlzR",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "caps": "output srs-studio reads from one git command",
+        "default": 64,
+        "unit": "MiB",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Bounds memory when reading history from a large repository."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/git/reader.node.ts MAX_OUTPUT_BYTES"
+      }
+    }
+  ],
+  "rulings": []
+}

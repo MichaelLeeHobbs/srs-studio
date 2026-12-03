@@ -87,6 +87,29 @@
         "quote": null,
         "note": "first review pass 2026-11-30 missing row 4 and code bug 6; issue #24 / PR #25: packages/core/src/flows/check.node.ts (journal-unreadable)"
       }
+    },
+    {
+      "n": 4,
+      "vid": "eVwpcGYI",
+      "basis": "w5IIPthv",
+      "at": "2026-12-03T18:05:24.808Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "srs-studio shall report as a warning how many journal lines it could not read.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-journal-no-size-cap",
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 4 and code bug 6; issue #24 / PR #25: packages/core/src/flows/check.node.ts (journal-unreadable); code audit 2026-12-03"
+      }
     }
   ],
   "rulings": []
