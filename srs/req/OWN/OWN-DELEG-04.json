@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #8 tests (scope-plus-move escalation is refused)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "dURozAuN",
+      "basis": "4pYX0GFc",
+      "at": "2026-12-03T01:14:06.000Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall not let moving an item into a delegation's scope bring that item under the delegation.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8 tests (scope-plus-move escalation is refused); PR #21 review (Copilot)"
+      }
     }
   ],
   "rulings": []

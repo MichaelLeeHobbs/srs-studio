@@ -25,6 +25,27 @@
         "quote": null,
         "note": "design comment on #1"
       }
+    },
+    {
+      "n": 2,
+      "vid": "zOQXsyUH",
+      "basis": "HygprE8y",
+      "at": "2026-12-03T01:14:06.468Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "merge-loss check",
+        "definition": "The check that every item, version and ruling in each kept ref of a merge survives in the result unchanged apart from version numbers, which repair may renumber after a merge that kept both sides."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1; PR #21 review (Copilot)"
+      }
     }
   ],
   "rulings": []
