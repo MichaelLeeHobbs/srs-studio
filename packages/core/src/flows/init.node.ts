@@ -19,7 +19,7 @@ export interface InitResult {
   readonly root: string;
   readonly projectUid: string;
   readonly written: readonly string[];
-  readonly next: { readonly serve: string; readonly propose: string };
+  readonly next: { readonly serve: string; readonly propose: string; readonly purpose: string };
 }
 
 async function ensureLine(file: string, line: string): Promise<boolean> {
@@ -53,6 +53,8 @@ export async function initProject(root: string, env: Pick<OpEnv, 'random'>): Pro
     written,
     next: {
       serve: 'npx srs-studio serve',
+      // A batch file, not --content: shells on Windows mangle quoted JSON passed as an argument.
+      purpose: 'npx srs-studio propose --file overview.json',
       propose: `npx srs-studio propose --area ${config.defaultArea} --priority ${config.priorities[1] ?? config.priorities[0] ?? 'P2'} --verify ${config.verify[0] ?? 'Test'} --text "The system shall ..."`,
     },
   };

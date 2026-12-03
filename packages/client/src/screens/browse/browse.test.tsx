@@ -53,18 +53,20 @@ describe('area tree', () => {
 });
 
 describe('client shell', () => {
-  it('opens a new project on "Add your first requirement" with only the browse screen', async () => {
+  it('offers "Add your first requirement" in browsing on a new project', async () => {
+    history.replaceState(null, '', '/?view=browse');
     const server = fakeServer();
     server.respond('/api/snapshot', snapshotOf([]));
     render(<App store={storeWith(server)} />);
     expect(await screen.findByRole('heading', { name: 'Add your first requirement' })).toBeInTheDocument();
-    expect(screen.queryByRole('navigation', { name: 'Screens' })).toBeNull();
+    expect(within(screen.getByRole('navigation', { name: 'Screens' })).getAllByRole('link').map((link) => link.textContent)).toEqual(['Overview', 'Browse']);
   });
 
   it('draws the three panes and opens an item from the list in the detail pane', async () => {
     const server = fakeServer();
     const item = summary({ id: 'REQ-01' });
     server.respond('/api/snapshot', snapshotOf([item]));
+    history.replaceState(null, '', '/?view=browse');
     server.respond('/api/items/requirement/REQ-01', {
       kind: 'requirement',
       id: 'REQ-01',

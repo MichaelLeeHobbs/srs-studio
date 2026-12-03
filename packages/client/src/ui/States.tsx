@@ -1,3 +1,4 @@
+import { formatFix } from '@srs-studio/core';
 import type { ReactNode } from 'react';
 
 import type { ApiError } from '../api/client.js';
@@ -29,7 +30,7 @@ export function ErrorState({ error, title = 'Something went wrong', retry }: { r
       <p className="state-body">{error.message}</p>
       {fix === null ? null : (
         <p className="state-body">
-          Try <code>srs-studio {[fix.verb, ...fix.args].join(' ')}</code>
+          Try <code>{formatFix(fix)}</code>
         </p>
       )}
       {retry === undefined ? null : (

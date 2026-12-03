@@ -1,4 +1,4 @@
-import { defaultConfig, enabledKinds, type ItemSummary, type Snapshot } from '@srs-studio/core';
+import { buildOverview, defaultConfig, enabledKinds, type ItemSummary, type Overview, type Snapshot } from '@srs-studio/core';
 
 import { ApiClient } from './api/client.js';
 import { ProjectStore } from './api/store.js';
@@ -40,6 +40,10 @@ export function summary(patch: Partial<ItemSummary> & { id: string }): ItemSumma
 export function snapshotOf(items: readonly ItemSummary[], patch: Partial<Snapshot> = {}): Snapshot {
   const config = defaultConfig(PROJECT_UID);
   return { run: 'srv-test', at: '2026-11-29T14:02:11Z', config, kinds: enabledKinds(config), items: [...items], problems: [], ...patch };
+}
+
+export function emptyOverview(): Overview {
+  return buildOverview({ config: defaultConfig(PROJECT_UID), items: [] });
 }
 
 export interface FakeServer {

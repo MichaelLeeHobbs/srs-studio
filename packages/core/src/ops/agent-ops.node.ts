@@ -20,6 +20,7 @@ import { DELEGATED_ACTIONS, delegationScopeSchema, type DelegatedAction } from '
 import { enabledKinds } from '../kinds/registry.js';
 import { VERDICT_RESULTS } from '../kinds/verdict/index.js';
 import { ITEM_STATUSES } from '../model/names.js';
+import { buildOverview } from '../overview/model.js';
 import { areaCodeSchema, kindSchema, sourceSchema, suggestSchema, vidSchema } from '../model/schema.js';
 import { latestVersion } from '../model/status.js';
 import { fmt, readItem } from '../store/items.node.js';
@@ -69,6 +70,18 @@ export const readOps = {
     run: async (ctx) => {
       const project = await ctx.project();
       return { config: project.config, idPattern: idPatternOf(project.config).source, kinds: enabledKinds(project.config) };
+    },
+  }),
+  overview: readOp({
+    name: 'overview',
+    summary:
+      "The SRS's front page, as the client's Overview and the export's README show it: purpose, scope, constraints, out of scope, user classes, areas and interfaces with counts by status and priority, area boundaries, items waiting for a ruling and the newest rulings.",
+    args: [],
+    input: z.strictObject({ rulings: z.int().min(0).max(1000).default(10) }),
+    run: async (ctx, input) => {
+      const project = await ctx.project();
+      const tree = await project.loadTree();
+      return buildOverview({ config: project.config, items: tree.items.map((loaded) => loaded.item) }, { rulings: input.rulings });
     },
   }),
   check: readOp({

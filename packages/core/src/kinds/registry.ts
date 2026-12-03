@@ -15,6 +15,7 @@ import { grant } from './grant/index.js';
 import { group } from './group/index.js';
 import { interfaceKind } from './interface/index.js';
 import { limit } from './limit/index.js';
+import { overview } from './overview/index.js';
 import { permission } from './permission/index.js';
 import { request } from './request/index.js';
 import { requirement, requirementContentFor } from './requirement/index.js';
@@ -33,6 +34,7 @@ export const kindRegistry = {
   'sub-area': subArea,
   decision,
   interface: interfaceKind,
+  overview,
   delegation,
   verdict,
   request,

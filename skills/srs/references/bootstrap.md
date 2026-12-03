@@ -10,7 +10,7 @@ disagreement is itself a question for the owner.
 
 1. **Product and user docs.** README, user guides, capability or feature lists, help pages.
 2. **Design and decision records.** Design docs, decision records, roadmaps. "Won't", "not planned" and
-   "non-goal" lines are out-of-scope lines, not requirements.
+   "non-goal" lines are out-of-scope entries, not requirements.
 3. **Tickets and plans,** if the owner points you at them. An open ticket is a proposal at most.
 4. **Interfaces.** Public API routes, message schemas, CLI commands and flags, plugin contracts.
    Contracts other code builds against become interface specs.
@@ -28,17 +28,31 @@ disagreement is itself a question for the owner.
   `LOCK`.
 - A small product may need no areas at first: requirements go to the project's default area (`describe`
   shows it), and `move` places them later without changing their IDs.
-- Out-of-scope lines become `decision` items: the title "Out of scope: <capability>", the text saying
-  what the product will not do and why, and a line `SRS: none` (it sets no requirement). A requirement
-  that collides with one is scope creep: the owner rejects it or changes the decision first.
+- The front page is `overview` items, one per entry, each with a `section`:
+  - `purpose` (key `purpose`): one or two sentences on what the product is for and who it is for.
+  - `scope` (key `scope`): what this SRS covers and where it stops.
+  - `constraint` (a key of your choosing, such as `runs-offline`): a limit every design must live
+    within (a platform, a law, a budget), with a short `title`.
+  - `out-of-scope` (a key such as `mobile-apps`): what the product will not do and why, with a `title`.
+    A requirement that collides with one is scope creep: the owner rejects it or changes the entry first.
+
+  ```json
+  {"kind": "overview", "id": "purpose", "content": {"section": "purpose", "text": "..."}}
+  {"kind": "overview", "id": "mobile-apps", "content": {"section": "out-of-scope", "title": "Mobile apps", "text": "..."}}
+  ```
+
+  `check` warns (`overview-missing`) until a purpose and a scope exist.
+- Where two areas could both claim a behaviour (who sends the receipt: Billing or Notifications?), the
+  area that owns it says so in its `boundaries`: `{"area": "NOTE", "text": "Billing decides a receipt is
+  due; Notifications delivers it."}` in the area item's content.
 - If the product has distinct kinds of user, or a permission model, limits, settings or a glossary, the
   matching modules (user classes, access, limits, settings, glossary) hold them. `describe` shows which
   are on. Turning one on is a change to `srs.config.json`: propose it to the owner and make it only on
   their yes.
 
-- Name the product: `project.name` and `project.purpose` (one or two sentences on what it is for) in
-  `srs.config.json`. The export's title and Purpose section come from them. Propose both to the owner
-  with the first areas.
+- Name the product: `project.name` in `srs.config.json` is the title of the client and the export. An
+  older `project.purpose` in the config still shows until a `purpose` item exists; propose the item and
+  tell the owner the config line can go once they accept it.
 - A name two areas use (a permission, a setting, a role, a term) goes in one registry before rows use
   it; see [rules that cross areas](cross-cutting.md).
 
@@ -57,7 +71,8 @@ are waiting to be deferred: the queue's "Agent suggests" filter shows them toget
 
 ## Putting it in front of the owner
 
-For each of the 3 to 5 areas: its purpose in one line, how many requirements are waiting, and any
+Lead with the front page (purpose, scope, constraints, out of scope), since every area is judged against
+it. Then, for each of the 3 to 5 areas: its purpose in one line, how many requirements are waiting, and any
 conflicts between sources as numbered questions with your recommended answer. They review the
 requirements in the client's queue, which they open by running `srs-studio serve` in their own terminal. Keep a running list of areas not yet proposed so nothing is skipped.
 

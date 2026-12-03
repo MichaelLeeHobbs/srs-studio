@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "overview",
+  "id": "why-we-exist",
+  "uid": "01JD0P05",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "vP000005",
+      "basis": null,
+      "at": "2026-11-11T10:00:00Z",
+      "by": {
+        "role": "agent",
+        "name": "claude",
+        "session": "s-fixture1"
+      },
+      "content": {
+        "section": "purpose",
+        "text": "A second purpose under its own key."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": null
+      }
+    }
+  ],
+  "rulings": []
+}

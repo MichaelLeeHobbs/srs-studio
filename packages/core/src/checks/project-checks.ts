@@ -8,7 +8,7 @@ import { rulingConflicts } from '../model/status.js';
 import { isSrsError } from '../shared/errors.js';
 import { PROJECT_TARGET, error, fix, gitFix, targetOf, warning } from './finding.js';
 import { NearDuplicateIndex, type NearDuplicateRow } from './near-duplicate.js';
-import { areaOf, isInterfaceRequirement, isLive, normalizeText, reviewVersion } from './text.js';
+import { areaOf, isInterfaceRequirement, isLive, normalizeText, reviewContent, reviewVersion } from './text.js';
 import type { ProjectCheck, ProjectCheckContext } from './types.js';
 
 function selected(context: ProjectCheckContext): CheckEntry[] {
@@ -332,6 +332,29 @@ const noRequirements: ProjectCheck = {
       : [warning('no-requirements', PROJECT_TARGET, 'The SRS holds no requirements yet.', fix('propose'))],
 };
 
+// Proposed counts as present: the agent did its part, and the queue already asks the owner for a ruling.
+const overviewMissing: ProjectCheck = {
+  code: 'overview-missing',
+  run: ({ project }) =>
+    (['purpose', 'scope'] as const).flatMap((section) => {
+      const entry = project.lookup('overview', section);
+      if (entry !== undefined && isLive(project.statusOf(entry.item)) && reviewContent(entry.item, project).section === section) return [];
+      const fromConfig = section === 'purpose' && project.config.project.purpose !== undefined;
+      return [
+        warning(
+          'overview-missing',
+          PROJECT_TARGET,
+          section === 'purpose'
+            ? fromConfig
+              ? 'The SRS states no purpose item; the Overview and README fall back to project.purpose in srs.config.json, which the owner never rules on: propose overview entry "purpose" (section purpose) with that text.'
+              : 'The SRS states no purpose, so its Overview and README cannot say what the product is for: propose overview entry "purpose" (section purpose) in a sentence or two.'
+            : 'The SRS states no scope, so readers cannot tell what it covers: propose overview entry "scope" (section scope) saying what is in and where it stops.',
+          fix('propose'),
+        ),
+      ];
+    }),
+};
+
 export const projectChecks: readonly ProjectCheck[] = [
   format,
   idFilename,
@@ -347,4 +370,5 @@ export const projectChecks: readonly ProjectCheck[] = [
   packUnpinned,
   moduleOff,
   noRequirements,
+  overviewMissing,
 ];

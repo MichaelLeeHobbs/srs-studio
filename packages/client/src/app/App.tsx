@@ -1,15 +1,14 @@
-import type { MouseEvent } from 'react';
-
 import { ProjectProvider, useProject } from '../api/react.js';
 import type { ProjectStore } from '../api/store.js';
 import { ActionsGate } from '../ui/actions.js';
 import { plural } from '../ui/format.js';
 import { KeyMapProvider, useKeyBindings } from '../ui/KeyMap.js';
+import { NavLink } from '../ui/NavLink.js';
 import { ErrorState, LoadingState } from '../ui/States.js';
 import { ToastProvider } from '../ui/Toast.js';
 import type { Screen } from './extension.js';
 import { globalFeatures } from './features.js';
-import { hrefFor, navigate, PARAM, useSearch } from './router.js';
+import { navigate, PARAM, useSearch } from './router.js';
 import { screenFor, visibleScreens } from './screens.js';
 
 export function App({ store }: { readonly store: ProjectStore }) {
@@ -57,25 +56,12 @@ function ConnectionBanner() {
 
 function ScreenTabs({ screens, current }: { readonly screens: readonly Screen[]; readonly current: Screen }) {
   if (screens.length < 2) return null;
-  const go = (event: MouseEvent<HTMLAnchorElement>, screen: Screen) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    navigate({ [PARAM.view]: screen.id });
-  };
   return (
     <nav className="tabs" aria-label="Screens">
       {screens.map((screen) => (
-        <a
-          key={screen.id}
-          className="tab"
-          href={hrefFor({ [PARAM.view]: screen.id })}
-          aria-current={screen === current ? 'page' : undefined}
-          onClick={(event) => {
-            go(event, screen);
-          }}
-        >
+        <NavLink key={screen.id} className="tab" patch={{ [PARAM.view]: screen.id }} aria-current={screen === current ? 'page' : undefined}>
           {screen.title}
-        </a>
+        </NavLink>
       ))}
     </nav>
   );
@@ -83,11 +69,11 @@ function ScreenTabs({ screens, current }: { readonly screens: readonly Screen[];
 
 function Shell() {
   const project = useProject();
-  const view = useSearch().get(PARAM.view);
+  const search = useSearch();
   const snapshot = project.snapshot;
   const context = snapshot === null ? null : { snapshot, requestsRevision: project.requestsRevision, owner: project.owner };
   const screens = context === null ? [] : visibleScreens(context);
-  const current = context === null ? null : screenFor(view, context);
+  const current = context === null ? null : screenFor(search, context);
 
   useKeyBindings([
     { keys: '?', label: 'Show these keys', group: 'General' },

@@ -41,7 +41,7 @@ modules are on.
 ## Tools
 
 The MCP server `srs-studio` (this plugin starts it with `srs-studio mcp`) gives: `search`, `get`,
-`propose`, `edit`, `move`, `withdraw`, `check`, `describe`, `delegate`, `revoke_delegation`,
+`propose`, `edit`, `move`, `withdraw`, `check`, `describe`, `overview`, `delegate`, `revoke_delegation`,
 `accept_under_delegation`, `reject_under_delegation`, `defer_under_delegation`, `request_accept`,
 `request_status`, `apply_answer`, `record_verdict`. Errors come back as `{code, message, fix}`: do what `fix` names.
 
@@ -89,9 +89,11 @@ In one `propose` batch, give an entry a `ref` such as
 ## Mode 1: bootstrap from an existing repo
 
 1. Inventory what the repo says it does, following [bootstrap](references/bootstrap.md).
-2. Propose the areas and sub-areas (code and one line each) and the out-of-scope lines; confirm them
-   with the owner, then `propose` them as `area` and `sub-area` items (a sub-area's key is
-   `AREA-SUB`, e.g. `ACCT-MSET`).
+2. Propose the front page first: the purpose, the scope, the constraints and the out-of-scope lines as
+   `overview` items, then the areas and sub-areas (code and one line each, and each area's boundaries
+   with its neighbours); confirm them with the owner, then `propose` them as `area` and `sub-area` items
+   (a sub-area's key is `AREA-SUB`, e.g. `ACCT-MSET`). The client opens on this front page, and `overview`
+   reads it back as the owner sees it.
 3. `propose` the requirements for 3 to 5 areas in one batch, each with `area`, `sub` and a source note.
    Read the reply: every `nearDuplicates` and `citeTargets` hit is either fixed with `edit` or named
    to the owner.
@@ -101,7 +103,7 @@ In one `propose` batch, give an entry a `ref` such as
 ## Mode 2: add or change from a decision, ticket, conversation or idea
 
 1. `search` for the behaviour (several phrasings, and the area): duplicates, requirements it
-   contradicts, out-of-scope decisions it collides with. `get` each hit.
+   contradicts, out-of-scope entries it collides with (`overview` lists them). `get` each hit.
 2. A new behaviour is a `propose`. A changed behaviour is an `edit` of the existing ID with the full
    new content and `basis` set to the vid you read: the accepted version stays what builders build to
    until the owner accepts the new one. Use a new ID with `supersedes` only when one requirement is

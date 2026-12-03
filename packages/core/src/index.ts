@@ -10,4 +10,5 @@ export * from './ids/index.js';
 export * from './kinds/index.js';
 export * from './model/index.js';
 export * from './ops/index.js';
+export * from './overview/index.js';
 export * from './shared/index.js';
