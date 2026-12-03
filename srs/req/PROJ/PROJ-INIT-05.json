@@ -62,6 +62,29 @@
         "quote": null,
         "note": "issue #9; issue #22"
       }
+    },
+    {
+      "n": 3,
+      "vid": "nUBybyHl",
+      "basis": "e3OhDE1w",
+      "at": "2026-12-03T01:04:31.792Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "After starting a project, srs-studio shall print the command that opens the review client, an example command that proposes a first requirement, and a reminder to set the project's name.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #9; issue #22; PR #29 (the purpose is proposed, PROJ-INIT-09): packages/srs-studio/src/cli/commands/init.ts"
+      }
     }
   ],
   "rulings": []

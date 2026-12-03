@@ -27,6 +27,28 @@
         "quote": null,
         "note": "PLAT-DIST-02; LICENSE; planning brainstorm 2026-11-29 \"Decided so far\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "gXkLD4Nr",
+      "basis": "1EUbQAbH",
+      "at": "2026-12-03T01:04:41.236Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "constraint",
+        "title": "Open source, MIT",
+        "text": "srs-studio is open source under the MIT licence."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "PLAT-DIST-02; LICENSE; epic #1 \"Repos\""
+      }
     }
   ],
   "rulings": []

@@ -43,5 +43,21 @@
       }
     }
   ],
-  "rulings": []
+  "rulings": [
+    {
+      "rid": "r-3GMu",
+      "after": null,
+      "vid": "Sx9lFpls",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-12-03T01:04:45.621Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Duplicates CHK-FILE-15: only the overview-key check holds purpose and scope to their keys, and 'one of each' is a reason, not a behaviour (review of the overview batch)."
+    }
+  ]
 }

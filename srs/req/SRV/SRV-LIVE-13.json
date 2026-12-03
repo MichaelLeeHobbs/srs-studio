@@ -41,6 +41,29 @@
         "quote": null,
         "note": "issue #28; PR #29 (GET /api/overview)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "abi03z5o",
+      "basis": "ulq2NR76",
+      "at": "2026-12-03T01:04:34.959Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's local server shall serve the project's overview, as the overview tool returns it, to the review client.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29 (GET /api/overview); review of the overview batch"
+      }
     }
   ],
   "rulings": []

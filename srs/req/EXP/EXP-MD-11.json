@@ -41,6 +41,29 @@
         "quote": null,
         "note": "issue #28; PR #29 \"One model, two outputs\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "mJhP3cAm",
+      "basis": "SwzO0lqc",
+      "at": "2026-12-03T01:04:32.912Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's markdown export shall build the README's purpose, scope, constraints, out-of-scope entries, area index and area boundaries from the same overview model the review client's Overview uses.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29 \"One model, two outputs\"; review of the overview batch"
+      }
     }
   ],
   "rulings": []

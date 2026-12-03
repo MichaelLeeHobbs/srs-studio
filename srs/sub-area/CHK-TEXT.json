@@ -25,6 +25,27 @@
         "quote": null,
         "note": "issue #6"
       }
+    },
+    {
+      "n": 2,
+      "vid": "HF6113L1",
+      "basis": "CR5Qckld",
+      "at": "2026-12-03T01:04:38.908Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Wording and citation checks",
+        "description": "Wording verbs, duplicates, near duplicates, citations, supersedes, uncited decisions, area boundaries and a missing purpose or scope."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6; PR #29 (overview-missing, boundary-target)"
+      }
     }
   ],
   "rulings": []

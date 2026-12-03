@@ -26,6 +26,27 @@
         "quote": null,
         "note": "planning brainstorm 2026-11-29 \"The idea\" (two projects: the tool and the domain library); the areas proposed in #21; DATA-PACK sub-area"
       }
+    },
+    {
+      "n": 2,
+      "vid": "TsKGy4r8",
+      "basis": "tTyR2jGo",
+      "at": "2026-12-03T01:04:39.876Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "scope",
+        "text": "srs-studio covers an SRS kept in a repository from start to review: starting and configuring a project, the item model and each item's history, IDs that survive parallel branches, the checks, the owner's authority (delegations, accept requests and the audit journal), the local review client and its server, markdown generated on demand, and the Claude Code plugin with its agent tools and skills. Ready-made requirement packs are a separate project, srs-commons; srs-studio only records that an item came from a pack and whether it applies."
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "the areas proposed in #21; DATA-PACK rows (packs come from srs-commons, a separate project); epic #1"
+      }
     }
   ],
   "rulings": []
