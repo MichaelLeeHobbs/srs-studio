@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-DELEG-02",
+  "uid": "S9406F25",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "DELEG",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Xe8JX1PP",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall freeze a delegation's scope, given as explicit IDs, a sub-area or an area, to the set of item uids in it when the delegation is written.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Delegation\"; issue #8"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "MxJuyovP",
+      "basis": "Xe8JX1PP",
+      "at": "2026-11-30T19:22:54.025Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall freeze a delegation's scope, given as explicit requirement IDs, a sub-area or an area, to the set of requirement uids in it when the delegation is written.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Delegation\"; issue #8; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

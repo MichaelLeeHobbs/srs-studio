@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "overview",
+  "id": "repo-is-the-store",
+  "uid": "VM8ZWD14",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "cGGTZxPn",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "constraint",
+        "title": "The repository is the store",
+        "text": "The SRS lives in the project's repository as one JSON file per item; there is no database or hosted service. Git is used when present, and a project works without it."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "DATA-ITEM-01; PROJ-INIT rows (init with or without git); planning brainstorm 2026-11-29 \"Decided so far\" (JSON is the data store)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "AIV7Hag4",
+      "basis": "cGGTZxPn",
+      "at": "2026-12-03T01:04:42.217Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "constraint",
+        "title": "The repository is the store",
+        "text": "The SRS lives in the project's repository as one JSON file per item; there is no database or hosted service. Git is used when present, and a project works without it."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "DATA-ITEM-01; PROJ-INIT rows (init with or without git); epic #1 \"Decided, don't reopen\" (JSON is the store)"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "DATA-HIST-06",
+  "uid": "X9S9WWK9",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "DATA",
+      "sub": "HIST",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "DaTmkJcL",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let the owner accept any version of an item, not only the newest, and an older version so accepted shall become what builders build to.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Data model\"; issue #4 comment"
+      }
+    }
+  ],
+  "rulings": []
+}

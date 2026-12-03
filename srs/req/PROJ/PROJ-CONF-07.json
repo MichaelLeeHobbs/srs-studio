@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PROJ-CONF-07",
+  "uid": "K773PWPK",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PROJ",
+      "sub": "CONF",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "15SZgM7t",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let a project turn each opt-in module (access, limits, settings, glossary, user classes) on or off independently in its config.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Kinds\""
+      }
+    }
+  ],
+  "rulings": []
+}

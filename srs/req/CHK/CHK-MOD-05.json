@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-MOD-05",
+  "uid": "46PK8428",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "MOD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "NKeB3TEO",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a verdict on a version that does not exist, a verdict on a version that is no longer what builders build to, a verdict without evidence, and a verdict recorded by the requirement's declared builder.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (verdict-target, verdict-stale, verdict-evidence, verdict-independence)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "WtNBxd6R",
+      "basis": "NKeB3TEO",
+      "at": "2026-11-30T16:16:24.127Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-YM3ZVIyQ",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a verdict on a version the requirement does not have.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (verdict-target, verdict-stale, verdict-evidence, verdict-independence)"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "sv2FCa2M",
+      "basis": "WtNBxd6R",
+      "at": "2026-11-30T19:22:13.624Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a verdict that names a requirement that does not exist, a version that requirement does not have, or a requirement other than the one whose verdict file holds it.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (verdict-target, verdict-stale, verdict-evidence, verdict-independence); first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

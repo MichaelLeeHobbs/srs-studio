@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-FILE-08",
+  "uid": "DX56N88M",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "FILE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "jmiSqnND",
+      "basis": null,
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report two versions of one item with the same version number.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (version-duplicate)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "KggZlT5Z",
+      "basis": "jmiSqnND",
+      "at": "2026-11-30T19:22:11.242Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report an item that holds two versions with the same version number or version id, or two rulings with the same ruling id.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (version-duplicate); first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

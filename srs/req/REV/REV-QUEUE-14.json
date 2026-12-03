@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-QUEUE-14",
+  "uid": "5KXGH516",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "QUEUE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "quSza3UN",
+      "basis": null,
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "After submitting the review queue, the review client shall flag each item that was stale.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #15"
+      }
+    }
+  ],
+  "rulings": []
+}

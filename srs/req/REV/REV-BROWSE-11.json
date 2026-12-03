@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-BROWSE-11",
+  "uid": "XMPN6RDP",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "BROWSE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "ET9DgFTT",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review client shall show no tab for a screen whose feature has no data, and shall show browsing for an address that names such a screen.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from REV-BROWSE-05 (first review pass 2026-11-30); packages/client/src/app/screens.ts"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-MVor",
+      "after": null,
+      "vid": "ET9DgFTT",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:22.562Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of REV-BROWSE-09: the same proposal batch was run twice."
+    }
+  ]
+}

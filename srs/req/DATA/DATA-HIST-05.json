@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "DATA-HIST-05",
+  "uid": "G5648898",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "DATA",
+      "sub": "HIST",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "T5TPMPjf",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall derive what builders build to as the version whose Accepted ruling is last in causal order, and shall never store it.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Derived, never stored\"; issue #4 comment"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "Cmz4ZCZD",
+      "basis": "T5TPMPjf",
+      "at": "2026-11-30T19:22:31.362Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall derive what builders build to, and never store it, as the version whose latest ruling is Accepted, picking among such versions the one whose Accepted ruling comes last in causal order.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Derived, never stored\"; issue #4 comment; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

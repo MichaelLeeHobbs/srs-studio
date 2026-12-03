@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-RUN-08",
+  "uid": "FJER7VNB",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "RUN",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "FjLOEb2T",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio check shall run only on the items named with --only, given as IDs or paths.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 11; packages/srs-studio/src/cli/commands/check.ts"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-0C6u",
+      "after": null,
+      "vid": "FjLOEb2T",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:14.957Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of CHK-RUN-06: the same proposal batch was run twice."
+    }
+  ]
+}

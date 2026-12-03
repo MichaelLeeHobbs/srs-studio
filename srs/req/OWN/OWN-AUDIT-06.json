@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-AUDIT-06",
+  "uid": "SXBM1EJP",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "AUDIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "p0V2WaGt",
+      "basis": null,
+      "at": "2026-11-30T16:16:17.693Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-otLU7oHk",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When the project is in a git repository, srs-studio shall append every standing delegation and every revoke to the journal kept outside the repository.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/flows/journal.node.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "ZcBNb8qB",
+      "basis": "p0V2WaGt",
+      "at": "2026-11-30T19:22:52.448Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When the project is in a git repository, srs-studio shall append to the journal kept outside the repository every standing delegation the owner creates and every revoke the owner makes.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/flows/journal.node.ts; first review pass 2026-11-30"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "OPCGS2wq",
+      "basis": "ZcBNb8qB",
+      "at": "2026-11-30T19:33:50.672Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When the project is in a git repository, srs-studio shall append to the journal kept outside the repository every standing delegation the owner creates and every revoke the owner makes.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-journal-no-size-cap",
+        "quote": null,
+        "note": "packages/core/src/flows/journal.node.ts; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

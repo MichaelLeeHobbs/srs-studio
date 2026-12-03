@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "SRV-LIVE-05",
+  "uid": "C0731FST",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "SRV",
+      "sub": "LIVE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "tydB7cV6",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall run a bulk decision as one job that streams progress, completing a decision over 412 items with progress events.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11 test"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "bScC4pJQ",
+      "basis": "tydB7cV6",
+      "at": "2026-11-30T16:16:43.555Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-78cwk5KV",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall run a bulk decision of up to the decision item limit (limit server.decision-items) as one job that streams its progress.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11 test"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -42,6 +42,23 @@ MCP tools and CLI commands exactly; `packages/srs-studio/src/plugin-skills.test.
 `claude plugin validate` warns about the root `CLAUDE.md`; that warning is accepted, because the file
 serves contributors working in this repo.
 
+## This project's own SRS
+
+srs-studio's requirements are kept with srs-studio itself: `srs.config.json` and the items under `srs/`.
+Write them only through srs-studio's own tools (the `srs` skill in `skills/srs`), never by editing item
+files. Until the package is published the plugin's MCP server can't start, so use the CLI from this
+checkout: `node packages/srs-studio/bin/srs-studio.js` after `pnpm build`. Give each run one
+`--session <label>` (or `SRS_STUDIO_SESSION`), so its writes show as one agent and it can withdraw its
+own mistakes.
+
+## Decisions that change behaviour update the SRS
+
+When a decision sets how the product behaves (a debate, a ticket, a design review, a chat), record it in
+srs-studio as a decision item and propose the requirements it implies (or new versions of existing
+ones) in the same change, even when the build comes later. Each requirement cites the decision in its
+source. Once accepted, verification reports them Not met until the code lands. A decision that sets no
+product behaviour says "SRS: none" in its text.
+
 ## Reuse before you write
 
 Shared helpers live in core first. Before writing a helper (formatting, parsing, narrowing, error text,

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-POL-07",
+  "uid": "EM5N0AQG",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T18:55:58.461Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "POL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "vYvQKdrt",
+      "basis": null,
+      "at": "2026-11-30T18:55:58.461Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's local server shall refuse a Withdrawn ruling submitted by the owner.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-agent-withdraws-own-proposal",
+        "quote": null,
+        "note": "issue #22; packages/core/src/ops/server.node.ts (ownerRulingStatusSchema)"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "MCP-TOOL-12",
+  "uid": "BV0Z21ZQ",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "MCP",
+      "sub": "TOOL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "cucOtBVZ",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's overview tool shall return the same overview the review client shows.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29: packages/srs-studio/src/mcp/tools.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "RmPpTQVP",
+      "basis": "cucOtBVZ",
+      "at": "2026-12-03T01:04:33.945Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's overview tool shall return the project's overview: its name, purpose, scope, constraints, out-of-scope entries, user classes, areas and interfaces with their counts, area boundaries, the items waiting for a ruling, and the newest rulings and decisions.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29: packages/srs-studio/src/mcp/tools.ts; review of the overview batch"
+      }
+    }
+  ],
+  "rulings": []
+}

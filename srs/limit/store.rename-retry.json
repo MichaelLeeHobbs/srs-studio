@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "store.rename-retry",
+  "uid": "GC7WN747",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "DsmWXwwX",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "time an atomic rename retries while Windows reports the target busy",
+        "default": 3,
+        "unit": "seconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "Antivirus and indexers briefly lock new files on Windows; three seconds covers them without masking a real failure."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/store/fs.node.ts RETRY_FOR_MS"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "fYkg9Ry2",
+      "basis": "DsmWXwwX",
+      "at": "2026-11-30T16:16:57.480Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-SOeGMfec",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "time an atomic rename retries while Windows reports the target busy",
+        "default": 3,
+        "unit": "seconds",
+        "range": {
+          "min": 3,
+          "max": 3
+        },
+        "changeableBy": [],
+        "reason": "Antivirus and indexers briefly lock new files on Windows; three seconds covers them without masking a real failure."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/store/fs.node.ts RETRY_FOR_MS"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "DZNdKAdH",
+      "basis": "fYkg9Ry2",
+      "at": "2026-11-30T18:51:23.074Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "time an atomic rename retries while Windows reports the target busy",
+        "default": 3,
+        "unit": "seconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Antivirus and indexers briefly lock new files on Windows; three seconds covers them without masking a real failure."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/store/fs.node.ts RETRY_FOR_MS; issue #22"
+      }
+    },
+    {
+      "n": 4,
+      "vid": "FaSdt8EI",
+      "basis": "DZNdKAdH",
+      "at": "2026-11-30T19:22:09.531Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "time a file read, rename or removal retries while Windows reports the file busy or locked",
+        "default": 3,
+        "unit": "seconds",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Antivirus and indexers briefly lock new files on Windows; three seconds covers them without masking a real failure."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/store/fs.node.ts RETRY_FOR_MS; issue #22; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

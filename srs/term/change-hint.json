@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "change-hint",
+  "uid": "AJW9CHA1",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "JHFmLiWS",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "change hint",
+        "definition": "A message the local server streams to the client naming the items whose files changed, or saying it must rescan, so the client re-reads only what changed."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 13; packages/srs-studio/src/serve/server.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

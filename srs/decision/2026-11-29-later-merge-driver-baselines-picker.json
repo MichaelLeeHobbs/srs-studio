@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-later-merge-driver-baselines-picker",
+  "uid": "1GNARAP4",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "0U1NDjuT",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Merge driver, baselines, branch picker and export --as-of are later",
+        "text": "A git merge driver for item files, baselines, a branch picker in the client and exporting the SRS as of a date are out of the MVP, each with the condition under which it returns (epic #1 \"Out of scope\")."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 5"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "AJlRNcke",
+      "basis": "0U1NDjuT",
+      "at": "2026-11-30T19:29:25.323Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Later: what the MVP leaves out, and when each returns",
+        "text": "These are out of the MVP. Each returns when its condition is met, and the requirements for it are Deferred until then.\n- A git merge driver for item files. Returns when hand-resolved conflicts on item files exceed three in one real multi-branch run.\n- Baselines, and exporting the SRS as of a baseline or a date. Returns when a project needs to record a formal sign-off.\n- A branch or worktree picker in the client. Returns when reviewing an unmerged branch through requests proves too slow.\n- Custom kinds defined by a project. Returns when a project needs a kind the typed custom fields can't express.\n- A drift check against the code. Returns when the MVP is in use on a real project.\n- A pack import and update tool, and verifying pack bytes against their pinned checksum. Returns when srs-commons publishes its first pack.\n- A sentence grammar for the owner's words, and answering a debate's numbered questions in the client. Returns when the maintainer finds keys and ticks slower than typing after real use.\n- The owner editing non-requirement kinds in the client. Returns when the owner asks for it after real use; until then agents propose them and the owner rules.\n- A static, read-only export of the review client. Returns when someone needs to read the SRS without running the local server.\nAn importer from the old markdown format is not later: it is out of scope for good (2026-11-29-out-of-scope-importer)."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 5; epic #1 \"Out of scope\" and \"Decided, don't reopen\" (static export later); first review pass 2026-11-30 Q9 a (owner's answer)"
+      }
+    }
+  ],
+  "rulings": []
+}

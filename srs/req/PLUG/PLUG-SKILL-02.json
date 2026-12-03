@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PLUG-SKILL-02",
+  "uid": "JW86KRTB",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PLUG",
+      "sub": "SKILL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "5SgzhRCP",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "Every skill shall tell the agent never to claim a row is accepted unless a ruling says so, and to send the owner to the review client, opened in the owner's own terminal, for every decision.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #13; skills/srs/SKILL.md \"Ground rules\""
+      }
+    },
+    {
+      "n": 2,
+      "vid": "iknlYCG4",
+      "basis": "5SgzhRCP",
+      "at": "2026-11-30T19:23:05.060Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "Every skill shall tell the agent never to say an item is accepted unless a ruling says so.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #13; skills/srs/SKILL.md \"Ground rules\"; first review pass 2026-11-30 code bug 5. Not met yet: srs-debate and srs-verify do not say it"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "7G5U0WwW",
+      "basis": "iknlYCG4",
+      "at": "2026-11-30T20:06:40.645Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "Every skill shall tell the agent never to say an item is accepted unless a ruling says so.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #13; first review pass 2026-11-30 code bug 5; PR #25: skills/srs, srs-debate and srs-verify SKILL.md, pinned by packages/srs-studio/src/plugin-skills.test.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

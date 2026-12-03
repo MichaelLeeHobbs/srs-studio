@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-LOOK-01",
+  "uid": "1B9PYQMD",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "LOOK",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "FBGokzlr",
+      "basis": null,
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review client shall show every status as a glyph and a word as well as a colour, never by colour alone.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #3; design comment on #1 \"Client\""
+      }
+    }
+  ],
+  "rulings": []
+}

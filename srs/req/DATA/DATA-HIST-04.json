@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "DATA-HIST-04",
+  "uid": "3HETVSJA",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "DATA",
+      "sub": "HIST",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "6g57AmeD",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall order rulings causally by the ruling each author last saw, not by clock time.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #4 tests (causal ordering beats clock skew)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "CjWs21Dn",
+      "basis": "6g57AmeD",
+      "at": "2026-11-30T19:22:30.503Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall order rulings causally, each after the ruling its author last saw, and shall order rulings that did not see each other by time, then by ruling id, so a skewed clock never reorders rulings that saw each other.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #4 tests (causal ordering beats clock skew); first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

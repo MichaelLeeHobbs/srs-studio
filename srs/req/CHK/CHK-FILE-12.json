@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-FILE-12",
+  "uid": "S5HY10K8",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "FILE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "aOOvDDYP",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report, as a warning, a request or answer file it cannot read.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 11; packages/core/src/flows/check.node.ts (request-invalid)"
+      }
+    }
+  ],
+  "rulings": []
+}

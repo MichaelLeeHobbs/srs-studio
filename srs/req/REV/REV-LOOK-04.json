@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-LOOK-04",
+  "uid": "5N83E0T8",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "LOOK",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "I7liPjuH",
+      "basis": null,
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review client shall meet WCAG 2.2 AA contrast for text and status glyphs in both its light and dark themes.",
+        "priority": "P1",
+        "verify": "Analysis",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #3"
+      }
+    }
+  ],
+  "rulings": []
+}

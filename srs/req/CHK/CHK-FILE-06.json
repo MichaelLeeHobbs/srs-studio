@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-FILE-06",
+  "uid": "RN1XN7AX",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "FILE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Lr8C9AT9",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report two items with the same uid, an item whose ID another item already records as a former ID, and two versions of one item with the same version number.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (uid-duplicate, id-reused, version-duplicate)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "zTec2hKt",
+      "basis": "Lr8C9AT9",
+      "at": "2026-11-30T16:16:21.626Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-wN73G0nN",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report two items with the same uid.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (uid-duplicate, id-reused, version-duplicate)"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "project": {
+    "uid": "K8CFY7T5M51NZFFB",
+    "name": "srs-studio"
+  },
+  "idPattern": "{AREA}-{SUB}-{n:2}",
+  "defaultArea": "REQ",
+  "modules": {
+    "access": false,
+    "limits": true,
+    "settings": false,
+    "glossary": true,
+    "userClasses": true
+  },
+  "priorities": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "verify": [
+    "Test",
+    "Demonstration",
+    "Inspection",
+    "Analysis"
+  ],
+  "customFields": [],
+  "packs": []
+}

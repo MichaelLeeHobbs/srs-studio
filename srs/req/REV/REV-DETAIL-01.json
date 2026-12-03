@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-DETAIL-01",
+  "uid": "HRSPMXRZ",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "DETAIL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "k5lVYhcH",
+      "basis": null,
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The requirement detail shall state the current version against what builders build to, such as 'Version 3 pending, Version 2 accepted', with the diff between them.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #14"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "zTcJ4btE",
+      "basis": "k5lVYhcH",
+      "at": "2026-11-30T19:23:12.243Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When a requirement's newest version is not what builders build to, the requirement detail shall name both, such as 'Version 3 pending, Version 2 accepted', with a word diff of their text.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #14; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

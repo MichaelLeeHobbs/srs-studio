@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "EXP-MD-13",
+  "uid": "WVS9X7V8",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T01:04:43.897Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "EXP",
+      "sub": "MD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "UoEdeRN5",
+      "basis": null,
+      "at": "2026-12-03T01:04:43.897Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's markdown export shall list each Proposed or Accepted decision whose title begins 'Out of scope:', ignoring case, under the README's out of scope, without its 'SRS: none' line.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "split from REV-OVER-11 (review of the overview batch); PR #29; packages/core/src/overview/model.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "Hk0tBJ3t",
+      "basis": "UoEdeRN5",
+      "at": "2026-12-03T01:06:21.501Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's markdown export shall list each Proposed or Accepted decision whose title begins 'Out of scope:', ignoring case, under the README's out of scope, without its 'SRS: none' line.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {},
+        "distinctFrom": [
+          {
+            "id": "REV-OVER-11",
+            "reason": "The same rule for the exported README; REV-OVER-11 states it for the client's Overview (EXP/REV boundary)."
+          }
+        ]
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "split from REV-OVER-11 (review of the overview batch); PR #29; packages/core/src/overview/model.ts; distinct from REV-OVER-11"
+      }
+    }
+  ],
+  "rulings": []
+}

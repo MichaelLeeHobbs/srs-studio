@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-AUDIT-24",
+  "uid": "GZ1NCX0W",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "AUDIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "bmKyc8Uu",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a ruling made under a standing delegation that the local journal does not hold.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from OWN-AUDIT-07; first review pass 2026-11-30 Q3 a (journal only). Not met yet: packages/core/src/checks/authority.ts (delegation-unjournaled) treats a copy on a remote ref as clean"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-2oPb",
+      "after": null,
+      "vid": "bmKyc8Uu",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:16.632Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of OWN-AUDIT-16: the same proposal batch was run twice."
+    }
+  ]
+}

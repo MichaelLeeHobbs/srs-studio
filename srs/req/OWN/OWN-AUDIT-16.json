@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-AUDIT-16",
+  "uid": "TPM6XFQ4",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "AUDIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "1H5Za8w3",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a ruling made under a standing delegation that the local journal does not hold.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from OWN-AUDIT-07; first review pass 2026-11-30 Q3 a (journal only). Not met yet: packages/core/src/checks/authority.ts (delegation-unjournaled) treats a copy on a remote ref as clean"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "ncTzDOu4",
+      "basis": "1H5Za8w3",
+      "at": "2026-11-30T21:00:07.289Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report as an error a standing delegation that neither this machine's journal nor any remote ref holds.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from OWN-AUDIT-07; first review pass 2026-11-30 Q3 a (journal only); reworded with the #26 fix: check reports the delegation, not rulings made under it, which were made where a journal held it. Not met yet: packages/core/src/checks/authority.ts (delegation-unjournaled) until #26 lands"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "48VWdCFm",
+      "basis": "ncTzDOu4",
+      "at": "2026-11-30T21:35:32.357Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report as an error a standing delegation that neither this machine's journal nor any remote ref holds.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from OWN-AUDIT-07; first review pass 2026-11-30 Q3 a (journal only); reworded with the #26 fix: check reports the delegation, not rulings made under it, which were made where a journal held it; issue #26 / PR #27: packages/core/src/flows/journal.node.ts and packages/core/src/checks/authority.ts (delegation-unjournaled, error)"
+      }
+    }
+  ],
+  "rulings": []
+}

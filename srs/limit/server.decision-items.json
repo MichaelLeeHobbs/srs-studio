@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "server.decision-items",
+  "uid": "KFM3V85D",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "FDmqQTxv",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "items in one decision submit or bulk decision",
+        "default": 10000,
+        "unit": "items",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "Five times the largest real SRS seen (about 1,900 rows), so a whole-project bulk decision fits while a runaway client cannot queue unbounded work."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/http/constants.ts MAX_DECISION_ITEMS"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "sXvNibZS",
+      "basis": "FDmqQTxv",
+      "at": "2026-11-30T16:16:54.123Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-Tm18ZKP0",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "items in one decision submit or bulk decision",
+        "default": 10000,
+        "unit": "items",
+        "range": {
+          "min": 10000,
+          "max": 10000
+        },
+        "changeableBy": [],
+        "reason": "Five times the largest markdown SRS the design cites (about 1,900 rows), so a whole-project bulk decision fits while a runaway client cannot queue unbounded work."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/http/constants.ts MAX_DECISION_ITEMS"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "6JK4QUjk",
+      "basis": "sXvNibZS",
+      "at": "2026-11-30T18:51:21.011Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "items in one decision submit or bulk decision",
+        "default": 10000,
+        "unit": "items",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Five times the largest markdown SRS the design cites (about 1,900 rows), so a whole-project bulk decision fits while a runaway client cannot queue unbounded work."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/http/constants.ts MAX_DECISION_ITEMS; issue #22"
+      }
+    }
+  ],
+  "rulings": []
+}

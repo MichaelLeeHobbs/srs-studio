@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "IDS-WRITE-01",
+  "uid": "2H0NRFVP",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "IDS",
+      "sub": "WRITE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Zp9Wbs6l",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse a write to an item that changed since the writer read it, telling the writer it changed since they looked.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Writes\" (compare-and-swap)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "3DveBQUV",
+      "basis": "Zp9Wbs6l",
+      "at": "2026-11-30T19:23:25.853Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse an edit or revert that does not name the version it was based on, and one whose named version is not the item's newest, telling the writer it changed since they looked.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Writes\" (compare-and-swap); first review pass 2026-11-30 Q1 a (basis required on every edit and revert). Not met yet: basis is optional in packages/core/src/flows/write.node.ts"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "qeEuHITx",
+      "basis": "3DveBQUV",
+      "at": "2026-11-30T21:35:30.686Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse an edit or revert that does not name the version it was based on, and one whose named version is not the item's newest, telling the writer it changed since they looked.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Writes\" (compare-and-swap); first review pass 2026-11-30 Q1 a (basis required on every edit and revert); issue #26 / PR #27: packages/core/src/flows/items.node.ts assertBasis; basis required in packages/core/src/ops/agent-ops.node.ts"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-bCe9",
+      "after": null,
+      "vid": "qeEuHITx",
+      "n": 3,
+      "status": "Accepted",
+      "at": "2026-12-03T03:48:12.961Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-ZyL341fF"
+      },
+      "words": ""
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "bulk-decision",
+  "uid": "5531Z217",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "gr9rGSSv",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "bulk decision",
+        "definition": "One accept, reject or defer the owner applies to every item matching a filter, confirmed by typing the count, run as one job that may span several submits under one bulk id."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 13; design comment on #1 \"Review queue\""
+      }
+    }
+  ],
+  "rulings": []
+}

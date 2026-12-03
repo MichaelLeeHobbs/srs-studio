@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CLI-CMD-01",
+  "uid": "0KRDBWW5",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CLI",
+      "sub": "CMD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "goA7NOWM",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall offer the commands init, propose, edit, move, revert, show, describe, check, fmt, repair, renumber, merge-items, export, verdict, serve and mcp.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9; srs-studio --help"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "c8pp3naB",
+      "basis": "goA7NOWM",
+      "at": "2026-11-30T18:51:01.963Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall offer the commands init, propose, edit, move, revert, withdraw, show, describe, check, fmt, repair, renumber, merge-items, export, verdict, serve and mcp.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9; srs-studio --help; issue #22"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "FiPDxygk",
+      "basis": "c8pp3naB",
+      "at": "2026-11-30T19:22:26.797Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall offer exactly the commands init, propose, edit, move, revert, withdraw, show, describe, check, fmt, repair, renumber, merge-items, export, verdict, serve and mcp.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9; srs-studio --help; issue #22; first review pass 2026-11-30"
+      }
+    },
+    {
+      "n": 4,
+      "vid": "VLLDx6Dn",
+      "basis": "FiPDxygk",
+      "at": "2026-12-03T00:59:14.326Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall offer exactly the commands init, propose, edit, move, revert, withdraw, show, describe, overview, check, fmt, repair, renumber, merge-items, export, verdict, serve and mcp.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #9; srs-studio --help; issue #22; first review pass 2026-11-30; PR #29 (overview kind)"
+      }
+    }
+  ],
+  "rulings": []
+}

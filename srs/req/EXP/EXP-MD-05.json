@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "EXP-MD-05",
+  "uid": "S0WDR0K8",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "EXP",
+      "sub": "MD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "4LzU0ODi",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's markdown export shall escape the pipe, angle brackets and backticks in every table cell.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #7"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "2WqwmzKv",
+      "basis": "4LzU0ODi",
+      "at": "2026-11-30T19:22:37.860Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's markdown export shall escape all item text it writes so that it cannot split a table cell, open a code span, form a link or image, or inject HTML, and shall collapse line breaks in it to single spaces.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #7; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

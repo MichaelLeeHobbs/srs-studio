@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "area",
+  "id": "IDS",
+  "uid": "RDGCNX96",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "A7cwneCw",
+      "basis": null,
+      "at": "2026-11-30T16:05:27.965Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-TCNDg81t",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "IDs and parallel work",
+        "description": "Handing out IDs that are never reused, writing safely while several agents work at once, and repairing what parallel branches collide on."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Writes, IDs and git\"; issue #5"
+      }
+    }
+  ],
+  "rulings": []
+}

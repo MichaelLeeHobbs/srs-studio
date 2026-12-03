@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "IDS-MIGR-01",
+  "uid": "2YASEACE",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "IDS",
+      "sub": "MIGR",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "jtRH1kBJ",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "In migration mode, srs-studio shall keep an entry's given ID, including the IDs of rejected and superseded rows, when that ID is unused in every ref allocation scans, and refuse the entry otherwise.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Migration mode\"; issue #5"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "rZi9t4s1",
+      "basis": "jtRH1kBJ",
+      "at": "2026-11-30T19:22:47.488Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "In migration mode, srs-studio shall keep an entry's given ID, including the IDs of rejected and superseded rows, when it matches the project's ID pattern as written and no ID in any ref allocation scans equals it ignoring case, and shall refuse the entry otherwise.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Migration mode\"; issue #5; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-msQG",
+      "after": null,
+      "vid": "rZi9t4s1",
+      "n": 2,
+      "status": "Accepted",
+      "at": "2026-12-03T03:50:01.764Z",
+      "by": {
+        "role": "human",
+        "name": "owner",
+        "channel": "client",
+        "run": "srv-ZyL341fF"
+      },
+      "words": ""
+    }
+  ]
+}

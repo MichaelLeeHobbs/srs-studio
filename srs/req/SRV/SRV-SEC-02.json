@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "SRV-SEC-02",
+  "uid": "3HQJN6BG",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "SRV",
+      "sub": "SEC",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "2mCS0VPV",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to start the local server when an agent environment variable such as CLAUDECODE is set.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Human path\" (a speed bump, not proof); packages/srs-studio/src/serve/agent-env.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "aNP5PXR0",
+      "basis": "2mCS0VPV",
+      "at": "2026-11-30T16:16:46.540Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-whzbnK8e",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to start the local server when the environment shows it is running inside a known coding agent's shell.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Human path\" (a speed bump, not proof); issue #11 (for example CLAUDECODE); packages/srs-studio/src/serve/agent-env.ts"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "wPWt3CBB",
+      "basis": "aNP5PXR0",
+      "at": "2026-11-30T19:23:22.666Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall refuse to start the local server, with an error telling the owner to run it in their own terminal, when the environment carries a variable that Claude Code, OpenAI Codex CLI, Gemini CLI or Cursor's agent sets in its shell.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Human path\" (a speed bump, not proof); issue #11 (for example CLAUDECODE); packages/srs-studio/src/serve/agent-env.ts; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-DETAIL-13",
+  "uid": "H9FYG1AS",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "DETAIL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "kgkPNvDF",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The requirement detail shall let the owner accept, reject or defer the pending version, with optional words.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 6; packages/client/src/screens/item/RequirementDetail.tsx"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-5Omv",
+      "after": null,
+      "vid": "kgkPNvDF",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:23.456Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of REV-DETAIL-12: the same proposal batch was run twice."
+    }
+  ]
+}

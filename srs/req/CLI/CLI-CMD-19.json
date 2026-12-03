@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CLI-CMD-19",
+  "uid": "NB21SFJ3",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T01:04:43.897Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CLI",
+      "sub": "CMD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "dTwee3Q2",
+      "basis": null,
+      "at": "2026-12-03T01:04:43.897Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio overview --rulings n shall list only the newest n rulings, and shall refuse a value that is not a whole number of 0 or more.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "split from CLI-CMD-17 (review of the overview batch); packages/srs-studio/src/cli/commands/overview.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

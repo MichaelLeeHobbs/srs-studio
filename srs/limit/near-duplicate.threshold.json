@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "near-duplicate.threshold",
+  "uid": "ASV45GNH",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "9KacZQ8n",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "word-set similarity at which two requirements are near duplicates",
+        "default": 0.6,
+        "unit": null,
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "reason": "Carried from the markdown lint, where 0.6 caught real duplicates in a 1,900-row SRS without flooding reviewers."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/checks/near-duplicate.ts; design comment on #1 \"Checks\""
+      }
+    },
+    {
+      "n": 2,
+      "vid": "ls5Kn7Xw",
+      "basis": "9KacZQ8n",
+      "at": "2026-11-30T16:16:55.349Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-VbWw01lY",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "word-set similarity at which two requirements are near duplicates",
+        "default": 0.6,
+        "unit": null,
+        "range": {
+          "min": 0.6,
+          "max": 0.6
+        },
+        "changeableBy": [],
+        "reason": "The value the design chose for flagging near duplicates (Jaccard 0.6): high enough that rows sharing common phrasing pass, low enough to catch a reworded copy. Change it only with evidence from real use."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/checks/near-duplicate.ts; design comment on #1 \"Checks\""
+      }
+    },
+    {
+      "n": 3,
+      "vid": "Q6BAEPac",
+      "basis": "ls5Kn7Xw",
+      "at": "2026-11-30T18:51:19.246Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "word-set similarity at which two requirements are near duplicates",
+        "default": 0.6,
+        "unit": null,
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "The value the design chose for flagging near duplicates (Jaccard 0.6): high enough that rows sharing common phrasing pass, low enough to catch a reworded copy. Change it only with evidence from real use."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/checks/near-duplicate.ts; design comment on #1 \"Checks\"; issue #22"
+      }
+    }
+  ],
+  "rulings": []
+}

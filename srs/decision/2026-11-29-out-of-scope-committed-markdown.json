@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-out-of-scope-committed-markdown",
+  "uid": "5KCQPRXD",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "arIevEht",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Out of scope: committing generated markdown",
+        "text": "srs-studio will not keep markdown, change logs, indexes or matrices in the repository. They are generated on demand from the items, so they can't conflict or go stale.\nSRS: none"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Decided, don't reopen\"; brainstorm \"Decided so far\""
+      }
+    },
+    {
+      "n": 2,
+      "vid": "rPclacZX",
+      "basis": "arIevEht",
+      "at": "2026-11-30T16:16:52.492Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-7z5QfmIO",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Generated markdown is never committed",
+        "text": "srs-studio does not keep markdown, change logs, indexes or matrices in the repository. They are generated on demand from the items, so they can't conflict or go stale."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Decided, don't reopen\" (JSON is the store; markdown is generated on demand and never committed)"
+      }
+    }
+  ],
+  "rulings": []
+}

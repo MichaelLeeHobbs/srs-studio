@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-QUEUE-17",
+  "uid": "3KB0CDEQ",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "QUEUE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "EXAPgFF0",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review queue shall let the owner apply an answered request that no agent has applied as their own rulings in the served worktree, naming the request and the number of items.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-answers-applied-by-agent",
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 7; packages/client/src/screens/queue/Elsewhere.tsx"
+      }
+    }
+  ],
+  "rulings": []
+}

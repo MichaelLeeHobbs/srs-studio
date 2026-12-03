@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "EXP-MD-04",
+  "uid": "NWPG2KQX",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "EXP",
+      "sub": "MD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "IO2fhjqE",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When a module is on, srs-studio's markdown export shall include its kinds as their own sections, such as the permission catalog, the grants matrix and the limits table.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #7"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "QAqWymPx",
+      "basis": "IO2fhjqE",
+      "at": "2026-11-30T19:22:37.050Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's markdown export shall add, for each module that is on: access, a file of roles, groups, the permission catalog, a grants matrix and a grants table; limits, settings and glossary, a file with one table each; user classes, a table in the README.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #7; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

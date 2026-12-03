@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-BROWSE-05",
+  "uid": "F2MCA33Y",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "BROWSE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "FQiJAcPY",
+      "basis": null,
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "On a project with no requirements, the review client shall say 'Add your first requirement' and hide screens for features with no data.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Client\"; issue #12 first-run end-to-end test"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "gqPSDDXX",
+      "basis": "FQiJAcPY",
+      "at": "2026-11-30T19:23:09.818Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "On a project with no requirements, the review client shall open on a screen headed 'Add your first requirement'.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Client\"; issue #12 first-run end-to-end test; first review pass 2026-11-30"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "qUneumKh",
+      "basis": "gqPSDDXX",
+      "at": "2026-12-03T01:04:30.757Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "On a project with no requirements, browsing shall show a screen headed 'Add your first requirement'.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "design comment on #1 \"Client\"; issue #12 first-run end-to-end test; first review pass 2026-11-30; PR #29 (the client opens on the Overview): packages/client/src/screens/browse/BrowseScreen.tsx"
+      }
+    }
+  ],
+  "rulings": []
+}

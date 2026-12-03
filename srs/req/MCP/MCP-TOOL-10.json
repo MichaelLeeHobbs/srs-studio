@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "MCP-TOOL-10",
+  "uid": "3462NJ2S",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "MCP",
+      "sub": "TOOL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "WtUReJi1",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content and the version id it was edited from, and shall refuse the edit when a newer version exists.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit); skills/srs/SKILL.md \"Mode 2\""
+      }
+    },
+    {
+      "n": 2,
+      "vid": "yXamPP5U",
+      "basis": "WtUReJi1",
+      "at": "2026-11-30T16:16:20.838Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-Y9QwuB8r",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content and, optionally, the version id it was edited from, and shall refuse the edit when that version id is given and a newer version exists.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit, basis optional); packages/core/src/flows/write.node.ts"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "WtPc6Jt2",
+      "basis": "yXamPP5U",
+      "at": "2026-11-30T18:55:55.792Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content and, optionally, the version id it was edited from, a source and a suggested Defer or its removal, and shall refuse the edit when that version id is given and a newer version exists.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit, basis optional); packages/core/src/flows/write.node.ts; issue #22"
+      }
+    },
+    {
+      "n": 4,
+      "vid": "YsH7pheb",
+      "basis": "WtPc6Jt2",
+      "at": "2026-11-30T19:23:26.657Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content, the version id it was edited from, and optionally a source and a suggested Defer or its removal, and shall refuse the edit when that version id is not the item's newest.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit); first review pass 2026-11-30 Q1 a. Not met yet: basis is optional"
+      }
+    },
+    {
+      "n": 5,
+      "vid": "zGHqK4vS",
+      "basis": "YsH7pheb",
+      "at": "2026-11-30T19:29:37.017Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content, the version id it was edited from, and optionally a source and a suggested Defer or its removal, and shall refuse the edit when that version id is not the item's newest.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit); packages/core/src/flows/write.node.ts; issue #22; first review pass 2026-11-30 Q1 a. Not met yet: basis is optional"
+      }
+    },
+    {
+      "n": 6,
+      "vid": "O8wOpx7I",
+      "basis": "zGHqK4vS",
+      "at": "2026-11-30T21:35:34.873Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The edit tool shall take an item's full new content, the version id it was edited from, and optionally a source and a suggested Defer or its removal, and shall refuse the edit when that version id is not the item's newest.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (edit); packages/core/src/flows/write.node.ts; issue #22; first review pass 2026-11-30 Q1 a; issue #26 / PR #27: basis required in packages/core/src/ops/agent-ops.node.ts (edit)"
+      }
+    }
+  ],
+  "rulings": []
+}

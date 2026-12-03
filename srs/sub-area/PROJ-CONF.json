@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "sub-area",
+  "id": "PROJ-CONF",
+  "uid": "JGEVK0BH",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "BpBLCdla",
+      "basis": null,
+      "at": "2026-11-30T16:05:27.965Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-TCNDg81t",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Project config",
+        "description": "The ID pattern, priorities, Verify methods, custom fields, modules and packs a project sets."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #4; design comment on #1"
+      }
+    }
+  ],
+  "rulings": []
+}

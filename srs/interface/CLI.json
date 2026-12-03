@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "interface",
+  "id": "CLI",
+  "uid": "9XDPTZRH",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "IoAApNJt",
+      "basis": null,
+      "at": "2026-11-30T16:05:27.965Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-TCNDg81t",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Command line",
+        "description": "The srs-studio command: its commands, flags, output and exit codes, which scripts and CI build against.",
+        "version": "0.1.0"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9"
+      }
+    }
+  ],
+  "rulings": []
+}

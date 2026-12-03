@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "SRV-SEC-05",
+  "uid": "5R2179AT",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "SRV",
+      "sub": "SEC",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "AD2x8iAR",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's local server shall reject a request whose Host or Origin is not localhost, or whose fetch metadata says it came from another site.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11 tests (rebinding Host rejected, foreign Origin rejected)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "enZmCEL3",
+      "basis": "AD2x8iAR",
+      "at": "2026-11-30T19:23:24.246Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's local server shall reject a request whose Host is not 127.0.0.1 or localhost on its own port, whose Origin is present and is not that server's own origin, whose Sec-Fetch-Site is present and not same-origin on any route but the bootstrap page, or that writes without an Origin.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11 tests (rebinding Host rejected, foreign Origin rejected); first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

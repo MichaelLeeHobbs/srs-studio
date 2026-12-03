@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "sub-area",
+  "id": "REV-OVER",
+  "uid": "T70QRSCN",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "eHoWb9E4",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Overview",
+        "description": "The screen the client opens on: what the project is, its areas and boundaries, what waits for the owner and what was decided lately."
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29"
+      }
+    }
+  ],
+  "rulings": []
+}

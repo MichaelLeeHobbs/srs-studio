@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "EXP-MD-07",
+  "uid": "1Q2KVD1E",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:39.223Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-bXnH9Os6",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "EXP",
+      "sub": "MD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Ma71FOmk",
+      "basis": null,
+      "at": "2026-11-30T16:05:39.223Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-bXnH9Os6",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio should export a static, read-only copy of the review client that opens without the local server.",
+        "priority": "P3",
+        "verify": "Demonstration",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): epic #1 \"Decided, don't reopen\" (a static read-only export is later)."
+      }
+    },
+    {
+      "n": 2,
+      "vid": "AQgZlsuH",
+      "basis": "Ma71FOmk",
+      "at": "2026-11-30T16:16:39.015Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-6wsY8xLg",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall export a static, read-only copy of the review client that opens without the local server.",
+        "priority": "P3",
+        "verify": "Demonstration",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): epic #1 \"Decided, don't reopen\" (a static read-only export is later)."
+      }
+    },
+    {
+      "n": 3,
+      "vid": "EzADFKvo",
+      "basis": "AQgZlsuH",
+      "at": "2026-11-30T18:51:10.061Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall export a static, read-only copy of the review client that opens without the local server.",
+        "priority": "P3",
+        "verify": "Demonstration",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "For later (owner to Defer): epic #1 \"Decided, don't reopen\" (a static read-only export is later)."
+      },
+      "suggest": "defer"
+    },
+    {
+      "n": 4,
+      "vid": "ZqxFaUNJ",
+      "basis": "EzADFKvo",
+      "at": "2026-11-30T19:29:33.372Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall export a static, read-only copy of the review client that opens without the local server.",
+        "priority": "P3",
+        "verify": "Demonstration",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-later-merge-driver-baselines-picker",
+        "quote": null,
+        "note": "For later (owner to Defer): epic #1 \"Decided, don't reopen\" (a static read-only export is later)."
+      },
+      "suggest": "defer"
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "IDS-ALLOC-01",
+  "uid": "APX1BPKH",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "IDS",
+      "sub": "ALLOC",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "4qj69LRc",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall allocate requirement IDs itself; an agent proposing a requirement shall not choose its number.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1; brainstorm (the tool allocates IDs so agents never pick a number)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "bDrXXnfg",
+      "basis": "4qj69LRc",
+      "at": "2026-11-30T16:17:18.433Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-FMQk4BO9",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall allocate every requirement ID itself, and no proposer shall choose a requirement's number.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Rules that never change\" and \"Writes, IDs and git\""
+      }
+    },
+    {
+      "n": 3,
+      "vid": "feCSJfGD",
+      "basis": "bDrXXnfg",
+      "at": "2026-11-30T19:22:41.937Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall allocate every requirement ID itself, and no proposer shall choose a requirement's number except in migration mode (IDS-MIGR-01).",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Rules that never change\" and \"Writes, IDs and git\"; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

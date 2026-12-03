@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "pack",
+  "uid": "9DTHHN6M",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "bpjoAK3Q",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "pack",
+        "definition": "A published set of ready-made items for a domain, pinned by version and checksum, whose content arrives only as proposals."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1; brainstorm \"Domain library\""
+      }
+    },
+    {
+      "n": 2,
+      "vid": "rB9FLQ4x",
+      "basis": "bpjoAK3Q",
+      "at": "2026-11-30T16:17:19.569Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-eNjzaEAl",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "pack",
+        "definition": "A published set of ready-made items for one domain, pinned by version and checksum, whose content arrives only as proposals."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Packs (srs-commons)\"; epic #1 \"Repos\" (srs-commons)"
+      }
+    }
+  ],
+  "rulings": []
+}

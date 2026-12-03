@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-29-rulings-only-in-client",
+  "uid": "VGGZV8Z9",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "nfpnutZK",
+      "basis": null,
+      "at": "2026-11-30T16:05:28.592Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-2e2KVqf7",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Accept, reject and defer only in the review client",
+        "text": "Owner decisions are made only in the review client. Migrating an old SRS therefore waits for the owner's bulk decisions in the client instead of an importer writing rulings. Lost options: a CLI accept, an importer that marks rows Accepted."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 2"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "nitnWSlf",
+      "basis": "nfpnutZK",
+      "at": "2026-11-30T19:22:03.496Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Owner decisions only in the client, or inside the owner's delegation or answer",
+        "text": "Owner decisions are made in the review client, or by an agent only inside a delegation the owner gave or a request the owner answered. No command or tool lets an agent rule on its own authority. Migrating an old SRS therefore waits for the owner's bulk decisions in the client instead of an importer writing rulings. Lost options: a CLI accept, an importer that marks rows Accepted."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Decisions taken\" 2; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

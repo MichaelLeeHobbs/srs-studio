@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PROJ-INIT-05",
+  "uid": "GKJ8W1ZC",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PROJ",
+      "sub": "INIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "E44tYWFj",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "After starting a project, srs-studio shall print the command that opens the review client and an example command that proposes a first requirement.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "e3OhDE1w",
+      "basis": "E44tYWFj",
+      "at": "2026-11-30T18:51:04.908Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "After starting a project, srs-studio shall print the command that opens the review client, an example command that proposes a first requirement, and a reminder to set the project's name and purpose.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9; issue #22"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "nUBybyHl",
+      "basis": "e3OhDE1w",
+      "at": "2026-12-03T01:04:31.792Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "After starting a project, srs-studio shall print the command that opens the review client, an example command that proposes a first requirement, and a reminder to set the project's name.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #9; issue #22; PR #29 (the purpose is proposed, PROJ-INIT-09): packages/srs-studio/src/cli/commands/init.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "area",
+  "id": "PLUG",
+  "uid": "QN7A0ZP8",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "saZGhKoM",
+      "basis": null,
+      "at": "2026-11-30T16:05:27.965Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-TCNDg81t",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Agent plugin",
+        "description": "The Claude Code plugin in this repository: the srs, srs-debate and srs-verify skills and the MCP server they use."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #13; .claude-plugin/plugin.json"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "vOQDjC8N",
+      "basis": "saZGhKoM",
+      "at": "2026-12-03T00:59:17.433Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Agent plugin",
+        "description": "The Claude Code plugin in this repository: the srs, srs-debate and srs-verify skills and the MCP server they use.",
+        "boundaries": [
+          {
+            "area": "MCP",
+            "text": "What each agent tool takes and returns is the MCP interface. PLUG holds the skills that use the tools and the manifest that starts the server."
+          }
+        ]
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #13; .claude-plugin/plugin.json; area boundaries after PR #29"
+      }
+    }
+  ],
+  "rulings": []
+}

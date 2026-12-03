@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PROJ-CONF-06",
+  "uid": "DDZHB9SK",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PROJ",
+      "sub": "CONF",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "K7glRqwK",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall keep requirement status values fixed (Proposed, Accepted, Rejected, Deferred, Superseded) and shall not let a project add, rename or remove them.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Decided, don't reopen\" (status values are fixed)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "WiSCqbMj",
+      "basis": "K7glRqwK",
+      "at": "2026-11-30T18:51:01.244Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall keep requirement status values fixed (Proposed, Accepted, Rejected, Deferred, Withdrawn, Superseded) and shall not let a project add, rename or remove them.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Decided, don't reopen\" (status values are fixed); issue #22"
+      }
+    }
+  ],
+  "rulings": []
+}

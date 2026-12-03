@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "DATA-HIST-17",
+  "uid": "BEKP3J2K",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "DATA",
+      "sub": "HIST",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "cMlpVNei",
+      "basis": null,
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let the agent session that proposed a version withdraw it, giving a reason, until anyone rules on it, keeping the version and the reason in the item's history.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-agent-withdraws-own-proposal",
+        "quote": null,
+        "note": "issue #22; packages/core/src/flows/write.node.ts (withdraw)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "QdBQDURt",
+      "basis": "cMlpVNei",
+      "at": "2026-11-30T19:22:33.061Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let an agent session withdraw a version it wrote, with a non-empty reason, recording a Withdrawn ruling on that version so the version and the reason stay in the item's history.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-30-agent-withdraws-own-proposal",
+        "quote": null,
+        "note": "issue #22; packages/core/src/flows/write.node.ts (withdraw); first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

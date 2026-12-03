@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-MATRIX-02",
+  "uid": "AC2RPVNH",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "MATRIX",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "WkHm1Ex6",
+      "basis": null,
+      "at": "2026-11-30T16:05:36.707Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-QhHNd750",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The access matrix shall mark pending grants, flag unexplained grants, show the superuser's reason, and open a cell's grant and the requirements that explain it.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #17"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "NvFl8rX4",
+      "basis": "WkHm1Ex6",
+      "at": "2026-11-30T16:16:28.032Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-SI6UGgSj",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The access matrix shall mark grants that are pending.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #17"
+      }
+    }
+  ],
+  "rulings": []
+}

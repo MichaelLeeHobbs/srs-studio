@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PROJ-CONF-05",
+  "uid": "TTCZH3QV",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PROJ",
+      "sub": "CONF",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "tb8swQzc",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let a project declare typed custom fields on requirements, each of type text, choice or number, and shall refuse a value that does not match its field's type, choices or number range.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #4; packages/core/src/kinds/requirement/index.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "vfi1TObn",
+      "basis": "tb8swQzc",
+      "at": "2026-11-30T16:16:50.956Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-ILyYe8aO",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let a project declare typed custom fields on requirements, each of type text, choice or number and optionally required, and shall refuse a value that does not match its field's type, choices or number range.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #4; packages/core/src/config/schema.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

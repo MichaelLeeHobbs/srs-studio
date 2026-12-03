@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "IDS-FIX-04",
+  "uid": "QNA6GNSK",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "IDS",
+      "sub": "FIX",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "9T0gPUpD",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall fold one item into another when two branches added the same natural key, recording the folded item's uid on the kept item, and shall refuse when either item has rulings.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 (merge-items); issue #5"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "QgmfwRGN",
+      "basis": "9T0gPUpD",
+      "at": "2026-11-30T19:22:45.879Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall fold one item into another when two branches added the same natural key, moving every version and placement of the folded item into the kept item and recording the folded item's uid and key on it, and shall refuse when either item has rulings or the key is an allocated requirement ID.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 (merge-items); issue #5; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

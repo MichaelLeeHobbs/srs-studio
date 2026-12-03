@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-OVER-04",
+  "uid": "JARCRVG0",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "OVER",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "rtWyzVhS",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The Overview shall show what waits for the owner: the items waiting for a ruling, linking to the review queue; open accept requests, linking to the requests view; and check errors and warnings, each linking to its item and naming its fix.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29 (What needs you)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "CWnD1c5X",
+      "basis": "rtWyzVhS",
+      "at": "2026-12-03T01:04:37.308Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The Overview shall show how many items wait for a ruling, linking to the review queue.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29 (What needs you); review of the overview batch"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-OVER-13",
+  "uid": "3KZJZWXR",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T01:04:43.897Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "OVER",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "XGWXMtj5",
+      "basis": null,
+      "at": "2026-12-03T01:04:43.897Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The Overview shall show check errors and warnings, each with its fix and, when it concerns an item, a link to that item.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "split from REV-OVER-04 (review of the overview batch); PR #29 (What needs you): packages/client/src/screens/overview/OverviewScreen.tsx"
+      }
+    }
+  ],
+  "rulings": []
+}

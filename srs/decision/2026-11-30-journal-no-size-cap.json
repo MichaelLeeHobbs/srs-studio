@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-11-30-journal-no-size-cap",
+  "uid": "W193P138",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "EUpW6G4U",
+      "basis": null,
+      "at": "2026-11-30T19:33:47.975Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "The journal has no size cap",
+        "text": "The journal has no size cap by design: it is local, append-only and small, one line per human ruling, standing delegation, revoke or answer. Revisit if a real journal passes 10 MiB, or if check gets slow reading it. Lost option: a cap with rotation, which would drop the evidence the raw-edit checks rely on."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 12 (no cap on journal size); packages/core/src/flows/journal.node.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

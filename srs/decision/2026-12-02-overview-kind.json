@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "decision",
+  "id": "2026-12-02-overview-kind",
+  "uid": "XEJBBCSM",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "HPL4zf0q",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "The project-level text is an overview kind",
+        "text": "srs-studio adds a core kind, overview, for the project-level text: one purpose and one scope, each at the key named after its section, and any number of constraints and out-of-scope entries. Area boundaries live on area items. The client opens on an Overview built from them, and the export's README renders the same model. This amends the kind list in #1's design. Out-of-scope lines are overview entries from now on, not decisions. Lost options: keeping purpose and scope only in the project configuration, where nobody reviews or versions them; and writing them as decisions, which are dated rulings that each want a citing row."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #28; PR #29 \"The project-level text is data\""
+      }
+    }
+  ],
+  "rulings": []
+}

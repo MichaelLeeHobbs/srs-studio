@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "DATA-PACK-06",
+  "uid": "HY2VMM24",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:29:38.888Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "DATA",
+      "sub": "PACK",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "q4QucQqa",
+      "basis": null,
+      "at": "2026-11-30T19:29:38.888Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When it imports or updates a pack (DATA-PACK-05), srs-studio shall verify the pack's bytes against the checksum pinned in the project config and refuse them on a mismatch.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-later-merge-driver-baselines-picker",
+        "quote": null,
+        "note": "For later (owner to Defer): first review pass 2026-11-30 code bug 4. Verification happens when pack bytes arrive (import or update), not in check: the repository holds no pack bytes to hash. Returns with the pack tool, when srs-commons publishes its first pack."
+      },
+      "suggest": "defer"
+    }
+  ],
+  "rulings": []
+}

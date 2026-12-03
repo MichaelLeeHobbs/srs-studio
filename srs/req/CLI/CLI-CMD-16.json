@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CLI-CMD-16",
+  "uid": "EFA6SJ84",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CLI",
+      "sub": "CMD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "hX9gRjsE",
+      "basis": null,
+      "at": "2026-11-30T18:50:52.297Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio check shall say how many checked items have no accepted version, since the checks that judge accepted wording cannot judge those items.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #22 \"Say what a clean check couldn't judge\"; packages/srs-studio/src/cli/commands/check.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "fbtjEP7D",
+      "basis": "hX9gRjsE",
+      "at": "2026-11-30T18:55:56.545Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio check shall say how many of the items it checked that the owner rules on have no accepted version.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #22 \"Say what a clean check couldn't judge\": the checks that judge accepted wording can't judge those items; packages/srs-studio/src/cli/commands/check.ts; packages/core/src/checks/run.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

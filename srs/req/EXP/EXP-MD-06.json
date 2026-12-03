@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "EXP-MD-06",
+  "uid": "YZ2EV5XN",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "EXP",
+      "sub": "MD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "SORovZDg",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall write the markdown export to a git-ignored folder by default and shall refuse to write it inside srs/, inside .git/ or at the project root.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #7 comment (default .srs-studio/markdown)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "RkQUeK4L",
+      "basis": "SORovZDg",
+      "at": "2026-11-30T16:16:30.330Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-DHl7BYCs",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall write the markdown export to a git-ignored folder by default.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-out-of-scope-committed-markdown",
+        "quote": null,
+        "note": "issue #7 comment (default .srs-studio/markdown)"
+      }
+    }
+  ],
+  "rulings": []
+}

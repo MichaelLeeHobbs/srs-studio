@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CLI-CMD-08",
+  "uid": "VVE8TA1F",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CLI",
+      "sub": "CMD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "urtT01KK",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio edit shall keep the current value of every field the caller leaves out.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "srs-studio --help (edit)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "VS5RCgZk",
+      "basis": "urtT01KK",
+      "at": "2026-11-30T19:22:28.605Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "When srs-studio edit is given some of --text, --priority, --verify and --field, it shall keep the latest version's value of every content part and custom field not given; when given only source flags or --suggest-defer, it shall keep the content and change only what was given.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "srs-studio --help (edit); first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

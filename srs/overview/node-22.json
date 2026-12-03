@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "overview",
+  "id": "node-22",
+  "uid": "XPB0Z76J",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "WvfCcQ1w",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "constraint",
+        "title": "Node.js 22.12 or later",
+        "text": "srs-studio runs on Node.js 22.12 or later."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "PLAT-RUN-01; package.json engines; issue #2"
+      }
+    }
+  ],
+  "rulings": []
+}

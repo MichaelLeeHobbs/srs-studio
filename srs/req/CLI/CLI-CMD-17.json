@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CLI-CMD-17",
+  "uid": "TFPKFNXK",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CLI",
+      "sub": "CMD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "N2Hrjoe5",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio overview shall print the overview the review client shows, as JSON with --json, listing only the newest n rulings with --rulings n.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29: packages/srs-studio/src/cli/commands/overview.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "cj4moc8X",
+      "basis": "N2Hrjoe5",
+      "at": "2026-12-03T01:04:36.093Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio overview shall print the project's name, purpose, scope, constraints, out-of-scope entries, user classes, areas and interfaces with their counts, area boundaries, the number of items waiting for a ruling, and the newest rulings.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29: packages/srs-studio/src/cli/commands/overview.ts; review of the overview batch"
+      }
+    }
+  ],
+  "rulings": []
+}

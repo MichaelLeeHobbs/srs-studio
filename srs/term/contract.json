@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "contract",
+  "uid": "6GAHEARH",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "W7wpzeyl",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "what builders build to (contract)",
+        "definition": "The version of an item whose Accepted ruling is last in causal order. Derived, never stored. The client says 'what builders build to'; code and tools say contract."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Derived, never stored\""
+      }
+    },
+    {
+      "n": 2,
+      "vid": "J0hSY3AZ",
+      "basis": "W7wpzeyl",
+      "at": "2026-11-30T19:22:07.179Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "what builders build to (contract)",
+        "definition": "The version whose standing ruling (the last ruling on that version) is Accepted, taking the latest such ruling in causal order. Derived, never stored. The client says 'what builders build to'; code and tools say contract."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Derived, never stored\"; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

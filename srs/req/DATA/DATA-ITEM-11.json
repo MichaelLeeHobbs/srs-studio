@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "DATA-ITEM-11",
+  "uid": "BW465H7C",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "DATA",
+      "sub": "ITEM",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Sx9lFpls",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall keep the purpose and the scope each at the key named after its section, so the SRS has one of each.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29: packages/core/src/kinds/overview/sections.ts"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-3GMu",
+      "after": null,
+      "vid": "Sx9lFpls",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-12-03T01:04:45.621Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Duplicates CHK-FILE-15: only the overview-key check holds purpose and scope to their keys, and 'one of each' is a reason, not a behaviour (review of the overview batch)."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-POL-06",
+  "uid": "ERJA3P7S",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "POL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "LyZtZ3s9",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall state in its README that it is an audit boundary, not a security boundary against a hostile agent with a shell, and name the three things it guarantees.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Threat model\". Not met yet: the README is still a stub."
+      }
+    },
+    {
+      "n": 2,
+      "vid": "32L7euRZ",
+      "basis": "LyZtZ3s9",
+      "at": "2026-11-30T16:17:17.737Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-xEOtnnH4",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's README shall state that srs-studio is an audit boundary, not a security boundary against a hostile agent with a shell, and name the three things it guarantees.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-out-of-scope-hostile-agent",
+        "quote": null,
+        "note": "design comment on #1 \"Threat model\". Not met yet: the README is still a stub."
+      }
+    },
+    {
+      "n": 3,
+      "vid": "emX2GcXq",
+      "basis": "32L7euRZ",
+      "at": "2026-11-30T19:22:57.987Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio's README shall state that srs-studio is an audit boundary, not a security boundary against a hostile agent with a shell, and shall name the three guarantees in decision 2026-11-29-out-of-scope-hostile-agent: its surfaces never let an agent reach an owner decision; raw edits are flagged against a journal kept outside the repository; web pages and other local users cannot use the local server.",
+        "priority": "P1",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-out-of-scope-hostile-agent",
+        "quote": null,
+        "note": "design comment on #1 \"Threat model\". Not met yet: the README is still a stub.; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

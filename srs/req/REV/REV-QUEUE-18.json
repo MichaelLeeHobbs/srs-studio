@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-QUEUE-18",
+  "uid": "BCFGX7WH",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "QUEUE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "GTtdyqYI",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The review queue shall let the owner apply an answered request that no agent has applied as their own rulings in the served worktree, naming the request and the number of items.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-11-29-answers-applied-by-agent",
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 7; packages/client/src/screens/queue/Elsewhere.tsx"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-FDvl",
+      "after": null,
+      "vid": "GTtdyqYI",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:23.892Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of REV-QUEUE-17: the same proposal batch was run twice."
+    }
+  ]
+}

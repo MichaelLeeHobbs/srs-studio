@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "standing-delegation",
+  "uid": "ZGRJVS11",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "Adpqbm0r",
+      "basis": null,
+      "at": "2026-11-30T19:23:41.948Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "standing delegation",
+        "definition": "A delegation the owner creates in the review client that lasts until revoked and is not tied to one agent session."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "first review pass 2026-11-30 missing row 13; design comment on #1 \"Delegation\""
+      }
+    }
+  ],
+  "rulings": []
+}

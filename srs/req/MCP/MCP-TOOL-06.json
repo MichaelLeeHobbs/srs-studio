@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "MCP-TOOL-06",
+  "uid": "VVAWAC66",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "MCP",
+      "sub": "TOOL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "HKVgyTCa",
+      "basis": null,
+      "at": "2026-11-30T16:05:34.763Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-HjTzftdU",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The search tool shall return one line per item, in pages no larger than the search page limit (limit search.page-size).",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #10; packages/core/src/flows/read.node.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "5EG6Ybu2",
+      "basis": "HKVgyTCa",
+      "at": "2026-11-30T16:16:48.759Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-uZzSyVcm",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The search tool shall return one line per item, 50 items per page unless the caller asks for a page size up to the search page limit (limit search.page-size).",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #10; packages/core/src/ops/agent-ops.node.ts; packages/core/src/flows/read.node.ts"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-RUN-01",
+  "uid": "NWCR3MA3",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "RUN",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "o5AG4Wgn",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report each check finding with a code, a severity, a message, the file and item it concerns, and a fix naming the command or tool that resolves it.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (finding shape); design comment on #1 \"Surfaces\" (errors carry a fix)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "0JcxHglE",
+      "basis": "o5AG4Wgn",
+      "at": "2026-11-30T19:22:18.461Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report each check finding with a code, a severity (error or warning), a message, and the file and item it concerns, or none for a project-wide finding.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (finding shape); design comment on #1 \"Surfaces\" (errors carry a fix); first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

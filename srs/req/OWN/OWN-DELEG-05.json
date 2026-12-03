@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-DELEG-05",
+  "uid": "8AYDWPW4",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "DELEG",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "m1B4cSYD",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall limit a delegation's actions to accept, reject and defer, and its expiry to the end of the agent session or the end of the day, checked against the clock at each use.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "v0DuIoYq",
+      "basis": "m1B4cSYD",
+      "at": "2026-11-30T16:16:19.241Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-fuYBccWg",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall limit a delegation's actions to accept, reject and defer.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8"
+      }
+    }
+  ],
+  "rulings": []
+}

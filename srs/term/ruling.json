@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "term",
+  "id": "ruling",
+  "uid": "V6QGH6QS",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "8AGRoB4j",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "ruling",
+        "definition": "An Accepted, Rejected or Deferred decision on one exact version, carrying no content."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "7L8evs3r",
+      "basis": "8AGRoB4j",
+      "at": "2026-11-30T18:51:00.521Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "term": "ruling",
+        "definition": "A decision on one exact version, carrying no content: Accepted, Rejected or Deferred by the owner, or Withdrawn by the agent session that proposed the version."
+      },
+      "source": {
+        "decision": "2026-11-30-agent-withdraws-own-proposal",
+        "quote": null,
+        "note": "design comment on #1; issue #22"
+      }
+    }
+  ],
+  "rulings": []
+}

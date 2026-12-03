@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "limit",
+  "id": "propose.batch-size",
+  "uid": "WHQZZ4ZJ",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "gZchFfL9",
+      "basis": null,
+      "at": "2026-11-30T16:05:29.154Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-z5bfMQ89",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "entries in one propose batch",
+        "default": 500,
+        "unit": "entries",
+        "range": {
+          "min": 1,
+          "max": 500
+        },
+        "changeableBy": [],
+        "reason": "Bounds one write and its near-duplicate replies; larger migrations run as several batches."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (items max 500)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "pZvQXYov",
+      "basis": "gZchFfL9",
+      "at": "2026-11-30T16:16:54.953Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-G7pwTtEn",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "entries in one propose batch",
+        "default": 500,
+        "unit": "entries",
+        "range": {
+          "min": 500,
+          "max": 500
+        },
+        "changeableBy": [],
+        "reason": "Bounds one write and its near-duplicate replies; larger migrations run as several batches."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (items max 500)"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "waMdNMHw",
+      "basis": "pZvQXYov",
+      "at": "2026-11-30T18:51:20.161Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "caps": "entries in one propose batch",
+        "default": 500,
+        "unit": "entries",
+        "range": {
+          "min": null,
+          "max": null
+        },
+        "changeableBy": [],
+        "fixed": true,
+        "reason": "Bounds one write and its near-duplicate replies; larger migrations run as several batches."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "packages/core/src/ops/agent-ops.node.ts (items max 500); issue #22"
+      }
+    }
+  ],
+  "rulings": []
+}

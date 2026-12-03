@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "IDS-ALLOC-02",
+  "uid": "VS2GWJMD",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "IDS",
+      "sub": "ALLOC",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "XG7w1Pdq",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall allocate the next number for a prefix as the highest number ever used for that prefix plus one, counting rejected, superseded, moved and renumbered IDs, so no ID is ever reused.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Rules that never change\""
+      }
+    },
+    {
+      "n": 2,
+      "vid": "4ipCLYFO",
+      "basis": "XG7w1Pdq",
+      "at": "2026-11-30T19:22:42.705Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall allocate the next number for a prefix as the highest number used for that prefix in the refs IDS-ALLOC-03 names, plus one, counting rejected, superseded and moved requirements and every ID a renumbered requirement records as former.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Rules that never change\"; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

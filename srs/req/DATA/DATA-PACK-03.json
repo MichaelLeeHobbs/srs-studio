@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "DATA-PACK-03",
+  "uid": "79J2T9RR",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "DATA",
+      "sub": "PACK",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "6dycu87h",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let a project pin each pack it uses by name, version and sha256 in its config.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Packs (srs-commons)\""
+      }
+    },
+    {
+      "n": 2,
+      "vid": "HQkdUBHt",
+      "basis": "6dycu87h",
+      "at": "2026-11-30T16:16:47.289Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-uvjEcyz5",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let a project pin each pack it uses by name, version and content checksum in its config.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Packs (srs-commons)\""
+      }
+    },
+    {
+      "n": 3,
+      "vid": "DMGxyEDd",
+      "basis": "HQkdUBHt",
+      "at": "2026-11-30T19:23:32.225Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let a project pin each pack it uses by name, version and content checksum in its config.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Packs (srs-commons)\"; first review pass 2026-11-30 code bug 4. Not met yet: the pinned checksum is never verified (packages/core/src/checks/project-checks.ts pack-unpinned compares the version only)"
+      }
+    },
+    {
+      "n": 4,
+      "vid": "aNtj4UCH",
+      "basis": "DMGxyEDd",
+      "at": "2026-11-30T19:29:27.134Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let a project pin each pack it uses by name, version and content checksum in its config.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Packs (srs-commons)\"; verifying the pinned checksum is a later row (first review pass 2026-11-30)"
+      }
+    }
+  ],
+  "rulings": []
+}

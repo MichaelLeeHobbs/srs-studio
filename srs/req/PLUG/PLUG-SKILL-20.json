@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PLUG-SKILL-20",
+  "uid": "C5BDN588",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "PLUG",
+      "sub": "SKILL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "QqTTZtOD",
+      "basis": null,
+      "at": "2026-11-30T19:23:45.320Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "Every skill shall send the owner to the review client, opened in the owner's own terminal, for every decision.",
+        "priority": "P2",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from PLUG-SKILL-02 (first review pass 2026-11-30); skills/*/SKILL.md"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-jPX3",
+      "after": null,
+      "vid": "QqTTZtOD",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-11-30T19:24:21.697Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "words": "Accidental duplicate of PLUG-SKILL-18: the same proposal batch was run twice."
+    }
+  ]
+}

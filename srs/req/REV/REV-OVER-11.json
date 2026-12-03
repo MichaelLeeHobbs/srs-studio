@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-OVER-11",
+  "uid": "KPTVDPRZ",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "REV",
+      "sub": "OVER",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "DeWALURQ",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall list a decision whose title begins 'Out of scope:' among the out-of-scope entries of the Overview and the exported README, without its 'SRS: none' line.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29 (existing projects lose nothing); packages/core/src/overview/model.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "vbuZeqjm",
+      "basis": "DeWALURQ",
+      "at": "2026-12-03T01:04:38.362Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "The Overview shall list each Proposed or Accepted decision whose title begins 'Out of scope:', ignoring case, among the out-of-scope entries, without its 'SRS: none' line.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29 (existing projects lose nothing); packages/core/src/overview/model.ts; review of the overview batch"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "sub-area",
+  "id": "REV-REQ",
+  "uid": "69J831GK",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "VKIAjrpQ",
+      "basis": null,
+      "at": "2026-11-30T16:05:27.965Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-TCNDg81t",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Requests and delegations",
+        "description": "Toasts, the request drawer, the delegations view, standing delegations and replay."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #16"
+      }
+    }
+  ],
+  "rulings": []
+}

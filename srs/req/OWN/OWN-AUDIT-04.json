@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "OWN-AUDIT-04",
+  "uid": "2JNB67KM",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "OWN",
+      "sub": "AUDIT",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "mNyho9S7",
+      "basis": null,
+      "at": "2026-11-30T16:05:33.217Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-OOteyrir",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a ruling made under a delegation for an item outside its scope, judged against the item's placement history, and a ruling made after the delegation expired.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8 (delegation-scope, delegation-expired-use)"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "ZdfK0rQz",
+      "basis": "mNyho9S7",
+      "at": "2026-11-30T16:16:27.257Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-YjvgW97E",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a ruling made under a delegation for an item outside the delegation's scope, judged against the item's placement history.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8 (delegation-scope, delegation-expired-use)"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "X62Qma7i",
+      "basis": "ZdfK0rQz",
+      "at": "2026-11-30T19:22:50.878Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall report a ruling made under a delegation on an item outside the delegation's scope, judged by where the item was placed when it was created.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #8 (delegation-scope, delegation-expired-use); first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "IDS-ALLOC-05",
+  "uid": "P2EEDRCG",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "IDS",
+      "sub": "ALLOC",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "GxaIMkB2",
+      "basis": null,
+      "at": "2026-11-30T16:05:31.109Z",
+      "by": {
+        "role": "agent",
+        "session": "cli-NZDs8oLS",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let an entry in a proposal batch name itself with a local reference such as $p, and shall replace that reference in other entries' text with the allocated ID.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Surfaces\"; skills/srs/SKILL.md"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "8sWTqQQW",
+      "basis": "GxaIMkB2",
+      "at": "2026-11-30T19:22:44.273Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall let an entry in a proposal batch name itself with a local reference ($ followed by a name), replace that reference wherever it appears in the batch's content with the allocated ID, and refuse a batch that uses one reference twice.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Surfaces\"; skills/srs/SKILL.md; first review pass 2026-11-30"
+      }
+    }
+  ],
+  "rulings": []
+}
