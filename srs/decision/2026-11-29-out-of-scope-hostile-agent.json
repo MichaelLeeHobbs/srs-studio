@@ -45,6 +45,27 @@
         "quote": null,
         "note": "design comment on #1 \"Threat model\""
       }
+    },
+    {
+      "n": 3,
+      "vid": "jVZfRV1s",
+      "basis": "UKj9oWH6",
+      "at": "2026-12-03T00:59:14.907Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "No security boundary against a hostile agent with a shell",
+        "text": "srs-studio will not try to stop an agent that runs as the owner's operating-system user from forging a ruling by editing files directly. It is an audit boundary: its own surfaces never let an agent reach an owner decision, raw edits are flagged against a journal kept outside the repository, and web pages and other local users cannot use the local server."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Threat model\"; retitled after PR #29: the overview entry hostile-agent now states the out-of-scope line, and this decision stays as the record behind it"
+      }
     }
   ],
   "rulings": []

@@ -25,6 +25,33 @@
         "quote": null,
         "note": "issue #9 (init), design comment on #1 \"ID pattern\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "P9BTq1fT",
+      "basis": "Wl67mhPi",
+      "at": "2026-12-03T00:59:17.963Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Project setup",
+        "description": "Starting an srs-studio project in a repository and configuring it.",
+        "boundaries": [
+          {
+            "area": "CLI",
+            "text": "What a new project gets, the files init writes and the hints it prints, is PROJ. The command set, help, error fixes and exit codes are the CLI interface."
+          }
+        ]
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #9 (init), design comment on #1 \"ID pattern\"; area boundaries after PR #29"
+      }
     }
   ],
   "rulings": []

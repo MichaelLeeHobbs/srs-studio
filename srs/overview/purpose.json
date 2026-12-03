@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "overview",
+  "id": "purpose",
+  "uid": "ZTTPCHFS",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "eH2KVBHW",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "purpose",
+        "text": "srs-studio keeps a Software Requirements Specification as versioned JSON items in the repository, lets agents propose changes to it, and lets the owner review and rule on them in a local client."
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "moved from srs.config.json project.purpose (set in #21 after issue #22); PR #29"
+      }
+    }
+  ],
+  "rulings": []
+}

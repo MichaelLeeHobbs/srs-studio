@@ -62,6 +62,52 @@
         "quote": null,
         "note": "issue #7; issue #22"
       }
+    },
+    {
+      "n": 3,
+      "vid": "xQZ8JQJm",
+      "basis": "vp4XhRPp",
+      "at": "2026-12-03T00:59:12.325Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall export the SRS as markdown on request: a README with the project's name, purpose, scope, constraints, out-of-scope entries, an area index with each area's requirement counts, the area boundaries and a change log built from rulings with the owner's words, and one file per area and per interface.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #7; issue #22; PR #29 (overview kind)"
+      }
+    },
+    {
+      "n": 4,
+      "vid": "RqmTTp4v",
+      "basis": "xQZ8JQJm",
+      "at": "2026-12-03T00:59:37.508Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio shall export the SRS as markdown on request: a README with the project's name, purpose, scope, constraints, out-of-scope entries, an area index giving each area's requirement count and how many are accepted, the area boundaries and a change log built from rulings with the owner's words, and one file per area and per interface.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #7; issue #22; PR #29 (overview kind): packages/core/src/export/markdown.ts"
+      }
     }
   ],
   "rulings": []

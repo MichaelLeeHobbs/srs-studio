@@ -25,6 +25,37 @@
         "quote": null,
         "note": "design comment on #1 \"Threat model\" and \"Decisions, delegation and requests\"; issue #8"
       }
+    },
+    {
+      "n": 2,
+      "vid": "vTzjliRu",
+      "basis": "T2agV1FL",
+      "at": "2026-12-03T00:59:15.971Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Owner authority",
+        "description": "Agents propose; the owner decides. Delegation, accept requests and the journal that audits human rulings.",
+        "boundaries": [
+          {
+            "area": "SRV",
+            "text": "Who may rule, and through which surface, is OWN. Keeping web pages, other local users and agent shells off the local server is SRV."
+          },
+          {
+            "area": "REV",
+            "text": "The rule that only the owner rules, and the checks that hold an agent to it, are OWN. The screens where the owner rules are REV."
+          }
+        ]
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Threat model\" and \"Decisions, delegation and requests\"; issue #8; area boundaries after PR #29"
+      }
     }
   ],
   "rulings": []

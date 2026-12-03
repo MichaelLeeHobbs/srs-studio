@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-FILE-15",
+  "uid": "8FYG3BPD",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "area": "CHK",
+      "sub": "FILE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "6X1Ys9Bj",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "text": "srs-studio check shall report as an error an overview entry whose section is purpose or scope at a key other than its section's, or whose key is purpose or scope while its section is another.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "issue #28; PR #29: packages/core/src/kinds/overview/checks.ts (overview-key)"
+      }
+    }
+  ],
+  "rulings": []
+}

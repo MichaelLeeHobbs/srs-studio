@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "overview",
+  "id": "importer",
+  "uid": "ENDSDPRB",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "zKMuiPoF",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "out-of-scope",
+        "title": "An importer from a markdown SRS",
+        "text": "srs-studio will not ship an importer that reads a markdown SRS and writes items. An old SRS migrates once, by an agent proposing its rows with their existing IDs, and the owner rules on them in bulk in the review client. An importer would either write rulings no human made or duplicate the propose path."
+      },
+      "source": {
+        "decision": "2026-11-29-out-of-scope-importer",
+        "quote": null,
+        "note": "re-proposed as an overview entry after PR #29; epic #1 \"Decided, don't reopen\" (no importer)"
+      }
+    }
+  ],
+  "rulings": []
+}

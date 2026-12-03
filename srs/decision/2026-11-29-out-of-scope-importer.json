@@ -88,6 +88,27 @@
         "quote": null,
         "note": "epic #1 \"Out of scope\" and \"Decided, don't reopen\"; design comment \"Decisions taken\" 2; SRS: none marks an out-of-scope decision on purpose, so decision-uncited skips it"
       }
+    },
+    {
+      "n": 5,
+      "vid": "85ZHtKsS",
+      "basis": "bGMPihUB",
+      "at": "2026-12-03T00:59:15.470Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "No importer from the old markdown format",
+        "text": "srs-studio will not ship an importer that reads a markdown SRS and writes items. An old SRS migrates once, by an agent proposing its rows with their existing IDs, and the owner rules on them in bulk in the review client. An importer would either write rulings no human made or duplicate the propose path.\nSRS: none"
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "epic #1 \"Decided, don't reopen\" (no importer); retitled after PR #29: the overview entry importer now states the out-of-scope line, and this decision stays as the record behind it"
+      }
     }
   ],
   "rulings": []

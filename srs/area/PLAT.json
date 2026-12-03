@@ -25,6 +25,33 @@
         "quote": null,
         "note": "issue #2; issue #20"
       }
+    },
+    {
+      "n": 2,
+      "vid": "cRk8mF0X",
+      "basis": "QsnYjb4g",
+      "at": "2026-12-03T00:59:18.908Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Platform and distribution",
+        "description": "Where srs-studio runs, how it is packaged and released, and the CI template projects call.",
+        "boundaries": [
+          {
+            "area": "PLUG",
+            "text": "Which released srs-studio version the plugin starts is a release rule, PLAT. What the manifest and skills contain is PLUG."
+          }
+        ]
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #2; issue #20; area boundaries after PR #29"
+      }
     }
   ],
   "rulings": []

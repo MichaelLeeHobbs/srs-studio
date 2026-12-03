@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "overview",
+  "id": "committed-markdown",
+  "uid": "QK1VM0QX",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "zc53WYy1",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "out-of-scope",
+        "title": "Committed markdown",
+        "text": "srs-studio does not keep markdown, change logs, indexes or matrices in the repository. They are generated on demand from the items, so they can't conflict or go stale."
+      },
+      "source": {
+        "decision": "2026-11-29-out-of-scope-committed-markdown",
+        "quote": null,
+        "note": "re-proposed as an overview entry after PR #29; epic #1 \"Decided, don't reopen\""
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -25,6 +25,33 @@
         "quote": null,
         "note": "issue #7"
       }
+    },
+    {
+      "n": 2,
+      "vid": "FDS6wQgq",
+      "basis": "MgTTm2yY",
+      "at": "2026-12-03T00:59:16.932Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Markdown export",
+        "description": "Readable markdown generated from the items on demand, never committed.",
+        "boundaries": [
+          {
+            "area": "REV",
+            "text": "The README and the client's Overview render the same overview. How it reads in the exported files is EXP; how it reads on screen is REV."
+          }
+        ]
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #7; area boundaries after PR #29"
+      }
     }
   ],
   "rulings": []

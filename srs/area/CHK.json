@@ -25,6 +25,41 @@
         "quote": null,
         "note": "design comment on #1 \"Checks\"; issue #6"
       }
+    },
+    {
+      "n": 2,
+      "vid": "E7P6wffx",
+      "basis": "we06RrUS",
+      "at": "2026-12-03T00:59:16.452Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Checks",
+        "description": "The checks that judge an SRS: what each finds, how a run is scoped and what a finding carries.",
+        "boundaries": [
+          {
+            "area": "OWN",
+            "text": "Checks that flag rulings no surface could have made, against the journal, are stated in OWN with the journal. CHK holds the other checks and how a run is scoped and reported."
+          },
+          {
+            "area": "IDS",
+            "text": "Malformed or colliding IDs in the files are reported by CHK. Allocating IDs, renumbering after two branches collide and the merge-loss check are IDS."
+          },
+          {
+            "area": "DATA",
+            "text": "What an item must hold is DATA. Reporting an item that breaks it is CHK."
+          }
+        ]
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 \"Checks\"; issue #6; area boundaries after PR #29"
+      }
     }
   ],
   "rulings": []

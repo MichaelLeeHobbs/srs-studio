@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "overview",
+  "id": "local-only",
+  "uid": "K7AY51J0",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "klUzIdd4",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "constraint",
+        "title": "Runs on the owner's machine",
+        "text": "The review client is served by a local server that listens only on this machine, and refuses to start from an agent's shell."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "SRV-SEC-01 and SRV-SEC-02; design comment on #1 \"Local server\" and \"Human path\"; planning brainstorm 2026-11-29 \"Shape\" (a local server)"
+      }
+    }
+  ],
+  "rulings": []
+}

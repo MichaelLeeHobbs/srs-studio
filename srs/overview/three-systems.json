@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "overview",
+  "id": "three-systems",
+  "uid": "791S7PAX",
+  "formerly": [],
+  "placement": [],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "XlR25BDn",
+      "basis": null,
+      "at": "2026-12-03T00:58:41.151Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "section": "constraint",
+        "title": "Linux, macOS and Windows",
+        "text": "srs-studio runs on Linux, macOS and Windows."
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "PLAT-RUN-02; first review pass 2026-11-30 Q5 a (owner's answer); .github/workflows/ci.yml"
+      }
+    }
+  ],
+  "rulings": []
+}

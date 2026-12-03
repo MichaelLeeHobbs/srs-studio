@@ -25,6 +25,33 @@
         "quote": null,
         "note": "issue #11; design comment on #1 \"Local server\""
       }
+    },
+    {
+      "n": 2,
+      "vid": "ma3s1NAt",
+      "basis": "y161KayB",
+      "at": "2026-12-03T00:59:18.426Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/intelligent-robinson-8edb2b"
+      },
+      "content": {
+        "title": "Local server",
+        "description": "The server behind the review client: who can reach it and how it keeps the client current.",
+        "boundaries": [
+          {
+            "area": "REV",
+            "text": "What the local server serves and how it keeps the client current is SRV. What the owner sees and does with it is REV."
+          }
+        ]
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #11; design comment on #1 \"Local server\"; area boundaries after PR #29"
+      }
     }
   ],
   "rulings": []
