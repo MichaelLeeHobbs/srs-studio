@@ -36,14 +36,21 @@ function render(overview: Overview): string[] {
     lines.push(`  ${area.code}  ${area.title} (${what}): ${plural(area.requirements, 'requirement')}${counts === '' ? '' : ` (${counts})`}${status(area)}`);
   }
   if (overview.boundaries.length > 0) {
-    lines.push('', 'Area boundaries:', ...overview.boundaries.map((boundary) => `  ${boundary.area} / ${boundary.with}: ${boundary.text}`));
+    lines.push(
+      '',
+      'Area boundaries:',
+      ...overview.boundaries.map((boundary) => `  ${boundary.area} / ${boundary.with}: ${boundary.text}${status({ statusText: boundary.status })}`),
+    );
   }
   lines.push('', `Waiting for a ruling: ${plural(overview.waiting.length, 'item')}`);
   if (overview.rulings.length > 0) {
     lines.push('', `Newest rulings (${String(overview.rulings.length)} of ${String(overview.rulingsTotal)}):`);
     for (const ruling of overview.rulings) {
-      const moved = ruling.moved.map(({ status: ruled, items }) => `${ruled} ${items.map((item) => item.label).join(', ')}`).join('; ');
-      lines.push(`  ${ruling.at.slice(0, 10)} ${ruling.by}: ${moved}`);
+      const moved = ruling.moved
+        .map(({ status: ruled, items }) => `${ruled} ${items.map((item) => `${item.label}${item.n === null ? '' : ` v${String(item.n)}`}${item.inConflict ? ' (in conflict)' : ''}`).join(', ')}`)
+        .join('; ');
+      const words = ruling.words.trim() === '' ? '' : ` "${ruling.words}"`;
+      lines.push(`  ${ruling.at.slice(0, 10)} ${ruling.by}: ${moved}.${words}`);
     }
   }
   return lines;

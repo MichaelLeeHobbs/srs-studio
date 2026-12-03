@@ -1,3 +1,4 @@
+import { isLive } from '../checks/text.js';
 import { isModuleOn } from '../config/schema.js';
 import { currentVersion, kindRegistry, type ItemOf } from '../kinds/registry.js';
 import { actorText } from '../model/actor.js';
@@ -29,9 +30,30 @@ function entry<K extends Kind>(context: SnapshotContext, item: ItemOf<K>, title:
   return { kind: item.kind, id: item.id, title, text, status: status.status, statusText: statusText(status) };
 }
 
+// Rejected, deferred, withdrawn and superseded entries are not in force, so the front page leaves them out
+// (browsing still shows them).
+function inForce<K extends Kind>(context: SnapshotContext, item: ItemOf<K>): boolean {
+  return isLive(statusFor(context, item));
+}
+
+// Before the overview kind, the srs skill wrote out-of-scope lines as decisions titled "Out of scope: X"
+// that say "SRS: none"; existing projects keep them, so the front page lists them too.
+const OUT_OF_SCOPE_DECISION = /^\s*out of scope:\s*/i;
+const SRS_NONE_LINE = /^\s*SRS:\s*none\b.*$/gim;
+
+function outOfScopeDecisions(context: SnapshotContext): OverviewEntry[] {
+  return itemsOf(context, 'decision')
+    .filter((item) => inForce(context, item) && OUT_OF_SCOPE_DECISION.test(currentVersion(item).content.title))
+    .map((item) => {
+      const content = currentVersion(item).content;
+      return entry(context, item, content.title.replace(OUT_OF_SCOPE_DECISION, ''), content.text.replace(SRS_NONE_LINE, '').trim());
+    });
+}
+
 function overviewEntries(context: SnapshotContext) {
   const bySection = new Map<string, OverviewEntry[]>();
   for (const item of itemsOf(context, 'overview')) {
+    if (!inForce(context, item)) continue;
     const content = currentVersion(item).content;
     bySection.set(content.section, [...(bySection.get(content.section) ?? []), entry(context, item, content.title ?? null, content.text)]);
   }
@@ -41,7 +63,7 @@ function overviewEntries(context: SnapshotContext) {
     purpose: single('purpose'),
     scope: single('scope'),
     constraints: bySection.get('constraint') ?? [],
-    outOfScope: bySection.get('out-of-scope') ?? [],
+    outOfScope: [...(bySection.get('out-of-scope') ?? []), ...outOfScopeDecisions(context)],
   };
 }
 
@@ -102,6 +124,7 @@ function areas(context: SnapshotContext): OverviewArea[] {
 
 function boundaries(context: SnapshotContext): OverviewBoundary[] {
   return itemsOf(context, 'area')
+    .filter((item) => inForce(context, item))
     .flatMap((item) => {
       const status = statusFor(context, item).status;
       return (currentVersion(item).content.boundaries ?? []).map((boundary) => ({ area: item.id, with: boundary.area, text: boundary.text, status }));

@@ -48,7 +48,7 @@ describe.each([
     const proposed = ok(await cli(temp.dir, [...PROPOSE, '--text', 'The system shall export every requirement as markdown on request.']));
     expect(proposed).toMatch(/^Proposed REQ-01 {2}srs\/req\/REQ\/REQ-01\.json/m);
 
-    expect(init).toContain(`npx srs-studio propose --kind overview --id purpose --content`);
+    expect(init).toContain('npx srs-studio propose --file overview.json');
     const warned = await cli(temp.dir, ['check']);
     expect(warned.code).toBe(EXIT_OK);
     expect(warned.stdout).toMatch(/^-: overview-missing: The SRS states no purpose/m);

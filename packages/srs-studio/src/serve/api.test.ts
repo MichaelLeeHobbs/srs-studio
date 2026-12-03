@@ -10,6 +10,7 @@ import {
   itemViewSchema,
   jobStartedSchema,
   jobStateSchema,
+  overviewSchema,
   pathFor,
   requestDetailSchema,
   saveResponseSchema,
@@ -190,6 +191,14 @@ describe('serve API', () => {
     const response = await h.api('GET', `${API.findings}?scope=all`);
     expect(response.status).toBe(200);
     findingsResponseSchema.parse(response.json());
+  });
+
+  it('serves the overview in the http shape, with the newest rulings only', async () => {
+    const response = await h.api('GET', API.overview);
+    expect(response.status).toBe(200);
+    const overview = overviewSchema.parse(response.json());
+    expect(overview.rulings.length).toBeLessThanOrEqual(10);
+    expect(overview.waiting.length).toBeGreaterThan(0);
   });
 
   it('creates and revokes a standing delegation', async () => {

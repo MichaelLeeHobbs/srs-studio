@@ -269,11 +269,13 @@ function Rulings({ overview }: { readonly overview: Overview }) {
                 <span key={status} className="overview-moved">
                   {status}{' '}
                   {items.slice(0, SHOWN_MOVES).map((item, at) => (
-                    <span key={`${item.kind}-${item.id}`}>
+                    <span key={`${item.kind}-${item.id}-${String(item.n)}`}>
                       {at === 0 ? null : ', '}
                       <ItemLink kind={item.kind} id={item.id}>
                         {item.label}
                       </ItemLink>
+                      {item.n === null ? null : ` v${String(item.n)}`}
+                      {item.inConflict ? ' (in conflict)' : null}
                     </span>
                   ))}
                   {items.length > SHOWN_MOVES ? ` and ${String(items.length - SHOWN_MOVES)} more` : null}.{' '}

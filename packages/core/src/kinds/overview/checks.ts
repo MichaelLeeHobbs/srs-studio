@@ -1,4 +1,5 @@
 import { error, fix, targetOf } from '../../checks/finding.js';
+import { reviewContent } from '../../checks/text.js';
 import type { KindCheck } from '../types.js';
 import type { OverviewContent } from './index.js';
 import { SINGLE_SECTIONS } from './sections.js';
@@ -7,8 +8,7 @@ const overviewKey: KindCheck<OverviewContent> = {
   code: 'overview-key',
   run: (context) => {
     const { item } = context;
-    const section = context.project.statusOf(item).contract?.version.content.section ?? item.versions.at(-1)?.content.section;
-    if (section === undefined) return [];
+    const { section } = reviewContent(item, context.project);
     if (SINGLE_SECTIONS.has(section) && item.id !== section) {
       return [
         error(

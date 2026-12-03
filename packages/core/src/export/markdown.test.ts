@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { parseConfig, type SrsConfig } from '../config/schema.js';
-import { parseItem, type AnyItem } from '../kinds/registry.js';
+import { currentContent as currentContentOf, parseItem, type AnyItem } from '../kinds/registry.js';
 import { ITEM_STATUSES, type Kind, type RulingStatus } from '../model/names.js';
 import { buildOverview } from '../overview/model.js';
 import { overviewSchema } from '../overview/schema.js';
@@ -376,5 +376,34 @@ describe('buildOverview', () => {
   it('leaves user classes out while their module is off', () => {
     const off = parseConfig({ ...config, modules: { ...config.modules, userClasses: false } });
     expect(buildOverview({ config: off, items: fixture() }).userClasses).toBeNull();
+  });
+
+  it("leaves out what is not in force and falls back to the config's purpose when the purpose was rejected", () => {
+    const items = fixture().map((item) =>
+      item.kind === 'overview' && (item.id === 'purpose' || item.id === 'one-branch')
+        ? make({ kind: 'overview', id: item.id, versions: [{ content: currentContentOf(item), at: T(1) }], rulings: [{ n: 1, status: 'Rejected', at: T(2), words: 'no' }] })
+        : item,
+    );
+    const overview = buildOverview({ config, items });
+    expect(overview.purpose).toMatchObject({ id: null, text: 'Tidepool Library lends books and tools to its members.' });
+    expect(overview.constraints).toEqual([]);
+    const readme = filesOf(items).get('README.md') ?? '';
+    expect(readme).not.toContain('one branch on Harbour Street');
+    expect(readme).toContain('Tidepool Library lends books and tools to its members.');
+  });
+
+  it('lists an older "Out of scope:" decision under out of scope, without its SRS: none line', () => {
+    const items = [
+      ...fixture(),
+      make({
+        kind: 'decision',
+        id: '2026-11-03-no-ebooks',
+        versions: [{ content: { title: 'Out of scope: e-books', text: 'The library lends only things you can hold.\nSRS: none' }, at: T(3) }],
+        rulings: [{ n: 1, status: 'Accepted', at: T(3, 10), words: 'yes' }],
+      }),
+    ];
+    expect(buildOverview({ config, items }).outOfScope).toContainEqual(
+      expect.objectContaining({ kind: 'decision', id: '2026-11-03-no-ebooks', title: 'e-books', text: 'The library lends only things you can hold.' }),
+    );
   });
 });

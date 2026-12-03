@@ -97,7 +97,8 @@ interface AreaFile {
   readonly subs: ReadonlyMap<string | null, readonly ItemOf<'requirement'>[]>;
 }
 
-function areaFiles(context: Context): AreaFile[] {
+// One file per area the overview lists, so the README's area table and the files always match.
+function areaFiles(context: Context, overview: Overview): AreaFile[] {
   const requirements = new Map<string, Map<string | null, ItemOf<'requirement'>[]>>();
   const ensure = (area: string) => {
     const existing = requirements.get(area);
@@ -106,8 +107,7 @@ function areaFiles(context: Context): AreaFile[] {
     requirements.set(area, created);
     return created;
   };
-  for (const item of itemsOf(context, 'area')) ensure(item.id);
-  for (const item of itemsOf(context, 'interface')) ensure(item.id);
+  for (const area of overview.areas) ensure(area.code);
   for (const place of subAreaItems(context).keys()) {
     const [area = '', sub = ''] = place.split('-');
     const subs = ensure(area);
@@ -119,21 +119,19 @@ function areaFiles(context: Context): AreaFile[] {
     subs.set(sub, [...(subs.get(sub) ?? []), item]);
   }
 
-  return [...requirements.keys()].sort(byCodepoint).map((code): AreaFile => {
-    const iface = find(context, 'interface', code);
-    const area = find(context, 'area', code);
-    const content = iface === undefined ? (area === undefined ? undefined : currentVersion(area).content) : currentVersion(iface).content;
+  return overview.areas.map((summary): AreaFile => {
+    const { code } = summary;
     const subs = requirements.get(code) ?? new Map<string | null, ItemOf<'requirement'>[]>();
     const sorted = new Map(
       [...subs.entries()].sort(([a], [b]) => (a === null ? -1 : b === null ? 1 : byCodepoint(a, b))),
     );
     return {
       code,
-      path: iface === undefined ? `${fileBase(code)}.md` : `interfaces/${fileBase(code)}.md`,
-      title: content?.title ?? code,
-      description: content?.description ?? null,
-      item: iface ?? area,
-      version: iface === undefined ? null : currentVersion(iface).content.version,
+      path: summary.kind === 'interface' ? `interfaces/${fileBase(code)}.md` : `${fileBase(code)}.md`,
+      title: summary.title,
+      description: summary.description,
+      item: find(context, 'interface', code) ?? find(context, 'area', code),
+      version: summary.version,
       subs: sorted,
     };
   });
@@ -523,11 +521,12 @@ function toFile(path: string, lines: readonly string[]): MarkdownFile {
 // The same snapshot always gives the same files, sorted by path, LF line endings, each ending in a newline.
 export function exportMarkdown(snapshot: MarkdownSnapshot): MarkdownFile[] {
   const context = buildContext(snapshot);
-  const areas = areaFiles(context);
+  const overview = overviewOf(context);
+  const areas = areaFiles(context, overview);
   const subItems = subAreaItems(context);
   const modules = moduleFiles(context);
   const files = [
-    toFile('README.md', readme(context, overviewOf(context), areas, modules)),
+    toFile('README.md', readme(context, overview, areas, modules)),
     ...areas.map((file) => toFile(file.path, renderArea(context, file, subItems))),
     ...modules.map((file) => toFile(file.path, file.lines)),
   ];

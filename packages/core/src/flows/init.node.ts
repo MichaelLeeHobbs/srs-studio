@@ -53,7 +53,8 @@ export async function initProject(root: string, env: Pick<OpEnv, 'random'>): Pro
     written,
     next: {
       serve: 'npx srs-studio serve',
-      purpose: `npx srs-studio propose --kind overview --id purpose --content '{"section":"purpose","text":"..."}'`,
+      // A batch file, not --content: shells on Windows mangle quoted JSON passed as an argument.
+      purpose: 'npx srs-studio propose --file overview.json',
       propose: `npx srs-studio propose --area ${config.defaultArea} --priority ${config.priorities[1] ?? config.priorities[0] ?? 'P2'} --verify ${config.verify[0] ?? 'Test'} --text "The system shall ..."`,
     },
   };

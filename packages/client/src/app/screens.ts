@@ -1,6 +1,7 @@
 import { delegationsScreen } from '../features/delegations/index.js';
 import { requestsScreen } from '../features/requests/index.js';
 import { accessScreen } from '../screens/access/index.js';
+import { FILTER_PARAMS } from '../screens/browse/filters.js';
 import { browseScreen } from '../screens/browse/index.js';
 import { overviewScreen } from '../screens/overview/index.js';
 import { queueScreen } from '../screens/queue/index.js';
@@ -19,9 +20,11 @@ export function visibleScreens(context: ScreenContext): Screen[] {
 }
 
 // An address naming a hidden or unknown screen shows the overview instead.
-// An address that selects an item but names no screen predates the overview: it opens in browsing, where
-// the detail pane is.
+// Browsing was the default screen before the overview and never wrote `view`, so an older address that
+// selects an item or sets a browse filter still opens in browsing.
+const BROWSE_ONLY_PARAMS: readonly string[] = [PARAM.item, ...FILTER_PARAMS];
+
 export function screenFor(params: URLSearchParams, context: ScreenContext): Screen {
-  const view = params.get(PARAM.view) ?? (params.has(PARAM.item) ? browseScreen.id : null);
+  const view = params.get(PARAM.view) ?? (BROWSE_ONLY_PARAMS.some((name) => params.has(name)) ? browseScreen.id : null);
   return visibleScreens(context).find((screen) => screen.id === view) ?? DEFAULT_SCREEN;
 }

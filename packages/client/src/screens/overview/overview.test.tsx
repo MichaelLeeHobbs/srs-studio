@@ -144,8 +144,8 @@ describe('overview screen', () => {
     expect(within(page).getByText(/No scope stated yet/)).toBeInTheDocument();
   });
 
-  it('opens an old item address with no screen named in browsing, where the detail pane is', async () => {
-    history.replaceState(null, '', '/?item=RENT-01');
+  it.each(['/?item=RENT-01', '/?area=RENT&q=dock'])('opens an older address with no screen named (%s) in browsing', async (address) => {
+    history.replaceState(null, '', address);
     render(<App store={storeWith(serve())} />);
     expect(await screen.findByRole('grid', { name: 'Items' })).toBeInTheDocument();
   });
