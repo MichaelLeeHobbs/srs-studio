@@ -90,6 +90,7 @@ describe('kind registry', () => {
       'sub-area',
       'decision',
       'interface',
+      'overview',
       'delegation',
       'verdict',
       'request',

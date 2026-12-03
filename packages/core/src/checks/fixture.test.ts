@@ -82,6 +82,8 @@ const EXPECTED: readonly (readonly [string, string])[] = [
   ['pack-unpinned', 'srs/req/PAY/PAY-CARD-08.json'],
   ['applicability-reason', 'srs/req/NOTE/NOTE-MAIL-09.json'],
   ['module-off', 'srs/setting/site.default-locale.json'],
+  ['overview-key', 'srs/overview/why-we-exist.json'],
+  ['boundary-target', 'srs/area/NOTE.json'],
 ];
 
 describe('fixture project', () => {
@@ -139,8 +141,27 @@ describe('checks that a committed fixture cannot hold', () => {
   });
 
   it('no-requirements warns on a project with none and stays silent once one exists', () => {
-    expect(check([])).toEqual([expect.objectContaining({ code: 'no-requirements', severity: 'warning', file: null, id: null })]);
+    expect(check([]).filter((finding) => finding.code === 'no-requirements')).toEqual([
+      expect.objectContaining({ code: 'no-requirements', severity: 'warning', file: null, id: null }),
+    ]);
     expect(check(cleanFiles).filter((finding) => finding.code === 'no-requirements')).toEqual([]);
+  });
+
+  it('overview-missing warns once each for a missing purpose and scope, with propose as the fix', () => {
+    expect(check([]).filter((finding) => finding.code === 'overview-missing')).toEqual([
+      expect.objectContaining({ severity: 'warning', file: null, message: expect.stringContaining('purpose') as unknown, fix: { verb: 'propose', args: [] } }),
+      expect.objectContaining({ severity: 'warning', file: null, message: expect.stringContaining('scope') as unknown, fix: { verb: 'propose', args: [] } }),
+    ]);
+    expect(check(cleanFiles).filter((finding) => finding.code === 'overview-missing')).toEqual([]);
+  });
+
+  it('overview-missing still warns when the only purpose was rejected', () => {
+    const files = edited(cleanFiles, 'srs/overview/purpose.json', (value) => {
+      for (const ruling of value.rulings as { status: string }[]) ruling.status = 'Rejected';
+    });
+    expect(check(files).filter((finding) => finding.code === 'overview-missing').map((finding) => finding.message)).toEqual([
+      expect.stringContaining('no purpose'),
+    ]);
   });
 });
 

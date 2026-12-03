@@ -332,6 +332,28 @@ const noRequirements: ProjectCheck = {
       : [warning('no-requirements', PROJECT_TARGET, 'The SRS holds no requirements yet.', fix('propose'))],
 };
 
+// Proposed counts: the agent did its part, and the queue already asks the owner for a ruling.
+const OVERVIEW_PRESENT: ReadonlySet<string> = new Set(['Proposed', 'Accepted']);
+
+const overviewMissing: ProjectCheck = {
+  code: 'overview-missing',
+  run: (context) =>
+    (['purpose', 'scope'] as const).flatMap((section) => {
+      const entry = context.project.lookup('overview', section);
+      if (entry !== undefined && OVERVIEW_PRESENT.has(context.project.statusOf(entry.item).status)) return [];
+      return [
+        warning(
+          'overview-missing',
+          PROJECT_TARGET,
+          section === 'purpose'
+            ? 'The SRS states no purpose, so its Overview and README cannot say what the product is for: propose overview entry "purpose" (section purpose) in a sentence or two.'
+            : 'The SRS states no scope, so readers cannot tell what it covers: propose overview entry "scope" (section scope) saying what is in and where it stops.',
+          fix('propose'),
+        ),
+      ];
+    }),
+};
+
 export const projectChecks: readonly ProjectCheck[] = [
   format,
   idFilename,
@@ -347,4 +369,5 @@ export const projectChecks: readonly ProjectCheck[] = [
   packUnpinned,
   moduleOff,
   noRequirements,
+  overviewMissing,
 ];

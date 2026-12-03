@@ -1,5 +1,6 @@
 import { erasedKindDef } from '../kinds/registry.js';
 import { OWN_OP } from '../model/names.js';
+import { byCodepoint } from '../shared/text.js';
 import type { CheckEntry, Finding } from '../kinds/types.js';
 import { authorityChecks } from './authority.js';
 import { loadProject, type CheckInput } from './project.js';
@@ -27,17 +28,12 @@ export interface CheckResult {
 
 const SEVERITY_ORDER = { error: 0, warning: 1 } as const;
 
-function compareText(a: string, b: string): number {
-  return a < b ? -1 : a > b ? 1 : 0;
-}
-
-// Code-point order, not localeCompare, so the output is the same on every machine.
 function compareFindings(a: Finding, b: Finding): number {
   return (
-    compareText(a.file ?? '', b.file ?? '') ||
+    byCodepoint(a.file ?? '', b.file ?? '') ||
     SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] ||
-    compareText(a.code, b.code) ||
-    compareText(a.message, b.message)
+    byCodepoint(a.code, b.code) ||
+    byCodepoint(a.message, b.message)
   );
 }
 

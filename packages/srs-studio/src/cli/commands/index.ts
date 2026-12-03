@@ -8,6 +8,7 @@ import { command as init } from './init.js';
 import { command as mcp } from './mcp.js';
 import { command as mergeItems } from './merge-items.js';
 import { command as move } from './move.js';
+import { command as overview } from './overview.js';
 import { command as propose } from './propose.js';
 import { command as renumber } from './renumber.js';
 import { command as repair } from './repair.js';
@@ -27,6 +28,7 @@ export const commands: readonly CliCommand[] = [
   revert,
   withdraw,
   show,
+  overview,
   describe,
   check,
   fmt,

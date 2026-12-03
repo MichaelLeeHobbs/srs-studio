@@ -17,7 +17,13 @@
         "session": "s-fixture1"
       },
       "content": {
-        "title": "Payments"
+        "title": "Payments",
+        "boundaries": [
+          {
+            "area": "ACCT",
+            "text": "Payments owns a member's saved cards and receipts; Accounts owns the profile those receipts are addressed to."
+          }
+        ]
       },
       "source": {
         "decision": null,

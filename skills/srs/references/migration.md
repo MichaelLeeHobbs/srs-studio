@@ -12,7 +12,8 @@ and your notes tell them what the old status was.
 2. `describe`. The old format's IDs (`AREA-SUB-NN`) match the default ID pattern, and its priorities
    (`P1`-`P3`) and Verify methods match the defaults. If the old README changed any of these, show the
    owner the config change needed and make it only on their yes.
-3. Read the old README in full: Conventions, Out of scope, User classes, Areas and the change log.
+3. Read the old README in full: Purpose, Scope, Constraints, Out of scope, User classes, Conventions,
+   Areas, area boundaries and the change log.
 
 ## What goes where
 
@@ -24,7 +25,10 @@ and your notes tell them what the old status was.
 | Row's old status and its change-log line | appended to `source.note`: `was Accepted 2026-11-24: "Five attempts, not three."` |
 | `Superseded by AUTH-USR-03` | the old row as above, and `content.supersedes: ["AUTH-USR-02"]` on AUTH-USR-03 |
 | Interface file | an `interface` item with the version from its header; its rows as requirements in its area |
-| Out of scope line | a `decision` item: title "Out of scope: <capability>", the line and its reason, and `SRS: none` |
+| Purpose and Scope sections | `overview` items at keys `purpose` and `scope` (section `purpose`, `scope`), the text as written |
+| Constraint line | an `overview` item, section `constraint`, a short `title` and the line |
+| Out of scope line | an `overview` item, section `out-of-scope`, a short `title`, the line and its reason |
+| Area boundary ("X owns this, not Y") | `boundaries` on the owning area's item: `{"area": "<other code>", "text": "..."}` |
 | User classes table | `user-class` items if the owner turns that module on; otherwise list them for the owner |
 | Decision record cited by a row | the record stays where it is; cite it in `source.note` |
 | `trace.md` | not migrated: verdicts need an accepted version, so re-verify with srs-verify after the owner rules |
@@ -35,7 +39,7 @@ are never handed out again, and the owner may want the history.
 
 ## Doing it
 
-1. Propose the areas and sub-areas first, in one batch.
+1. Propose the overview items and the areas and sub-areas first, in one batch.
 2. Propose the requirements area by area with `keepId: true` (the CLI form is
    `srs-studio propose --file <batch.json> --keep-id`). Copy the text exactly; don't fix wording
    during migration, or the owner can't tell migration from change. Note wording problems for later.

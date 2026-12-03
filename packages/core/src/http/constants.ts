@@ -42,5 +42,6 @@ export const API = {
   revokeDelegation: (id: string) => `/api/delegations/${encodeURIComponent(id)}/revoke`,
   replay: '/api/replay',
   findings: '/api/findings',
+  overview: '/api/overview',
   boot: '/app/boot.json',
 } as const;

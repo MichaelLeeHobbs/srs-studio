@@ -1,8 +1,8 @@
+import { formatFix } from '@srs-studio/core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { EXIT_FAILED, EXIT_OK, EXIT_USAGE } from './command.js';
 import { commands } from './commands/index.js';
-import { formatFix } from './output.js';
 import { cli, tempDir } from './test-support.js';
 
 let temp: Awaited<ReturnType<typeof tempDir>>;

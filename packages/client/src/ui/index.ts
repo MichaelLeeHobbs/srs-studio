@@ -8,6 +8,7 @@ export { IdLink, type IdLinkProps } from './IdLink.js';
 export { ITEM_COLUMNS, ItemList, rowText, summaryKey, type ItemListProps } from './ItemList.js';
 export { Kbd, KeyMapProvider, useKeyBindings, type KeyBinding } from './KeyMap.js';
 export { Modal, type ModalProps } from './Modal.js';
+export { NavLink, type NavLinkProps } from './NavLink.js';
 export { EmptyState, ErrorState, LoadingState } from './States.js';
 export { STATUS_GLYPH, StatusBadge } from './StatusBadge.js';
 export { ToastProvider, useToast, type ToastApi, type ToastInput } from './Toast.js';

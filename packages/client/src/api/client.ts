@@ -12,6 +12,7 @@ import {
   itemViewSchema,
   jobStartedSchema,
   jobStateSchema,
+  overviewSchema,
   replayPreviewSchema,
   requestDetailSchema,
   requestsResponseSchema,
@@ -190,6 +191,10 @@ export class ApiClient {
 
   replayConfirm(input: ReplayConfirmRequest) {
     return this.json('POST', API.replay, rulingsResponseSchema, input);
+  }
+
+  overview(signal?: AbortSignal) {
+    return this.json('GET', API.overview, overviewSchema, undefined, signal);
   }
 
   findings(scope: 'all' | 'branch' = 'all', signal?: AbortSignal) {

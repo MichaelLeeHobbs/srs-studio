@@ -12,6 +12,7 @@ import type { GrantContent } from './grant/index.js';
 import type { GroupContent } from './group/index.js';
 import type { InterfaceContent } from './interface/index.js';
 import type { LimitContent } from './limit/index.js';
+import type { OverviewContent } from './overview/index.js';
 import type { PermissionContent } from './permission/index.js';
 import type { RequestContent } from './request/index.js';
 import type { RequirementContent } from './requirement/index.js';
@@ -66,6 +67,7 @@ export interface ContentByKind {
   'sub-area': SubAreaContent;
   decision: DecisionContent;
   interface: InterfaceContent;
+  overview: OverviewContent;
   delegation: DelegationContent;
   verdict: VerdictContent;
   request: RequestContent;

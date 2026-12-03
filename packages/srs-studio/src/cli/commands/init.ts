@@ -28,10 +28,12 @@ and .gitignore entries, then prints how to review and how to propose a first req
       `Started an srs-studio project in ${result.root} (project ${result.projectUid}).`,
       `Wrote: ${result.written.join(', ')}`,
       `ID pattern: ${idPattern} (change it in srs.config.json before the first requirement)`,
-      'Name the product: set project.name and project.purpose in srs.config.json; the export uses both.',
+      'Name the product: set project.name in srs.config.json.',
       '',
       'Review in the local client:',
       `  ${result.next.serve}`,
+      'State what it is for (the Overview screen and the exported README open with it), then its scope the same way:',
+      `  ${result.next.purpose}`,
       'Propose a first requirement:',
       `  ${result.next.propose}`,
     ]);

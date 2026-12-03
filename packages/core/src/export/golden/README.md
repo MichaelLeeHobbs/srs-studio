@@ -4,15 +4,23 @@
 
 ## Purpose
 
-Tidepool Library lends books and tools to its members.
+Tidepool Library lends books, tools and seeds to the members of its co-op.
 
 This SRS is the contract agents and people build toward: an accepted requirement is the definition of done for the work that meets it. It is allowed to change, and the owner decides what gets in. This copy was generated from the items in `srs/`, which stay the source of truth.
 
 ## Scope
 
-- Catalog API (CAT, interface 1.2.0): Search other branches build against.
-- Loans (LOAN): Borrowing, renewing and returning items.
-- Members (MEMB)
+Lending at the front desk and on the web, for card holders.
+
+Status: Proposed.
+
+## Constraints
+
+- **One branch**: Every item belongs to the one branch on Harbour Street.
+
+## Out of scope
+
+- **Fines**: The library charges no fines.
 
 ## User classes
 
@@ -30,14 +38,22 @@ This SRS is the contract agents and people build toward: an accepted requirement
 
 | Area | File | What it covers | Requirements |
 |---|---|---|---|
-| Loans | [loan.md](loan.md) | Borrowing, renewing and returning items. | 5 |
-| Members | [memb.md](memb.md) |  | 1 |
+| Loans | [loan.md](loan.md) | Borrowing, renewing and returning items. | 5 (2 accepted) |
+| Members | [memb.md](memb.md) |  | 1 (0 accepted) |
 
 Interfaces:
 
 | Interface | File | Version | Requirements |
 |---|---|---|---|
-| Catalog API | [interfaces/cat.md](interfaces/cat.md) | 1.2.0 | 1 |
+| Catalog API | [interfaces/cat.md](interfaces/cat.md) | 1.2.0 | 1 (1 accepted) |
+
+## Area boundaries
+
+Where two areas could claim the same behaviour, which one owns it.
+
+| Area | Neighbour | Boundary | Status |
+|---|---|---|---|
+| Loans (LOAN) | Members (MEMB) | Loans decides whether a patron may borrow; Members decides who holds a card. | Accepted |
 
 ## Modules
 
@@ -65,4 +81,4 @@ Newest first. One line per decision: the date, who ruled, what moved, and the ow
 - 2026-11-03, owner: Accepted LOAN-RNW-01 v1, LOAN-RNW-02 v1. "accept all three renewal rows"
 - 2026-11-02, owner: Accepted decision 2026-11-02-renewal-limit v1. "agreed"
 - 2026-11-01, owner: Accepted role member v1, permission loan.renew v1, grant role.member--loan.renew v1, user class patron v1. "yes"
-- 2026-11-01, owner: Accepted area LOAN v1, sub-area LOAN-RNW v1, interface CAT v1. "yes"
+- 2026-11-01, owner: Accepted area LOAN v1, sub-area LOAN-RNW v1, interface CAT v1, overview entry fines v1, overview entry one-branch v1, overview entry purpose v1. "yes"

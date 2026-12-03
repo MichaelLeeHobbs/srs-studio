@@ -104,6 +104,9 @@ function onlyParam(value: string | null): ReadonlySet<string> | undefined {
 
 const SEGMENT = '([^/]+)';
 
+// The Overview screen lists this many of the newest rulings; the full list is the export's change log.
+const OVERVIEW_RULINGS = 10;
+
 const routes: readonly Route[] = [
   {
     method: 'GET',
@@ -305,6 +308,13 @@ const routes: readonly Route[] = [
       const ruled = await ctx.write(() => ctx.channel.call('replay_confirm', input));
       await ctx.rescan();
       sendJson(call.response, 200, { ruled });
+    },
+  },
+  {
+    method: 'GET',
+    pattern: /^\/api\/overview$/,
+    handle: async (ctx, { response }) => {
+      sendJson(response, 200, await ctx.channel.call('overview', { rulings: OVERVIEW_RULINGS }));
     },
   },
   {

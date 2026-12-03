@@ -48,9 +48,21 @@ describe.each([
     const proposed = ok(await cli(temp.dir, [...PROPOSE, '--text', 'The system shall export every requirement as markdown on request.']));
     expect(proposed).toMatch(/^Proposed REQ-01 {2}srs\/req\/REQ\/REQ-01\.json/m);
 
+    expect(init).toContain(`npx srs-studio propose --kind overview --id purpose --content`);
+    const warned = await cli(temp.dir, ['check']);
+    expect(warned.code).toBe(EXIT_OK);
+    expect(warned.stdout).toMatch(/^-: overview-missing: The SRS states no purpose/m);
+    expect(warned.stdout).toMatch(/^-: overview-missing: The SRS states no scope/m);
+    for (const section of ['purpose', 'scope']) {
+      ok(await cli(temp.dir, ['propose', '--kind', 'overview', '--id', section, '--content', JSON.stringify({ section, text: `The ${section} of a markdown exporter.` })]));
+    }
+
     const checked = ok(await cli(temp.dir, ['check']));
     expect(checked).toContain('No findings.');
-    expect(checked).toContain('Nothing accepted yet on 2 of 2 checked items, so checks that judge accepted wording');
+    expect(checked).toContain('Nothing accepted yet on 4 of 4 checked items, so checks that judge accepted wording');
+    const overview = ok(await cli(temp.dir, ['overview']));
+    expect(overview).toContain('Purpose: The purpose of a markdown exporter. [Proposed]');
+    expect(overview).toContain('Waiting for a ruling: 4 items');
     expect(ok(await cli(temp.dir, ['export', 'md']))).toMatch(/Wrote \d+ markdown file\(s\)/);
     expect(existsSync(join(temp.dir, '.srs-studio', 'markdown'))).toBe(true);
 
@@ -219,7 +231,7 @@ describe('check on the fixture project', () => {
   it('is clean on the clean fixture once its owner rulings are on a remote, and exits 0', async () => {
     await copyFixture(temp.dir);
     publish(temp.dir);
-    expect(ok(await cli(temp.dir, ['check']))).toMatch(/^Nothing accepted yet on 3 of 47 checked items, [^\n]*\nNo findings\.\n$/);
+    expect(ok(await cli(temp.dir, ['check']))).toMatch(/^Nothing accepted yet on 3 of 51 checked items, [^\n]*\nNo findings\.\n$/);
   });
 
   it('flags hand-written owner rulings that no journal or remote holds, and exits 1', async () => {

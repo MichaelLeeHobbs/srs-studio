@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { parseConfig, type SrsConfig } from '../config/schema.js';
 import { parseItem, type AnyItem } from '../kinds/registry.js';
-import type { Kind, RulingStatus } from '../model/names.js';
+import { ITEM_STATUSES, type Kind, type RulingStatus } from '../model/names.js';
+import { buildOverview } from '../overview/model.js';
+import { overviewSchema } from '../overview/schema.js';
 import { exportMarkdown } from './markdown.js';
 
 // An invented lending library. Every name here is made up.
@@ -107,7 +109,25 @@ function requirement(text: string, extra: Record<string, unknown> = {}) {
 function fixture(): AnyItem[] {
   serial = 0;
   return [
-    make({ kind: 'area', id: 'LOAN', versions: [{ content: { title: 'Loans', description: 'Borrowing, renewing and returning items.' }, at: T(1) }], rulings: [{ n: 1, status: 'Accepted', at: T(1, 10), words: 'yes' }] }),
+    make({
+      kind: 'area',
+      id: 'LOAN',
+      versions: [
+        {
+          content: {
+            title: 'Loans',
+            description: 'Borrowing, renewing and returning items.',
+            boundaries: [{ area: 'MEMB', text: 'Loans decides whether a patron may borrow; Members decides who holds a card.' }],
+          },
+          at: T(1),
+        },
+      ],
+      rulings: [{ n: 1, status: 'Accepted', at: T(1, 10), words: 'yes' }],
+    }),
+    make({ kind: 'overview', id: 'purpose', versions: [{ content: { section: 'purpose', text: 'Tidepool Library lends books, tools and seeds to the members of its co-op.' }, at: T(1) }], rulings: [{ n: 1, status: 'Accepted', at: T(1, 10), words: 'yes' }] }),
+    make({ kind: 'overview', id: 'scope', versions: [{ content: { section: 'scope', text: 'Lending at the front desk and on the web, for card holders.' }, at: T(1) }] }),
+    make({ kind: 'overview', id: 'one-branch', versions: [{ content: { section: 'constraint', title: 'One branch', text: 'Every item belongs to the one branch on Harbour Street.' }, at: T(1) }], rulings: [{ n: 1, status: 'Accepted', at: T(1, 10), words: 'yes' }] }),
+    make({ kind: 'overview', id: 'fines', versions: [{ content: { section: 'out-of-scope', title: 'Fines', text: 'The library charges no fines.' }, at: T(1) }], rulings: [{ n: 1, status: 'Accepted', at: T(1, 10), words: 'yes' }] }),
     make({ kind: 'area', id: 'MEMB', versions: [{ content: { title: 'Members' }, at: T(1) }] }),
     make({ kind: 'sub-area', id: 'LOAN-RNW', place: { area: 'LOAN', sub: 'RNW' }, versions: [{ content: { title: 'Renewals' }, at: T(1) }], rulings: [{ n: 1, status: 'Accepted', at: T(1, 10), words: 'yes' }] }),
     make({ kind: 'sub-area', id: 'LOAN-RET', place: { area: 'LOAN', sub: 'RET' }, versions: [{ content: { title: 'Returns', description: 'Drop boxes and the front desk.' }, at: T(1) }] }),
@@ -297,6 +317,64 @@ describe('exportMarkdown', () => {
   it('writes a README that says so when the project is empty', () => {
     const readme = filesOf([]).get('README.md') ?? '';
     expect(readme).toContain('No areas yet.');
+    expect(readme).toContain('No scope stated yet.');
     expect(readme).toContain('- No decisions yet.');
+  });
+
+  it("takes the README's purpose from the purpose item, not srs.config.json", () => {
+    const readme = filesOf(fixture()).get('README.md') ?? '';
+    expect(readme).toContain('Tidepool Library lends books, tools and seeds to the members of its co-op.');
+    expect(readme).not.toContain('Tidepool Library lends books and tools to its members.');
+  });
+
+  it("falls back to srs.config.json's purpose while no purpose item exists", () => {
+    const readme = filesOf(fixture().filter((item) => !(item.kind === 'overview' && item.id === 'purpose'))).get('README.md') ?? '';
+    expect(readme).toContain('Tidepool Library lends books and tools to its members.');
+  });
+
+  it('lists constraints, out of scope and area boundaries, marking what is not accepted yet', () => {
+    const readme = filesOf(fixture()).get('README.md') ?? '';
+    expect(readme).toContain('- **One branch**: Every item belongs to the one branch on Harbour Street.');
+    expect(readme).toContain('- **Fines**: The library charges no fines.');
+    expect(readme).toContain('Status: Proposed.');
+    expect(readme).toContain('| Loans (LOAN) | Members (MEMB) | Loans decides whether a patron may borrow; Members decides who holds a card. | Accepted |');
+  });
+});
+
+// The client's Overview screen renders this same model, so what the README says and the screen shows agree.
+describe('buildOverview', () => {
+  it('builds a model the HTTP schema accepts, the shape the client parses', () => {
+    expect(() => overviewSchema.parse(buildOverview({ config, items: fixture() }))).not.toThrow();
+  });
+
+  it('counts each area by status and by priority, in the configured priority order', () => {
+    const loan = buildOverview({ config, items: fixture() }).areas.find((area) => area.code === 'LOAN');
+    expect(loan).toMatchObject({ kind: 'area', title: 'Loans', requirements: 5, status: 'Accepted' });
+    expect(loan?.byStatus.reduce((total, entry) => total + entry.count, 0)).toBe(5);
+    const ranks = (loan?.byStatus ?? []).map((entry) => ITEM_STATUSES.indexOf(entry.status));
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  });
+
+  it('reads purpose and scope only from the items at their own keys', () => {
+    const items = [
+      ...fixture(),
+      make({ kind: 'overview', id: 'rival', versions: [{ content: { section: 'purpose', text: 'A rival purpose.' }, at: T(2) }] }),
+    ];
+    const overview = buildOverview({ config, items });
+    expect(overview.purpose?.id).toBe('purpose');
+    expect(overview.constraints.map((entry) => entry.id)).toEqual(['one-branch']);
+  });
+
+  it('lists items with a version waiting and keeps only the newest rulings when asked', () => {
+    const overview = buildOverview({ config, items: fixture() }, { rulings: 2 });
+    expect(overview.waiting).toEqual(expect.arrayContaining([{ kind: 'overview', id: 'scope' }]));
+    expect(overview.rulings).toHaveLength(2);
+    expect(overview.rulingsTotal).toBeGreaterThan(2);
+    expect(overview.rulings[0]?.words).toBe('you can accept all of CAT-SRCH');
+  });
+
+  it('leaves user classes out while their module is off', () => {
+    const off = parseConfig({ ...config, modules: { ...config.modules, userClasses: false } });
+    expect(buildOverview({ config: off, items: fixture() }).userClasses).toBeNull();
   });
 });

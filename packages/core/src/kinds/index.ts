@@ -6,6 +6,7 @@ export * from './grant/index.js';
 export * from './group/index.js';
 export * from './interface/index.js';
 export * from './limit/index.js';
+export * from './overview/index.js';
 export * from './paths.js';
 export * from './permission/index.js';
 export * from './registry.js';

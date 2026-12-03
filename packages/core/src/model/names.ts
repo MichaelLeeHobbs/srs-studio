@@ -4,6 +4,7 @@ export const KIND_NAMES = [
   'sub-area',
   'decision',
   'interface',
+  'overview',
   'delegation',
   'verdict',
   'request',

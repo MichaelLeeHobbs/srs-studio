@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
 import { App } from '../../app/App.js';
-import { fakeServer, snapshotOf, storeWith, summary, type FakeServer } from '../../test-support.js';
+import { emptyOverview, fakeServer, snapshotOf, storeWith, summary, type FakeServer } from '../../test-support.js';
 import { buildMatrix, thingOf, type Finding } from './model.js';
 
 const AGENT = { role: 'agent', name: 'claude', session: 's-7f2c' } as const;
@@ -206,8 +206,10 @@ describe('access matrix screen', () => {
 
   it('is hidden, with no tab, when the access module is off', async () => {
     history.replaceState(null, '', '/?view=access');
-    render(<App store={storeWith(serve(false))} />);
-    expect(await screen.findByRole('grid', { name: 'Items' })).toBeInTheDocument();
+    const server = serve(false);
+    server.respond('/api/overview', emptyOverview());
+    render(<App store={storeWith(server)} />);
+    expect(await screen.findByRole('article', { name: /Software Requirements Specification/ })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Who can do what' })).toBeNull();
     expect(screen.queryByRole('grid', { name: /who can do what/i })).toBeNull();
   });
