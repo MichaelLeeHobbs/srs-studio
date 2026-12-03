@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CHK-MOD-15",
+  "uid": "BZVVTDAF",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "area": "CHK",
+      "sub": "MOD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "I0JEpzQN",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "When the access module is on, srs-studio shall report as a warning a grant where some, but not all, of the requirements it cites as explaining it do not exist, were renumbered, or are Rejected, Withdrawn or Superseded.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/core/src/kinds/grant/checks.ts (grant-unexplained)"
+      }
+    }
+  ],
+  "rulings": []
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "CLI-CMD-21",
+  "uid": "W4BMRTB4",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "area": "CLI",
+      "sub": "CMD",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "2EeLABFI",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "srs-studio serve shall record the name given with --name, or 'owner' when none is given, as the person on the owner's rulings made in that run.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/srs-studio/src/cli/commands/serve.ts; packages/srs-studio/src/serve/server.ts"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "Saipric9",
+      "basis": "2EeLABFI",
+      "at": "2026-12-03T18:09:48.383Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "srs-studio serve shall record the name given with --name, or 'owner' when none is given, as the person on everything the owner writes in that run.",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/srs-studio/src/cli/commands/serve.ts; packages/srs-studio/src/serve/server.ts; review of the audit batch"
+      }
+    }
+  ],
+  "rulings": []
+}

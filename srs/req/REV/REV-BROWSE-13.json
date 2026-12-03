@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-BROWSE-13",
+  "uid": "0S5R2STB",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "area": "REV",
+      "sub": "BROWSE",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "afQ9rLOW",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The review client shall find an item by its current or former ID.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/client/src/screens/browse/filters.ts"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "rid": "r-wQoS",
+      "after": null,
+      "vid": "afQ9rLOW",
+      "n": 1,
+      "status": "Withdrawn",
+      "at": "2026-12-03T18:09:57.614Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "words": "Folded into REV-BROWSE-10, which now searches text, ID or former ID (review of the audit batch)."
+    }
+  ]
+}

@@ -39,6 +39,52 @@
         "quote": null,
         "note": "design comment on #1 (renumber lists outside hits as file:line)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "YETdGOww",
+      "basis": "Y2VRwkqX",
+      "at": "2026-12-03T18:05:27.597Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "When renumbering, srs-studio shall list citations of the old ID outside the SRS by file and line, without changing them, skipping binary files and files over the renumber scan limit (limit renumber.scan-file-size).",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 (renumber lists outside hits as file:line); code audit 2026-12-03"
+      }
+    },
+    {
+      "n": 3,
+      "vid": "ihrVdjFf",
+      "basis": "YETdGOww",
+      "at": "2026-12-03T18:09:43.913Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "When renumbering, srs-studio shall list citations of the old ID outside the SRS by file and line, without changing them, skipping binary files and, when the project is not in a git repository, files over the renumber scan limit (limit renumber.scan-file-size).",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "design comment on #1 (renumber lists outside hits as file:line); code audit 2026-12-03; review of the audit batch"
+      }
     }
   ],
   "rulings": []

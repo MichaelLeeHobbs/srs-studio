@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "REV-REQ-09",
+  "uid": "B6SK3Q12",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "area": "REV",
+      "sub": "REQ",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "ySfBOfsK",
+      "basis": null,
+      "at": "2026-12-03T18:05:18.081Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The delegations view shall let the owner record their own accept, reject or defer on a version an agent ruled on under a delegation.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/client/src/screens/delegations/DelegationsScreen.tsx; ReDecideDialog.tsx"
+      }
+    },
+    {
+      "n": 2,
+      "vid": "XbglSlLo",
+      "basis": "ySfBOfsK",
+      "at": "2026-12-03T18:09:49.271Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The delegations view shall let the owner record their own accept, reject or defer on a version an agent ruled on under a delegation.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "code audit 2026-12-03: packages/client/src/features/delegations/DelegationsScreen.tsx and ReDecideDialog.tsx"
+      }
+    }
+  ],
+  "rulings": []
+}

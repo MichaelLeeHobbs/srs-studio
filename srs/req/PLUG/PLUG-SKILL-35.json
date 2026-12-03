@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PLUG-SKILL-35",
+  "uid": "5RQ310RZ",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T18:09:55.475Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "area": "PLUG",
+      "sub": "SKILL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "K11oA5LQ",
+      "basis": null,
+      "at": "2026-12-03T18:09:55.475Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The srs-verify skill shall report a requirement it finds faulty to the owner with a suggested rewrite.",
+        "priority": "P2",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from PLUG-SKILL-30 (review of the audit batch); skills/srs-verify/SKILL.md"
+      }
+    }
+  ],
+  "rulings": []
+}

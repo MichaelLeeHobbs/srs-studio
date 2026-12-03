@@ -41,6 +41,29 @@
         "quote": null,
         "note": "split from CLI-CMD-17 (review of the overview batch); packages/srs-studio/src/cli/commands/overview.ts"
       }
+    },
+    {
+      "n": 2,
+      "vid": "wzFN9AhE",
+      "basis": "dTwee3Q2",
+      "at": "2026-12-03T18:05:26.635Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "srs-studio overview --rulings n shall list only the newest n rulings, 10 by default, and shall refuse a value that is not a whole number from 0 to the overview limit (limit overview.rulings).",
+        "priority": "P3",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": "2026-12-02-overview-kind",
+        "quote": null,
+        "note": "split from CLI-CMD-17 (review of the overview batch); packages/srs-studio/src/cli/commands/overview.ts; code audit 2026-12-03"
+      }
     }
   ],
   "rulings": []
