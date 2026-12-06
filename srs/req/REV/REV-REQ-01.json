@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #16"
       }
+    },
+    {
+      "n": 2,
+      "vid": "pFUSGixq",
+      "basis": "3Zo89b0Y",
+      "at": "2026-12-03T18:05:28.478Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The review client shall raise a toast, without taking focus, for each accept request that opens while it is running.",
+        "priority": "P1",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #16; code audit 2026-12-03"
+      }
     }
   ],
   "rulings": []

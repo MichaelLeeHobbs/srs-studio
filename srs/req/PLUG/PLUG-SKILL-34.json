@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "requirement",
+  "id": "PLUG-SKILL-34",
+  "uid": "NQ2ZZSD5",
+  "formerly": [],
+  "placement": [
+    {
+      "at": "2026-12-03T18:09:55.475Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "area": "PLUG",
+      "sub": "SKILL",
+      "why": "created"
+    }
+  ],
+  "versions": [
+    {
+      "n": 1,
+      "vid": "xSXhtpUr",
+      "basis": null,
+      "at": "2026-12-03T18:09:55.475Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "The srs skill shall tell an agent to ask the owner to correct its own proposal once anyone has ruled on it.",
+        "priority": "P2",
+        "verify": "Inspection",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "split from PLUG-SKILL-24 (review of the audit batch); skills/srs/SKILL.md \"Your own mistakes\""
+      }
+    }
+  ],
+  "rulings": []
+}

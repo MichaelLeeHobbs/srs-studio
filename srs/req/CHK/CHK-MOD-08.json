@@ -39,6 +39,29 @@
         "quote": null,
         "note": "issue #6 (permission-ungranted)"
       }
+    },
+    {
+      "n": 2,
+      "vid": "s3OA1tSA",
+      "basis": "N6yTGIhJ",
+      "at": "2026-12-03T18:05:23.901Z",
+      "by": {
+        "role": "agent",
+        "name": "srs-bootstrap",
+        "session": "cli-run-srs-self",
+        "branch": "claude/srs-sync-gaps"
+      },
+      "content": {
+        "text": "When the access module is on, srs-studio shall report as a warning a permission that no grant gives.",
+        "priority": "P2",
+        "verify": "Test",
+        "fields": {}
+      },
+      "source": {
+        "decision": null,
+        "quote": null,
+        "note": "issue #6 (permission-ungranted); code audit 2026-12-03"
+      }
     }
   ],
   "rulings": []
