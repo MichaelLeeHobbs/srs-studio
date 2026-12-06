@@ -1,6 +1,9 @@
 packages:
   - packages/*
 
+# Refuse npm releases younger than 3 days (minutes), so a hijacked release is usually pulled before it can be installed.
+minimumReleaseAge: 4320
+
 catalog:
   "@eslint/js": ^10.0.1
   "@modelcontextprotocol/client": ^2.4.0
