@@ -91,6 +91,6 @@ pnpm test:e2e    # Playwright end-to-end tests in tests/e2e
 name states the behaviour it pins.
 
 CI (`.github/workflows/ci.yml`) runs install, typecheck, lint, test, build and the Playwright end-to-end
-tests on Linux and Windows.
+tests on Linux, macOS and Windows.
 `.github/workflows/srs-check-keep.yml` is a reusable workflow that projects using srs-studio call on
 pushes to their default branch; it runs `srs-studio check --keep` against the merge parents.
